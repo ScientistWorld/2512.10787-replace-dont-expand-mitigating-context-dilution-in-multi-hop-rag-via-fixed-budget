@@ -36,6 +36,8 @@ Job `3a339cfe-b08` reran the full CPU reproduction after the dwell-guard fix. It
 
 Current submission updates the method implementation for closer paper fidelity by adding structured ledger state, explicit sufficiency assessment, query/blocklist state, and `M=20` micro-query candidates. The next CPU job regenerates all artifacts and reruns validation after these method changes.
 
+Continuation audit at 2026-06-02 16:44 found that the workspace passes structural validation, but the checked-in `scores.json` still comes from the pre-fidelity-patch controller. The active milestone is reset to `core_claim_plus` until the current method code is rerun and validated. A CPU job is being submitted with the existing `scripts/run.sh` to regenerate fixed-`k` and loop-budget artifacts.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |

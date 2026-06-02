@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,3 +24,8 @@
 ### [2026-06-02 16:42] - secondary_claims
 - Tightened method fidelity before final validation by adding a structured entity ledger, conservative sufficiency gate, query/blocklist state, and the paper's `M=20` micro-query candidate pool.
 - Submitting a CPU validation run to regenerate scores from the updated controller.
+
+### [2026-06-02 16:44] - core_claim_plus
+- Continuation audit reset the active milestone one level below the previous `secondary_claims` claim.
+- The workspace structure, evaluator independence, scripts, and deliverables pass lightweight checks, but `scores.json` was generated before the latest method-fidelity patch.
+- Resubmitting the CPU validation run; `secondary_claims` should only be restored after current-code artifacts are regenerated and validated.

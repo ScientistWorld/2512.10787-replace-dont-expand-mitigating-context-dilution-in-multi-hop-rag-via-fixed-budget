@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: secondary_claims
-notes: "CPU validation rerun after tightening SEAL-RAG fidelity: structured ledger, sufficiency gate, blocklist, and M=20 candidate pool. Regenerates HotpotQA k=1/k=3 and loop-budget scores."
+milestone: core_claim_plus
+notes: "Continuation audit found scores were stale relative to the patched SEAL-RAG controller. CPU test reruns scripts/run.sh to regenerate HotpotQA k=1/k=3 and loop-budget artifacts, then validate current-code scores."
