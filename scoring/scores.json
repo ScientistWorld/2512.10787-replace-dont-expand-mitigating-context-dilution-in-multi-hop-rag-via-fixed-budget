@@ -17,6 +17,24 @@
           "fixed_k_compliance": 100.0
         }
       }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 67.0,
+          "gold_title_precision": 49.83333333333332,
+          "gold_title_recall": 74.5,
+          "gold_title_f1": 59.7,
+          "fixed_k_compliance": 99.5
+        },
+        "seal_rag": {
+          "answer_supported": 69.5,
+          "gold_title_precision": 49.83333333333332,
+          "gold_title_recall": 74.5,
+          "gold_title_f1": 59.7,
+          "fixed_k_compliance": 99.5
+        }
+      }
     }
   }
 }
