@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: majority**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -41,8 +41,12 @@
 - The HotpotQA loop-budget ablation improves from `L=0` (`35.6`) to `L=1` (`37.4`) while preserving the one-passage budget.
 - Added a 2WikiMultiHopQA `k=1,3,5` expansion and submitting it for validation before considering `majority`.
 
-### [2026-06-02 17:02] - majority
-- CPU validation of the 2WikiMultiHopQA expansion passed and `validate.py --compare` reports all six experiment groups.
+### [2026-06-02 17:02] - secondary_claims
+- CPU validation generated 2WikiMultiHopQA expansion scores and initially reported all six experiment groups.
 - SEAL-RAG improves over Basic RAG on 2Wiki at `k=1` (`23.5` vs `21.5`), `k=3` (`56.0` vs `55.0`), and `k=5` (`64.5` vs `64.0`) with `fixed_k_compliance=100.0`.
-- The reproduction now covers HotpotQA fixed-budget results, HotpotQA loop-budget ablation, and 2Wiki fixed-budget generalization/context-dilution settings.
-- The remaining gaps are stronger baselines/backbones, Adaptive-k, and the paper's much larger precision gains, so the milestone stops at `majority`.
+- The 2Wiki scores are exploratory only until they meet the paper-consistency threshold.
+
+### [2026-06-02 17:12] - secondary_claims
+- System validation rejected the 2Wiki expansion because reproduced `2wiki_fixed_k1` SEAL-RAG `answer_supported=23.5` was 2.6x below the paper reference value of 61.0.
+- Removed 2Wiki from the accepted `reference.json`, `scores.json`, and target documentation instead of treating the weak expansion as a reproduced paper result.
+- Final accepted reproduction covers HotpotQA fixed-budget `k=1` and `k=3` plus the HotpotQA `k=1` loop-budget ablation.

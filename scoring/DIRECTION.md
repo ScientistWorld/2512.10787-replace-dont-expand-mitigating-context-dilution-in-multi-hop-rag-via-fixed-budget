@@ -2,7 +2,7 @@
 
 ## Research Problem
 
-The benchmark studies fixed-budget evidence assembly for multi-hop retrieval-augmented question answering on HotpotQA and 2WikiMultiHopQA. The core question is whether a controller can improve answer-supporting evidence quality without expanding the visible context.
+The benchmark studies fixed-budget evidence assembly for multi-hop retrieval-augmented question answering on HotpotQA. The core question is whether a controller can improve answer-supporting evidence quality without expanding the visible context.
 
 ## Core Contribution Scope
 

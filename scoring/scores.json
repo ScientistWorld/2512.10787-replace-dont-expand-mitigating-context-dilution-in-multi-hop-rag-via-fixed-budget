@@ -67,60 +67,6 @@
           "fixed_k_compliance": 100.0
         }
       }
-    },
-    "2wiki_fixed_k1": {
-      "results": {
-        "basic_rag": {
-          "answer_supported": 21.5,
-          "gold_title_precision": 91.0,
-          "gold_title_recall": 40.625,
-          "gold_title_f1": 55.466666666666804,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag": {
-          "answer_supported": 23.5,
-          "gold_title_precision": 97.0,
-          "gold_title_recall": 43.25,
-          "gold_title_f1": 59.06666666666683,
-          "fixed_k_compliance": 100.0
-        }
-      }
-    },
-    "2wiki_fixed_k3": {
-      "results": {
-        "basic_rag": {
-          "answer_supported": 55.0,
-          "gold_title_precision": 53.83333333333334,
-          "gold_title_recall": 68.75,
-          "gold_title_f1": 59.12857142857145,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag": {
-          "answer_supported": 56.0,
-          "gold_title_precision": 55.08333333333335,
-          "gold_title_recall": 70.25,
-          "gold_title_f1": 60.464285714285715,
-          "fixed_k_compliance": 100.0
-        }
-      }
-    },
-    "2wiki_fixed_k5": {
-      "results": {
-        "basic_rag": {
-          "answer_supported": 64.0,
-          "gold_title_precision": 36.175000000000004,
-          "gold_title_recall": 76.625,
-          "gold_title_f1": 48.17857142857142,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag": {
-          "answer_supported": 64.5,
-          "gold_title_precision": 36.37499999999999,
-          "gold_title_recall": 76.875,
-          "gold_title_f1": 48.400793650793645,
-          "fixed_k_compliance": 100.0
-        }
-      }
     }
   }
 }

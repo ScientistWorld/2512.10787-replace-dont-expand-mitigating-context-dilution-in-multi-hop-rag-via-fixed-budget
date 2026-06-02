@@ -77,6 +77,11 @@ def main() -> None:
     parser.add_argument("--twiki-seal-k3", default="checkpoints/seal_2wiki_k3.jsonl")
     parser.add_argument("--twiki-basic-k5", default="checkpoints/basic_2wiki_k5.jsonl")
     parser.add_argument("--twiki-seal-k5", default="checkpoints/seal_2wiki_k5.jsonl")
+    parser.add_argument(
+        "--include-2wiki",
+        action="store_true",
+        help="Score optional exploratory 2WikiMultiHopQA artifacts. Disabled by default because the accepted benchmark contract is HotpotQA-only.",
+    )
     parser.add_argument("--seal-l0", default="checkpoints/seal_hotpotqa_k1_L0.jsonl")
     parser.add_argument("--seal-l1", default="checkpoints/seal_hotpotqa_k1_L1.jsonl")
     parser.add_argument("--seal-l3", default="checkpoints/seal_hotpotqa_k1_L3.jsonl")
@@ -106,7 +111,7 @@ def main() -> None:
     if loop_results:
         experiments["hotpotqa_loop_budget_k1"] = {"results": loop_results}
     twiki_data = Path(args.twiki_data)
-    if twiki_data.exists():
+    if args.include_2wiki and twiki_data.exists():
         twiki_examples = load_multihop_examples("2wiki", twiki_data, limit=200)
         for name, basic_path, seal_path in [
             ("2wiki_fixed_k1", Path(args.twiki_basic_k1), Path(args.twiki_seal_k1)),

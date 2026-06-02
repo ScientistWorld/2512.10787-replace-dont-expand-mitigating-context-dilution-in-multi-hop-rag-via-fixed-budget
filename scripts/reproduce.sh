@@ -24,11 +24,6 @@ for RETRIEVAL_K in ${K_VALUES:-1 3}; do
   LIMIT="${LIMIT:-1000}" K="${RETRIEVAL_K}" LOOPS="${LOOPS:-3}" bash scripts/method.sh
 done
 
-for RETRIEVAL_K in ${TWIKI_K_VALUES:-1 3 5}; do
-  DATASET=2wiki LIMIT="${TWIKI_LIMIT:-200}" K="${RETRIEVAL_K}" bash scripts/baseline.sh
-  DATASET=2wiki LIMIT="${TWIKI_LIMIT:-200}" K="${RETRIEVAL_K}" LOOPS="${LOOPS:-3}" bash scripts/method.sh
-done
-
 for LOOP_BUDGET in ${LOOP_VALUES:-0 1 3 5}; do
   python method/seal_rag.py \
     --dataset hotpotqa \

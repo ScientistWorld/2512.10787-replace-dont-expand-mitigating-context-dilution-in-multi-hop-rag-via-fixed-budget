@@ -42,7 +42,7 @@ Job `662027f3-f99` reran the current fidelity-patched controller and passed stru
 
 Job `cd4fa56f-86c` validated the single-slot stop fix. The HotpotQA fixed-budget result now supports `secondary_claims`: SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) while preserving `fixed_k_compliance=100.0`. The loop-budget ablation improves from `35.6` at `L=0` to `37.4` at `L=1`; deeper loop budgets preserve the repaired output instead of drifting. I added a 2WikiMultiHopQA expansion at `k=1`, `k=3`, and `k=5`, using the public dev split and the paper's 200-example seeded slice, and am submitting it as the next validation job.
 
-Job `a603545c-8a5` validated the 2WikiMultiHopQA expansion and passed `validate.py --compare` with all six experiment groups in `scoring/scores.json`. SEAL-RAG improves `answer_supported` over Basic RAG on 2Wiki at `k=1` (`23.5` vs `21.5`), `k=3` (`56.0` vs `55.0`), and `k=5` (`64.5` vs `64.0`) while preserving `fixed_k_compliance=100.0`. The 2Wiki gains are modest and do not match the paper's much larger GPT/Pinecone precision improvements, but they support the fixed-budget generalization direction on the additional benchmark. This advances the workspace to `majority`.
+Job `a603545c-8a5` generated 2WikiMultiHopQA expansion artifacts at `k=1`, `k=3`, and `k=5`. SEAL-RAG improved `answer_supported` over Basic RAG on the local 2Wiki slice at each budget, but the system consistency check rejected the expansion because `2wiki_fixed_k1` SEAL-RAG `answer_supported=23.5` was 2.6x below the paper reference value of 61.0. I removed 2Wiki from the accepted scoring contract instead of claiming the paper result. The final accepted milestone is `secondary_claims`.
 
 `k=1` on the 200-example validation smoke slice:
 
@@ -83,7 +83,7 @@ Job `a603545c-8a5` validated the 2WikiMultiHopQA expansion and passed `validate.
 
 The loop ablation reproduces the direction of the paper's repair-budget claim at the first repair step (`L=1` improves answer support by 1.2 points over `L=0`) and keeps the one-slot budget fixed. It does not reproduce the paper's large monotonic gain with deeper loops, which is expected to be sensitive to the paper's GPT/Pinecone stack and learned semantic retrieval quality.
 
-2WikiMultiHopQA 200-example paper slice:
+Exploratory 2WikiMultiHopQA 200-example slice, not part of accepted `scores.json`:
 
 | Experiment | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
 |---|---|---:|---:|---:|---:|---:|
@@ -96,7 +96,7 @@ The loop ablation reproduces the direction of the paper's repair-budget claim at
 
 ## Remaining
 
-- Higher milestones would require reproducing stronger baselines from the paper (`Self-RAG`, `CRAG`, `Adaptive-k`), additional GPT-family backbone variants, and the paper's much larger precision improvements. The local TF-IDF controller supports the direction across HotpotQA and 2Wiki but remains far below the original system's absolute gains.
+- Higher milestones would require reproducing stronger baselines from the paper (`Self-RAG`, `CRAG`, `Adaptive-k`), additional GPT-family backbone variants, and the paper's much larger precision improvements. The local TF-IDF controller supports the HotpotQA fixed-budget and loop-budget claims, but the 2Wiki expansion remains too far from the paper reference to include in the official score file.
 
 ## Issues
 
@@ -115,10 +115,10 @@ The loop ablation reproduces the direction of the paper's repair-budget claim at
 - Job `3a339cfe-b08` passed after the dwell fix. It updated `scoring/scores.json` with fixed-budget and loop-budget scores, but the deeper-loop ablation remains non-monotonic, so this workspace stops at `secondary_claims` rather than `majority`.
 - Job `662027f3-f99` passed validation after the fidelity patch but exposed a `k=1` regression from over-repair. Fixed by stopping the single-slot controller after an accepted replacement; the next CPU job should verify whether this restores the main `k=1` fixed-budget result.
 - Job `cd4fa56f-86c` passed validation and restored `secondary_claims`. A local 2Wiki loader smoke test on the login-node Python could not run because pandas is not installed there, but pandas is part of `environment/setup.sh`; the next CPU job will validate the new dataset path inside the compute container.
-- Job `a603545c-8a5` passed validation for the 2Wiki expansion. The added benchmark supports the direction at all three `k` values, but the improvements are small and do not reproduce the paper's strong precision separation from additive/pruning baselines.
+- Job `a603545c-8a5` generated 2Wiki expansion scores, but the subsequent system validation rejected `2wiki_fixed_k1` because the reproduced primary metric was 2.6x below the paper reference. Fixed by removing 2Wiki from `reference.json`, `scores.json`, `TARGETS.md`, and the default evaluator while documenting the exploratory results here.
 
 ## Deviations from Paper
 
 - The paper uses OpenAI embeddings, Pinecone, and GPT-4-family LLM calls. This reproduction uses local deterministic TF-IDF retrieval and heuristic entity extraction/query generation while preserving the paper's controller procedure.
-- This reproduction implements HotpotQA and 2WikiMultiHopQA data paths and validates both. It does not reproduce the paper's additional LLM backbones or the full baseline set.
+- This reproduction implements and validates the HotpotQA data path. 2WikiMultiHopQA loader and script hooks exist for exploratory follow-up, but 2Wiki is not part of the accepted benchmark contract because the reproduced k=1 score failed paper-consistency validation.
 - `answer_supported` is an offline support proxy for Judge-EM; evidence precision/recall/F1 preserve the paper's main evidence-quality metrics.
