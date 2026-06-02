@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing HotpotQA prediction artifacts; write scores_train.json and scores_test.json."
+notes: "Re-run train/test scorers after replacing structurally saturated k=1 coverage with source-budgeted answer support and answer leakage metrics."

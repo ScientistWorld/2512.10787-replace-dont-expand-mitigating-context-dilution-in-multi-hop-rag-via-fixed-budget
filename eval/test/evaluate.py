@@ -108,6 +108,8 @@ def _expected_methods(train_scores_path: Path) -> dict[str, set[str]] | None:
 def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> dict[str, float]:
     answer_supported = []
     answer_in_gold_evidence = []
+    source_budgeted_answer_supported = []
+    answer_leakage_rate = []
     precisions = []
     recalls = []
     f1s = []
@@ -122,6 +124,8 @@ def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> di
         if row is None:
             answer_supported.append(0.0)
             answer_in_gold_evidence.append(0.0)
+            source_budgeted_answer_supported.append(0.0)
+            answer_leakage_rate.append(0.0)
             precisions.append(0.0)
             recalls.append(0.0)
             f1s.append(0.0)
@@ -145,9 +149,16 @@ def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> di
         )
         source_passages = {(normalize_title(p.title), p.text) for p in ex.passages}
         required_k = min(expected_k, len(ex.passages))
+        valid_source_budget = len(evidence) == required_k and all(
+            (normalize_title(e.get("title", "")), e.get("text", "")) in source_passages for e in evidence
+        )
+        has_answer = answer_in_text(ex.answer, context)
+        has_gold_answer = answer_in_text(ex.answer, gold_context)
 
-        answer_supported.append(1.0 if answer_in_text(ex.answer, context) else 0.0)
-        answer_in_gold_evidence.append(1.0 if answer_in_text(ex.answer, gold_context) else 0.0)
+        answer_supported.append(1.0 if has_answer else 0.0)
+        answer_in_gold_evidence.append(1.0 if has_gold_answer else 0.0)
+        source_budgeted_answer_supported.append(1.0 if has_answer and valid_source_budget else 0.0)
+        answer_leakage_rate.append(1.0 if has_answer and not has_gold_answer else 0.0)
         precisions.append(precision)
         recalls.append(recall)
         f1s.append(f1)
@@ -155,26 +166,27 @@ def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> di
         fixed_k_ok.append(1.0 if len(evidence) == required_k else 0.0)
         declared_k_ok.append(1.0 if _declares_expected_k(row, expected_k) else 0.0)
         source_passage_ok.append(
-            1.0
-            if len(evidence) == required_k
-            and all((normalize_title(e.get("title", "")), e.get("text", "")) in source_passages for e in evidence)
-            else 0.0
+            1.0 if valid_source_budget else 0.0
         )
         diversity.append(len(pred_title_set) / max(1, len(evidence)))
 
     n = max(1, len(examples))
-    return {
+    scores = {
         "answer_supported": 100.0 * sum(answer_supported) / n,
         "answer_in_gold_evidence": 100.0 * sum(answer_in_gold_evidence) / n,
+        "source_budgeted_answer_supported": 100.0 * sum(source_budgeted_answer_supported) / n,
+        "answer_leakage_rate": 100.0 * sum(answer_leakage_rate) / n,
         "gold_title_precision": 100.0 * sum(precisions) / n,
         "gold_title_recall": 100.0 * sum(recalls) / n,
         "gold_title_f1": 100.0 * sum(f1s) / n,
-        "full_gold_coverage": 100.0 * sum(full_gold_coverage) / n,
         "fixed_k_compliance": 100.0 * sum(fixed_k_ok) / n,
         "declared_k_compliance": 100.0 * sum(declared_k_ok) / n,
         "source_passage_compliance": 100.0 * sum(source_passage_ok) / n,
         "evidence_diversity": 100.0 * sum(diversity) / n,
     }
+    if expected_k > 1:
+        scores["full_gold_coverage"] = 100.0 * sum(full_gold_coverage) / n
+    return scores
 
 
 def _build_scores(examples, artifacts: list[Artifact], expected: dict[str, set[str]] | None) -> dict:
