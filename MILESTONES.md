@@ -29,3 +29,8 @@
 - Continuation audit reset the active milestone one level below the previous `secondary_claims` claim.
 - The workspace structure, evaluator independence, scripts, and deliverables pass lightweight checks, but `scores.json` was generated before the latest method-fidelity patch.
 - Resubmitting the CPU validation run; `secondary_claims` should only be restored after current-code artifacts are regenerated and validated.
+
+### [2026-06-02 16:48] - core_claim_plus
+- CPU validation of the fidelity-patched controller passed structurally and preserved the fixed-budget gain at HotpotQA `k=3`.
+- The same run exposed one-slot over-repair: `L=1` improved over no repair, but the default deeper `k=1` loop drifted below Basic RAG.
+- Added a single-slot controller stop after a justified replacement and resubmitting the reproduction suite before restoring `secondary_claims`.

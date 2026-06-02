@@ -232,11 +232,17 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 20, ep
         if k == 1 and victim_answer_clue > best_answer_clue and best_question_score < victim.score + 0.20:
             justified = False
         event = "kept"
+        stop_after_repair = False
         replacement_margin = epsilon + (0.20 if k == 1 else 0.0)
         if justified and best_utility > victim_utility + replacement_margin:
             replacement = EvidenceItem(best_passage.title, best_passage.text, best_question_score, inserted_at=step)
             evidence = [replacement if e.title == victim.title else e for e in evidence]
             event = "replaced"
+            # With a one-item visible budget, an accepted repair consumes the whole
+            # evidence state. Continuing to issue new gap queries often drifts to
+            # lateral entities and undoes the bridge decision, so the controller
+            # treats the repaired slot as the current sufficient assembly.
+            stop_after_repair = k == 1
         else:
             failed_queries.add(micro_query.lower())
             if best_utility <= victim_utility:
@@ -259,8 +265,11 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 20, ep
                 "victim_answer_clue": victim_answer_clue,
                 "replacement_justified": justified,
                 "event": event,
+                "stop_after_repair": stop_after_repair,
             }
         )
+        if stop_after_repair:
+            break
 
     return {
         "id": example.qid,

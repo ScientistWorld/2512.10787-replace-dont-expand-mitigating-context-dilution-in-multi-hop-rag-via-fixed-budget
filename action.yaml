@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Continuation audit found scores were stale relative to the patched SEAL-RAG controller. CPU test reruns scripts/run.sh to regenerate HotpotQA k=1/k=3 and loop-budget artifacts, then validate current-code scores."
+notes: "Fixes one-slot over-repair by stopping after a justified k=1 replacement. CPU test reruns scripts/run.sh to regenerate HotpotQA fixed-k and loop-budget artifacts and validate scores."

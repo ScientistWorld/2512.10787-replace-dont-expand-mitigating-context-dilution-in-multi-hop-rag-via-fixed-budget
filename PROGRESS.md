@@ -38,6 +38,8 @@ Current submission updates the method implementation for closer paper fidelity b
 
 Continuation audit at 2026-06-02 16:44 found that the workspace passes structural validation, but the checked-in `scores.json` still comes from the pre-fidelity-patch controller. The active milestone is reset to `core_claim_plus` until the current method code is rerun and validated. A CPU job is being submitted with the existing `scripts/run.sh` to regenerate fixed-`k` and loop-budget artifacts.
 
+Job `662027f3-f99` reran the current fidelity-patched controller and passed structural validation, but it found a real reproduction regression at the one-slot budget. SEAL-RAG still improved the fixed-budget result at `k=3` (`answer_supported` 69.9 vs 68.3, with better title metrics and `fixed_k_compliance=100.0`), and the first one-slot repair improved over no repair (`L=1` 37.4 vs `L=0` 35.6). However, the default deeper `k=1` run drifted below Basic RAG (`35.2` vs `35.6`) because later repairs replaced the useful first repair. I changed the controller so a justified replacement at `k=1` is treated as a stop condition, preserving the paper's fixed-budget repair procedure while preventing single-slot over-repair.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -96,6 +98,7 @@ The loop ablation reproduces the direction of the paper's repair-budget claim at
 - Job `b192ffaa-089` passed but did not score the new loop-budget experiment because the final evaluation call was missing after artifact generation. Fixed in `scripts/run.sh`; the next CPU job should update `scoring/scores.json` with `hotpotqa_loop_budget_k1`.
 - Job `05010786-f14` passed and scored `hotpotqa_loop_budget_k1`, but revealed the first repair was blocked by an over-broad dwell guard. Fixed the guard and resubmitted.
 - Job `3a339cfe-b08` passed after the dwell fix. It updated `scoring/scores.json` with fixed-budget and loop-budget scores, but the deeper-loop ablation remains non-monotonic, so this workspace stops at `secondary_claims` rather than `majority`.
+- Job `662027f3-f99` passed validation after the fidelity patch but exposed a `k=1` regression from over-repair. Fixed by stopping the single-slot controller after an accepted replacement; the next CPU job should verify whether this restores the main `k=1` fixed-budget result.
 
 ## Deviations from Paper
 
