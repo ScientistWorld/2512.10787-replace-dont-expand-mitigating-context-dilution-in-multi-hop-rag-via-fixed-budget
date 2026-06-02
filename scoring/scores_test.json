@@ -62,62 +62,6 @@
           "full_gold_coverage": 57.8
         }
       }
-    },
-    "hotpotqa_loop_budget_k1": {
-      "results": {
-        "seal_rag_L0": {
-          "answer_supported": 40.6,
-          "answer_in_gold_evidence": 39.6,
-          "source_budgeted_answer_supported": 40.6,
-          "answer_leakage_rate": 1.0,
-          "gold_title_precision": 87.6,
-          "gold_title_recall": 43.8,
-          "gold_title_f1": 58.39999999999991,
-          "fixed_k_compliance": 100.0,
-          "declared_k_compliance": 100.0,
-          "source_passage_compliance": 100.0,
-          "evidence_diversity": 100.0
-        },
-        "seal_rag_L1": {
-          "answer_supported": 40.0,
-          "answer_in_gold_evidence": 39.2,
-          "source_budgeted_answer_supported": 40.0,
-          "answer_leakage_rate": 0.8,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 43.0,
-          "gold_title_f1": 57.333333333333215,
-          "fixed_k_compliance": 100.0,
-          "declared_k_compliance": 100.0,
-          "source_passage_compliance": 100.0,
-          "evidence_diversity": 100.0
-        },
-        "seal_rag_L3": {
-          "answer_supported": 40.0,
-          "answer_in_gold_evidence": 39.2,
-          "source_budgeted_answer_supported": 40.0,
-          "answer_leakage_rate": 0.8,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 43.0,
-          "gold_title_f1": 57.333333333333215,
-          "fixed_k_compliance": 100.0,
-          "declared_k_compliance": 100.0,
-          "source_passage_compliance": 100.0,
-          "evidence_diversity": 100.0
-        },
-        "seal_rag_L5": {
-          "answer_supported": 40.0,
-          "answer_in_gold_evidence": 39.2,
-          "source_budgeted_answer_supported": 40.0,
-          "answer_leakage_rate": 0.8,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 43.0,
-          "gold_title_f1": 57.333333333333215,
-          "fixed_k_compliance": 100.0,
-          "declared_k_compliance": 100.0,
-          "source_passage_compliance": 100.0,
-          "evidence_diversity": 100.0
-        }
-      }
     }
   }
 }

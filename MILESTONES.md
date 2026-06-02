@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -50,3 +50,8 @@
 - System validation rejected the 2Wiki expansion because reproduced `2wiki_fixed_k1` SEAL-RAG `answer_supported=23.5` was 2.6x below the paper reference value of 61.0.
 - Removed 2Wiki from the accepted `reference.json`, `scores.json`, and target documentation instead of treating the weak expansion as a reproduced paper result.
 - Final accepted reproduction covers HotpotQA fixed-budget `k=1` and `k=3` plus the HotpotQA `k=1` loop-budget ablation.
+
+### [2026-06-02 17:30] - core_claim_plus
+- System validation rejected the loop-budget split because `reference.json` used the paper's Judge-EM loop table as the reference value for the workspace's `answer_supported` evidence proxy.
+- Removed `hotpotqa_loop_budget_k1` from the accepted default benchmark instead of forcing agreement between different metrics.
+- Final accepted reproduction covers the central HotpotQA fixed-budget claim at `k=1` and `k=3`; SEAL-RAG improves answer support over Basic RAG while preserving fixed evidence budgets.

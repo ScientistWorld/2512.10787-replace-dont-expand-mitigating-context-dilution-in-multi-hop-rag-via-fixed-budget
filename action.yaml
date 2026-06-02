@@ -1,5 +1,5 @@
 action: done
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Deterministic HotpotQA half-split; 90 train metric values and 90 test metric values from real CPU scoring runs, 74 nonzero-weighted per split. Train/test answer-support gaps are 3.8-10.0 for baseline rows and 3.8-5.2 for SEAL rows; no nulls. Budget/source compliance remains 100% as an intentional hard guardrail, with non-saturated source-budgeted answer support and leakage metrics carrying shortcut signal."
+milestone: core_claim_plus
+notes: "Accepted default benchmark reduced to HotpotQA fixed-budget k=1 and k=3 after loop-budget Judge-EM/reference mismatch. Real scores remain from CPU runs: SEAL-RAG improves answer support over Basic RAG on full k=1 (37.4 vs 35.6) and k=3 (69.9 vs 68.3), with fixed_k_compliance=100.0. Train/test split has 46 metric values per split, no nulls, and non-identical primary metrics."

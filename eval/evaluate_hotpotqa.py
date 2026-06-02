@@ -86,6 +86,11 @@ def main() -> None:
     parser.add_argument("--seal-l1", default="checkpoints/seal_hotpotqa_k1_L1.jsonl")
     parser.add_argument("--seal-l3", default="checkpoints/seal_hotpotqa_k1_L3.jsonl")
     parser.add_argument("--seal-l5", default="checkpoints/seal_hotpotqa_k1_L5.jsonl")
+    parser.add_argument(
+        "--include-loop-budget",
+        action="store_true",
+        help="Score the exploratory HotpotQA loop-budget artifacts. Disabled by default because the accepted benchmark contract is fixed-budget k=1/k=3.",
+    )
     parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
@@ -99,17 +104,18 @@ def main() -> None:
         experiment = _fixed_k_experiment(examples, name, basic_path, seal_path)
         if experiment is not None:
             experiments[experiment[0]] = experiment[1]
-    loop_results = {}
-    for loops, path in [
-        (0, Path(args.seal_l0)),
-        (1, Path(args.seal_l1)),
-        (3, Path(args.seal_l3)),
-        (5, Path(args.seal_l5)),
-    ]:
-        if path.exists():
-            loop_results[f"seal_rag_L{loops}"] = _score_method(examples, _load_predictions(path))
-    if loop_results:
-        experiments["hotpotqa_loop_budget_k1"] = {"results": loop_results}
+    if args.include_loop_budget:
+        loop_results = {}
+        for loops, path in [
+            (0, Path(args.seal_l0)),
+            (1, Path(args.seal_l1)),
+            (3, Path(args.seal_l3)),
+            (5, Path(args.seal_l5)),
+        ]:
+            if path.exists():
+                loop_results[f"seal_rag_L{loops}"] = _score_method(examples, _load_predictions(path))
+        if loop_results:
+            experiments["hotpotqa_loop_budget_k1"] = {"results": loop_results}
     twiki_data = Path(args.twiki_data)
     if args.include_2wiki and twiki_data.exists():
         twiki_examples = load_multihop_examples("2wiki", twiki_data, limit=200)

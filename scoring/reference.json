@@ -5,17 +5,61 @@
       "weight": 0.5,
       "primary_metric": "answer_supported",
       "metrics": {
-        "answer_supported": {"higher_is_better": true, "coefficient": 1.0, "description": "Measures whether the returned evidence text contains the gold answer string after normalization."},
-        "answer_in_gold_evidence": {"higher_is_better": true, "coefficient": 0.6, "description": "Rewards answer support specifically from retrieved gold-title evidence rather than arbitrary answer-bearing text."},
-        "source_budgeted_answer_supported": {"higher_is_better": true, "coefficient": 0.8, "description": "Measures answer support only when the returned evidence also respects the fixed item budget and exactly copies benchmark candidate passages."},
-        "answer_leakage_rate": {"higher_is_better": false, "coefficient": 0.4, "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."},
-        "gold_title_precision": {"higher_is_better": true, "coefficient": 0.7, "description": "Measures the fraction of distinct returned evidence titles that match HotpotQA supporting-fact titles."},
-        "gold_title_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."},
-        "gold_title_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
-        "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
-        "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
+        "answer_supported": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Measures whether the returned evidence text contains the gold answer string after normalization."
+        },
+        "answer_in_gold_evidence": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Rewards answer support specifically from retrieved gold-title evidence rather than arbitrary answer-bearing text."
+        },
+        "source_budgeted_answer_supported": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Measures answer support only when the returned evidence also respects the fixed item budget and exactly copies benchmark candidate passages."
+        },
+        "answer_leakage_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."
+        },
+        "gold_title_precision": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Measures the fraction of distinct returned evidence titles that match HotpotQA supporting-fact titles."
+        },
+        "gold_title_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."
+        },
+        "gold_title_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Balances gold-title precision and recall so narrow title overfitting is visible."
+        },
+        "fixed_k_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Checks that each output returns exactly the allowed number of visible evidence items."
+        },
+        "declared_k_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."
+        },
+        "source_passage_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."
+        },
+        "evidence_diversity": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."
+        }
       },
       "results": {
         "basic_rag": {
@@ -38,21 +82,69 @@
     },
     "hotpotqa_fixed_k3": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=3. Paper Table 2 reports that SEAL-RAG improves answer correctness and evidence precision over Basic RAG while keeping exactly three visible evidence slots.",
-      "weight": 0.3,
+      "weight": 0.5,
       "primary_metric": "answer_supported",
       "metrics": {
-        "answer_supported": {"higher_is_better": true, "coefficient": 1.0, "description": "Measures whether the returned evidence text contains the gold answer string after normalization."},
-        "answer_in_gold_evidence": {"higher_is_better": true, "coefficient": 0.6, "description": "Rewards answer support specifically from retrieved gold-title evidence rather than arbitrary answer-bearing text."},
-        "source_budgeted_answer_supported": {"higher_is_better": true, "coefficient": 0.8, "description": "Measures answer support only when the returned evidence also respects the fixed item budget and exactly copies benchmark candidate passages."},
-        "answer_leakage_rate": {"higher_is_better": false, "coefficient": 0.4, "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."},
-        "gold_title_precision": {"higher_is_better": true, "coefficient": 0.7, "description": "Measures the fraction of distinct returned evidence titles that match HotpotQA supporting-fact titles."},
-        "gold_title_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."},
-        "gold_title_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
-        "full_gold_coverage": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures the share of examples where all supporting-fact titles are present in the returned evidence set."},
-        "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
-        "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
+        "answer_supported": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Measures whether the returned evidence text contains the gold answer string after normalization."
+        },
+        "answer_in_gold_evidence": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Rewards answer support specifically from retrieved gold-title evidence rather than arbitrary answer-bearing text."
+        },
+        "source_budgeted_answer_supported": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Measures answer support only when the returned evidence also respects the fixed item budget and exactly copies benchmark candidate passages."
+        },
+        "answer_leakage_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.4,
+          "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."
+        },
+        "gold_title_precision": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Measures the fraction of distinct returned evidence titles that match HotpotQA supporting-fact titles."
+        },
+        "gold_title_recall": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."
+        },
+        "gold_title_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Balances gold-title precision and recall so narrow title overfitting is visible."
+        },
+        "full_gold_coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Measures the share of examples where all supporting-fact titles are present in the returned evidence set."
+        },
+        "fixed_k_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Checks that each output returns exactly the allowed number of visible evidence items."
+        },
+        "declared_k_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."
+        },
+        "source_passage_compliance": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."
+        },
+        "evidence_diversity": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."
+        }
       },
       "results": {
         "basic_rag": {
@@ -69,58 +161,6 @@
           "gold_title_precision": 84.0,
           "gold_title_recall": 44.0,
           "gold_title_f1": 57.0,
-          "fixed_k_compliance": 100.0
-        }
-      }
-    },
-    "hotpotqa_loop_budget_k1": {
-      "description": "HotpotQA k=1 loop-budget ablation from paper Table 5. The paper reports that most SEAL-RAG answer-correctness gain appears after the first repair loop, with smaller gains from deeper loop budgets.",
-      "weight": 0.2,
-      "primary_metric": "answer_supported",
-      "metrics": {
-        "answer_supported": {"higher_is_better": true, "coefficient": 1.0, "description": "Measures whether the returned evidence text contains the gold answer string after normalization."},
-        "answer_in_gold_evidence": {"higher_is_better": true, "coefficient": 0.5, "description": "Rewards answer support specifically from retrieved gold-title evidence rather than arbitrary answer-bearing text."},
-        "source_budgeted_answer_supported": {"higher_is_better": true, "coefficient": 0.8, "description": "Measures answer support only when the returned evidence also respects the fixed item budget and exactly copies benchmark candidate passages."},
-        "answer_leakage_rate": {"higher_is_better": false, "coefficient": 0.4, "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."},
-        "gold_title_precision": {"higher_is_better": true, "coefficient": 0.4, "description": "Measures the fraction of distinct returned evidence titles that match HotpotQA supporting-fact titles."},
-        "gold_title_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."},
-        "gold_title_f1": {"higher_is_better": true, "coefficient": 0.4, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
-        "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
-        "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
-      },
-      "results": {
-        "seal_rag_L0": {
-          "type": "proposed",
-          "answer_supported": 29.0,
-          "gold_title_precision": 85.0,
-          "gold_title_recall": 42.0,
-          "gold_title_f1": 57.0,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag_L1": {
-          "type": "proposed",
-          "answer_supported": 64.0,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 44.0,
-          "gold_title_f1": 58.0,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag_L3": {
-          "type": "proposed",
-          "answer_supported": 68.0,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 44.0,
-          "gold_title_f1": 58.0,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag_L5": {
-          "type": "proposed",
-          "answer_supported": 70.0,
-          "gold_title_precision": 86.0,
-          "gold_title_recall": 44.0,
-          "gold_title_f1": 58.0,
           "fixed_k_compliance": 100.0
         }
       }

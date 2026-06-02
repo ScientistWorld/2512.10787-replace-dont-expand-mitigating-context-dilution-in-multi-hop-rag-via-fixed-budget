@@ -24,14 +24,16 @@ for RETRIEVAL_K in ${K_VALUES:-1 3}; do
   LIMIT="${LIMIT:-1000}" K="${RETRIEVAL_K}" LOOPS="${LOOPS:-3}" bash scripts/method.sh
 done
 
-for LOOP_BUDGET in ${LOOP_VALUES:-0 1 3 5}; do
-  python method/seal_rag.py \
-    --dataset hotpotqa \
-    --data data/downloads/hotpotqa/validation.parquet \
-    --output "checkpoints/seal_hotpotqa_k1_L${LOOP_BUDGET}.jsonl" \
-    --limit "${LIMIT:-1000}" \
-    --k 1 \
-    --loops "${LOOP_BUDGET}"
-done
+if [ "${INCLUDE_LOOP_BUDGET:-0}" = "1" ]; then
+  for LOOP_BUDGET in ${LOOP_VALUES:-0 1 3 5}; do
+    python method/seal_rag.py \
+      --dataset hotpotqa \
+      --data data/downloads/hotpotqa/validation.parquet \
+      --output "checkpoints/seal_hotpotqa_k1_L${LOOP_BUDGET}.jsonl" \
+      --limit "${LIMIT:-1000}" \
+      --k 1 \
+      --loops "${LOOP_BUDGET}"
+  done
+fi
 
 bash scripts/evaluate.sh

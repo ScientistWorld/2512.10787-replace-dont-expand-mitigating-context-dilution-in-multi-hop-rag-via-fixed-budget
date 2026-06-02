@@ -13,7 +13,6 @@ from data.hotpotqa import answer_in_text, load_multihop_examples, normalize_titl
 
 SLICE_NAME = "test"
 FIXED_RE = re.compile(r"(?P<prefix>.+)_hotpotqa_k(?P<k>[13])\.jsonl$")
-LOOP_RE = re.compile(r"(?P<prefix>.+)_hotpotqa_k1_L(?P<loops>\d+)\.jsonl$")
 
 
 @dataclass(frozen=True)
@@ -65,20 +64,6 @@ def _discover_artifacts(prediction_glob: str) -> list[Artifact]:
         path = Path(path_str)
         if not path.is_file():
             continue
-        loop_match = LOOP_RE.fullmatch(path.name)
-        if loop_match:
-            method = _method_name(path, loop_match.group("prefix"))
-            loops = int(loop_match.group("loops"))
-            artifacts.append(
-                Artifact(
-                    experiment="hotpotqa_loop_budget_k1",
-                    method_key=f"{method}_L{loops}",
-                    path=path,
-                    expected_k=1,
-                )
-            )
-            continue
-
         fixed_match = FIXED_RE.fullmatch(path.name)
         if fixed_match:
             k = int(fixed_match.group("k"))
