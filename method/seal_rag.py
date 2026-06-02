@@ -70,6 +70,12 @@ def _gap_count(text: str, gaps: list[str]) -> int:
     return sum(1 for gap in gaps if gap.lower() in lower_text)
 
 
+def _anchored_gap_count(text: str, gaps: list[str]) -> int:
+    lower_text = text.lower()
+    anchored = [gap for gap in gaps if len(tokenize(gap)) > 1 or any(ch.isupper() for ch in gap)]
+    return sum(1 for gap in anchored if gap.lower() in lower_text)
+
+
 def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], question_score: float) -> float:
     text = candidate.title + " " + candidate.text
     candidate_entities = extract_entities(text)
@@ -126,12 +132,19 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, eps
         victim_utility = _victim_utility(victim, example.question, evidence, ledger, gaps, step)
         best_gap_cov = _gap_count(best_passage.title + " " + best_passage.text, gaps)
         victim_gap_cov = _gap_count(victim.title + " " + victim.text, gaps)
-        best_title_gap_cov = _gap_count(best_passage.title, gaps)
-        victim_title_gap_cov = _gap_count(victim.title, gaps)
+        best_title_gap_cov = _anchored_gap_count(best_passage.title, gaps)
+        victim_title_gap_cov = _anchored_gap_count(victim.title, gaps)
+        best_title_overlap = lexical_jaccard(example.question, best_passage.title)
+        victim_title_overlap = lexical_jaccard(example.question, victim.title)
+        question_score_floor = max(0.08, 0.45 * victim.score)
         justified = (
-            best_title_gap_cov > victim_title_gap_cov
-            or best_gap_cov > victim_gap_cov + 1
-            or best_question_score > victim.score + 0.04
+            best_question_score >= question_score_floor
+            and (
+                best_title_gap_cov > victim_title_gap_cov
+                or best_gap_cov > victim_gap_cov + 1
+                or best_title_overlap > victim_title_overlap + 0.05
+                or best_question_score > victim.score + 0.08
+            )
         )
         event = "kept"
         if justified and best_utility > victim_utility + epsilon:

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "Fixed scores.json metric contract and tuned SEAL-RAG replacement utility after ba7d8ac7-c92. Run CPU reproduction on 200 HotpotQA examples and validate regenerated scores."
+notes: "After c13e6e5e-6b0 validated but showed weak evidence quality, retry with stricter anchored-gap replacement gating and trace diagnostics on 200 HotpotQA examples."

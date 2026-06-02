@@ -24,4 +24,9 @@
 - Validation failed only because `scores.json` included undeclared sample-count field `n`.
 - Fixed the evaluator metric contract and tuned the replacement controller after observing that the first policy over-replaced strong evidence.
 
+### [2026-06-02 16:25] - method_runs
+- Reviewed successful job `c13e6e5e-6b0`; `scores.json` validated and import separation checks passed.
+- SEAL-RAG improved answer support over Basic RAG by 1 point at fixed `k=1`, but evidence-title metrics remained below Basic RAG.
+- Tightened replacement justification for the next CPU run; `core_claim` is not claimed yet.
+
 ## Stop Justification
