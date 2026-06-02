@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "After c13e6e5e-6b0 validated but showed weak evidence quality, retry with stricter anchored-gap replacement gating and trace diagnostics on 200 HotpotQA examples."
+milestone: core_claim
+notes: "Core k=1 claim reached in 8508e341-02b. Expand to HotpotQA k=3 by running Basic RAG and SEAL-RAG for k=1 and k=3, then validate the two-experiment scores.json."

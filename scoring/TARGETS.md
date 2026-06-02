@@ -8,3 +8,12 @@ Tests whether a system can select answer-supporting evidence for multi-hop Hotpo
 - **Benefit metrics:** `gold_title_precision`, `gold_title_recall`, `gold_title_f1` (higher is better)
 - **Constraint metric:** `fixed_k_compliance` (higher is better)
 - **How to run:** `bash scripts/evaluate.sh`
+
+## Extension: hotpotqa_fixed_k3
+
+Tests the same fixed-budget evidence assembly problem with three visible evidence slots, matching the paper's standard HotpotQA setting after the strict `k=1` bottleneck.
+
+- **Primary metric:** `answer_supported` (higher is better)
+- **Benefit metrics:** `gold_title_precision`, `gold_title_recall`, `gold_title_f1` (higher is better)
+- **Constraint metric:** `fixed_k_compliance` (higher is better)
+- **How to run:** `K_VALUES="1 3" bash scripts/reproduce.sh`

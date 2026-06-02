@@ -20,6 +20,6 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python baseline/basic_rag.py \
   --data data/downloads/hotpotqa/validation.parquet \
-  --output checkpoints/basic_hotpotqa_k1.jsonl \
+  --output "checkpoints/basic_hotpotqa_k${K:-1}.jsonl" \
   --limit "${LIMIT:-200}" \
   --k "${K:-1}"

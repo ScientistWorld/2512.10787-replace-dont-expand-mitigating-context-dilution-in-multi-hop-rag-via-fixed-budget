@@ -56,21 +56,28 @@ def main() -> None:
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
     parser.add_argument("--basic", default="checkpoints/basic_hotpotqa_k1.jsonl")
     parser.add_argument("--seal", default="checkpoints/seal_hotpotqa_k1.jsonl")
+    parser.add_argument("--basic-k3", default="checkpoints/basic_hotpotqa_k3.jsonl")
+    parser.add_argument("--seal-k3", default="checkpoints/seal_hotpotqa_k3.jsonl")
     parser.add_argument("--limit", type=int, default=200)
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
     examples = load_hotpotqa(args.data, limit=args.limit)
-    scores = {
-        "experiments": {
-            "hotpotqa_fixed_k1": {
-                "results": {
-                    "basic_rag": _score_method(examples, _load_predictions(Path(args.basic))),
-                    "seal_rag": _score_method(examples, _load_predictions(Path(args.seal))),
-                }
+    experiments = {}
+    for name, basic_path, seal_path in [
+        ("hotpotqa_fixed_k1", Path(args.basic), Path(args.seal)),
+        ("hotpotqa_fixed_k3", Path(args.basic_k3), Path(args.seal_k3)),
+    ]:
+        results = {}
+        if basic_path.exists():
+            results["basic_rag"] = _score_method(examples, _load_predictions(basic_path))
+        if seal_path.exists():
+            results["seal_rag"] = _score_method(examples, _load_predictions(seal_path))
+        if results:
+            experiments[name] = {
+                "results": results
             }
-        }
-    }
+    scores = {"experiments": experiments}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(scores, f, indent=2)

@@ -13,7 +13,7 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python method/seal_rag.py \
   --data data/downloads/hotpotqa/validation.parquet \
-  --output checkpoints/seal_hotpotqa_k1.jsonl \
+  --output "checkpoints/seal_hotpotqa_k${K:-1}.jsonl" \
   --limit "${LIMIT:-200}" \
   --k "${K:-1}" \
   --loops "${LOOPS:-3}"

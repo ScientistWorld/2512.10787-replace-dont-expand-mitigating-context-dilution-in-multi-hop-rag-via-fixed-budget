@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -28,5 +28,10 @@
 - Reviewed successful job `c13e6e5e-6b0`; `scores.json` validated and import separation checks passed.
 - SEAL-RAG improved answer support over Basic RAG by 1 point at fixed `k=1`, but evidence-title metrics remained below Basic RAG.
 - Tightened replacement justification for the next CPU run; `core_claim` is not claimed yet.
+
+### [2026-06-02 16:32] - core_claim
+- Reviewed successful job `8508e341-02b`; validation and structure checks passed.
+- SEAL-RAG improved `answer_supported` over Basic RAG from 33.5 to 37.5 while preserving `fixed_k_compliance=100.0` at `k=1`.
+- Evidence-title F1 is close to Basic RAG but slightly lower, so the next job expands to the paper's `k=3` HotpotQA setting before claiming any higher milestone.
 
 ## Stop Justification

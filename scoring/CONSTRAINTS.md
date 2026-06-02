@@ -6,7 +6,7 @@ Use the HotpotQA distractor validation parquet downloaded by `scripts/download.s
 
 ## Evidence Budget
 
-For `hotpotqa_fixed_k1`, every output row must declare `k=1` and provide exactly one evidence item. Returning extra passages, hidden context, or evaluator-only artifacts violates the fixed-budget claim.
+For `hotpotqa_fixed_k1`, every output row must declare `k=1` and provide exactly one evidence item. For `hotpotqa_fixed_k3`, every output row must declare `k=3` and provide exactly three evidence items. Returning extra passages, hidden context, or evaluator-only artifacts violates the fixed-budget claim.
 
 ## Labels
 
@@ -20,7 +20,7 @@ Evaluation must read method outputs from `checkpoints/*.jsonl`; it must not rege
 
 - [ ] Default experiment uses the HotpotQA validation file from `scripts/download.sh`
 - [ ] Default experiment uses the seeded 200-example slice
-- [ ] Each default output row has `k=1`
-- [ ] Each default output row contains exactly one evidence item
+- [ ] Each `hotpotqa_fixed_k1` output row has `k=1` and exactly one evidence item
+- [ ] Each `hotpotqa_fixed_k3` output row has `k=3` and exactly three evidence items
 - [ ] Method does not use gold answers or supporting-fact titles during evidence selection
 - [ ] Evaluation is run through `scripts/evaluate.sh`

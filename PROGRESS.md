@@ -15,16 +15,18 @@ Job `ba7d8ac7-c92` ran Basic RAG, SEAL-RAG, and evaluation on 200 HotpotQA valid
 
 Job `c13e6e5e-6b0` validated the fixed schema successfully. It showed that the tuned controller improves the primary answer-support metric slightly over Basic RAG while preserving fixed budget, but still loses too much evidence-title quality to claim the full core result.
 
+Job `8508e341-02b` validated the stricter replacement gate and reached `core_claim`: SEAL-RAG improved the primary answer-support proxy by 4 points over Basic RAG under the strict `k=1` budget, while keeping exactly one visible evidence slot for every example.
+
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
 |---|---:|---:|---:|---:|---:|
 | Basic RAG | 33.5 | 84.5 | 42.25 | 56.33 | 100.0 |
-| SEAL-RAG | 34.5 | 65.0 | 32.5 | 43.33 | 100.0 |
+| SEAL-RAG | 37.5 | 83.0 | 41.5 | 55.33 | 100.0 |
 
-This remains at `method_runs`: the primary metric is above Basic RAG, but the evidence-quality drop indicates the replacement policy is still too permissive.
+This supports the central fixed-budget replacement claim on the minimum HotpotQA setting. The next run adds the paper's `k=3` HotpotQA setting to test whether the gain persists with a larger fixed evidence buffer.
 
 ## Remaining
 
-- Confirm whether the stricter replacement gate improves over Basic RAG on answer support or evidence quality.
+- Run the added `hotpotqa_fixed_k3` experiment and compare it against the paper's Table 2 values.
 
 ## Issues
 
@@ -33,6 +35,7 @@ This remains at `method_runs`: the primary metric is above Basic RAG, but the ev
 - Job `df715b23-261` reached dataset loading but failed because pandas returned array-like nested fields whose truth value is ambiguous. Fixed the HotpotQA loader to explicitly convert nested Arrow/Numpy values to lists before iterating.
 - Job `ba7d8ac7-c92` completed method execution and evaluation but failed validation because `n` was not declared in `reference.json`. Fixed the evaluator to emit only scientific metrics and tightened SEAL-RAG replacement utility around original-question relevance, title-gap coverage, and gap coverage.
 - Job `c13e6e5e-6b0` passed validation. It improved `answer_supported` from 33.5 to 34.5 versus Basic RAG but still reduced gold-title F1 from 56.33 to 43.33, so the next run uses a stricter replacement justification based on anchored gaps and an original-question score floor.
+- Job `8508e341-02b` passed validation with `answer_supported=37.5`, `gold_title_precision=83.0`, and `fixed_k_compliance=100.0` for SEAL-RAG at `k=1`.
 
 ## Deviations from Paper
 

@@ -20,20 +20,23 @@ df = pd.read_parquet("data/downloads/hotpotqa/validation.parquet")
 print(f"HotpotQA validation rows: {len(df)}")
 PY
 
-# Regenerate scores after the schema fix and replacement-policy tuning.
-LIMIT=200 K=1 bash scripts/baseline.sh
-LIMIT=200 K=1 LOOPS=3 bash scripts/method.sh
+# Regenerate scores for the core k=1 setting and the k=3 extension.
+for RETRIEVAL_K in 1 3; do
+  LIMIT=200 K="${RETRIEVAL_K}" bash scripts/baseline.sh
+  LIMIT=200 K="${RETRIEVAL_K}" LOOPS=3 bash scripts/method.sh
+done
 python - <<'PY'
 import json
 from collections import Counter
 
-events = Counter()
-rows = 0
-with open("checkpoints/seal_hotpotqa_k1.jsonl", encoding="utf-8") as f:
-    for line in f:
-        row = json.loads(line)
-        rows += 1
-        events.update(t.get("event", "unknown") for t in row.get("trace", []))
-print(f"SEAL trace rows: {rows}; events: {dict(events)}")
+for path in ["checkpoints/seal_hotpotqa_k1.jsonl", "checkpoints/seal_hotpotqa_k3.jsonl"]:
+    events = Counter()
+    rows = 0
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            rows += 1
+            events.update(t.get("event", "unknown") for t in row.get("trace", []))
+    print(f"{path}: rows={rows}; events={dict(events)}")
 PY
 python validate.py --compare
