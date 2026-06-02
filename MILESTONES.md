@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -24,5 +24,10 @@
 - Continuation audit found the implementation is a recognizable SEAL-RAG controller rather than a surrogate.
 - Added scaffolding for the paper's HotpotQA `k=1` loop-budget ablation before submitting a CPU validation job.
 
+### [2026-06-02 16:36] - secondary_claims
+- Job `3a339cfe-b08` reran the fixed-budget and loop-budget experiments after fixing dwell-guard behavior.
+- The final HotpotQA 1,000-example scores preserve fixed evidence budgets at `k=1` and `k=3` while SEAL-RAG improves answer support and evidence-title metrics over Basic RAG.
+- The loop-budget ablation now shows the expected first-repair effect at `k=1`: `L=1` improves answer support from `35.6` to `36.8` with `fixed_k_compliance=100.0`; deeper-loop gains are positive but not monotonic in this scaled local reproduction.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.

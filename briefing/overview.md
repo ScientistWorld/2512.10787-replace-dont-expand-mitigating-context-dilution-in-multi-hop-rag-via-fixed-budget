@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA reproduction of the fixed `k=1` and `k=3` settings with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation.
+The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA reproduction of the fixed `k=1` and `k=3` settings with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The final reproduction reaches `secondary_claims`: it reproduces the fixed-budget improvement at two evidence budgets and qualitatively reproduces the first-repair benefit in the loop-budget ablation.
 
 ## Key Results
 
@@ -15,3 +15,5 @@ The paper studies multi-hop RAG under strict context budgets. It argues that add
 - Paper Table 1 reports fixed-budget evidence precision near 86 to 91 percent for SEAL-RAG at `k=1`.
 - Paper Table 2 reports SEAL-RAG improves HotpotQA `k=3` answer correctness while maintaining the fixed three-passage budget.
 - Paper Table 5 reports a large first-repair gain in the HotpotQA `k=1` loop-budget ablation.
+- Reproduced HotpotQA 1,000-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`35.9` vs `35.6`) and `k=3` (`68.6` vs `68.3`) while maintaining `fixed_k_compliance=100.0`.
+- The reproduced loop-budget ablation improves from `35.6` at `L=0` to `36.8` at `L=1`, with all loop settings preserving the one-passage budget.

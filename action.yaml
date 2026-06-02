@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "CPU rerun after fixing SEAL dwell guard so L=1 can perform the first repair; regenerate fixed-k and loop-budget scores."
+milestone: secondary_claims
+notes: "Job 3a339cfe-b08 passed after the dwell-guard fix. Fixed-budget HotpotQA k=1/k=3 and loop-budget L=0/1/3/5 scores are packaged; first-repair secondary claim is reproduced qualitatively."

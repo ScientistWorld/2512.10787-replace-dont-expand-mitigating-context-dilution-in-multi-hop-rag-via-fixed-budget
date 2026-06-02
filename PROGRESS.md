@@ -31,6 +31,8 @@ Job `b192ffaa-089` regenerated the HotpotQA artifacts and successfully produced 
 
 Job `05010786-f14` scored the loop-budget experiment, but the ablation exposed a controller bug: `L=1` made no replacements because the dwell guard protected the initial retrieval items at the first repair step. The paper's dwell-time guard should protect newly inserted items for one iteration, not all initial items. Fixed `method/seal_rag.py` so dwell protection applies only when `inserted_at > 0`.
 
+Job `3a339cfe-b08` reran the full CPU reproduction after the dwell-guard fix. It passed `validate.py --compare`, regenerated all fixed-budget and loop-budget artifacts, and supports `secondary_claims`: the core fixed-budget HotpotQA result remains positive at both `k=1` and `k=3`, and the Table 5-style loop-budget ablation shows that enabling the first repair improves answer support over the no-repair condition while preserving `fixed_k_compliance=100.0`.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -45,24 +47,34 @@ Job `05010786-f14` scored the loop-budget experiment, but the ablation exposed a
 | Basic RAG | 67.0 | 49.83 | 74.5 | 59.70 | 100.0 |
 | SEAL-RAG | 69.5 | 50.00 | 74.75 | 59.90 | 100.0 |
 
-`k=1` on the 1,000-example paper slice after the final tuning pass:
+`k=1` on the 1,000-example paper slice after the final rerun:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
 |---|---:|---:|---:|---:|---:|
 | Basic RAG | 35.6 | 86.8 | 43.4 | 57.87 | 100.0 |
-| SEAL-RAG | 36.8 | 86.3 | 43.15 | 57.53 | 100.0 |
+| SEAL-RAG | 35.9 | 88.0 | 44.0 | 58.67 | 100.0 |
 
-`k=3` on the 1,000-example paper slice after the final tuning pass:
+`k=3` on the 1,000-example paper slice after the final rerun:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
 |---|---:|---:|---:|---:|---:|
 | Basic RAG | 68.3 | 50.77 | 75.95 | 60.84 | 100.0 |
-| SEAL-RAG | 69.2 | 51.00 | 76.30 | 61.12 | 100.0 |
+| SEAL-RAG | 68.6 | 50.90 | 76.15 | 61.00 | 100.0 |
+
+`k=1` loop-budget ablation on the 1,000-example paper slice:
+
+| Variant | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
+|---|---:|---:|---:|---:|---:|
+| SEAL-RAG L=0 | 35.6 | 86.8 | 43.4 | 57.87 | 100.0 |
+| SEAL-RAG L=1 | 36.8 | 86.3 | 43.15 | 57.53 | 100.0 |
+| SEAL-RAG L=3 | 35.9 | 87.9 | 43.95 | 58.60 | 100.0 |
+| SEAL-RAG L=5 | 36.7 | 86.5 | 43.25 | 57.67 | 100.0 |
+
+The loop ablation reproduces the direction of the paper's repair-budget claim at the first repair step (`L=1` improves answer support by 1.2 points over `L=0`) and keeps the one-slot budget fixed. It does not reproduce the paper's large monotonic gain with deeper loops, which is expected to be sensitive to the paper's GPT/Pinecone stack and learned semantic retrieval quality.
 
 ## Remaining
 
-- The next submitted CPU job will regenerate all HotpotQA artifacts and score the new loop-budget ablation. If the expected first-repair trend holds, this supports moving from `core_claim_plus` to `secondary_claims`.
-- Higher milestones after that would require reproducing additional datasets/backbones from the paper's broader tables.
+- Higher milestones would require reproducing additional datasets/backbones from the paper's broader tables and improving the local loop controller enough to match the paper's larger monotonic gains for `L=3` and `L=5`.
 
 ## Issues
 
@@ -78,6 +90,7 @@ Job `05010786-f14` scored the loop-budget experiment, but the ablation exposed a
 - Job `b7ce0ead-412` passed validation on the 1,000-example default after the tuning pass and restored a positive `k=1` support gain while improving the `k=3` gain.
 - Job `b192ffaa-089` passed but did not score the new loop-budget experiment because the final evaluation call was missing after artifact generation. Fixed in `scripts/run.sh`; the next CPU job should update `scoring/scores.json` with `hotpotqa_loop_budget_k1`.
 - Job `05010786-f14` passed and scored `hotpotqa_loop_budget_k1`, but revealed the first repair was blocked by an over-broad dwell guard. Fixed the guard and resubmitted.
+- Job `3a339cfe-b08` passed after the dwell fix. It updated `scoring/scores.json` with fixed-budget and loop-budget scores, but the deeper-loop ablation remains non-monotonic, so this workspace stops at `secondary_claims` rather than `majority`.
 
 ## Deviations from Paper
 
