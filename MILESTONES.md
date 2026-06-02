@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: majority**
 
 ## Progress Log
 
@@ -40,3 +40,9 @@
 - SEAL-RAG improves HotpotQA `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) with `fixed_k_compliance=100.0`.
 - The HotpotQA loop-budget ablation improves from `L=0` (`35.6`) to `L=1` (`37.4`) while preserving the one-passage budget.
 - Added a 2WikiMultiHopQA `k=1,3,5` expansion and submitting it for validation before considering `majority`.
+
+### [2026-06-02 17:02] - majority
+- CPU validation of the 2WikiMultiHopQA expansion passed and `validate.py --compare` reports all six experiment groups.
+- SEAL-RAG improves over Basic RAG on 2Wiki at `k=1` (`23.5` vs `21.5`), `k=3` (`56.0` vs `55.0`), and `k=5` (`64.5` vs `64.0`) with `fixed_k_compliance=100.0`.
+- The reproduction now covers HotpotQA fixed-budget results, HotpotQA loop-budget ablation, and 2Wiki fixed-budget generalization/context-dilution settings.
+- The remaining gaps are stronger baselines/backbones, Adaptive-k, and the paper's much larger precision gains, so the milestone stops at `majority`.

@@ -39,6 +39,6 @@
 - [x] `core_claim`
 - [x] `core_claim_plus`
 - [x] `secondary_claims`
-- [ ] `majority`
+- [x] `majority`
 - [ ] `near_complete`
 - [ ] `full`

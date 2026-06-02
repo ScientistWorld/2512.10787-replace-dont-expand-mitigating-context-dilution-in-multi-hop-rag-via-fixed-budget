@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA and 2WikiMultiHopQA reproduction with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The validated HotpotQA reproduction reaches `secondary_claims`: it reproduces fixed-budget improvement at two evidence budgets and qualitatively reproduces the first-repair benefit in the loop-budget ablation. A 2Wiki expansion is implemented and pending validation.
+The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA and 2WikiMultiHopQA reproduction with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The final reproduction reaches `majority`: it covers HotpotQA fixed-budget results, the HotpotQA loop-budget ablation, and 2Wiki fixed-budget generalization/context-dilution settings. The local gains are much smaller than the paper's GPT/Pinecone results but preserve the direction across the implemented benchmark groups.
 
 ## Key Results
 
@@ -18,3 +18,4 @@ The paper studies multi-hop RAG under strict context budgets. It argues that add
 - Paper Table 5 reports a large first-repair gain in the HotpotQA `k=1` loop-budget ablation.
 - Reproduced HotpotQA 1,000-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) while maintaining `fixed_k_compliance=100.0`.
 - The reproduced loop-budget ablation improves from `35.6` at `L=0` to `37.4` at `L=1`, with all loop settings preserving the one-passage budget.
+- Reproduced 2WikiMultiHopQA 200-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`23.5` vs `21.5`), `k=3` (`56.0` vs `55.0`), and `k=5` (`64.5` vs `64.0`) with `fixed_k_compliance=100.0`.

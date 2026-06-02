@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: secondary_claims
-notes: "HotpotQA secondary claims are restored. This CPU test validates the new 2WikiMultiHopQA k=1/k=3/k=5 expansion, regenerates all artifacts, and runs validate.py --compare."
+action: done
+milestone: majority
+notes: "Validated HotpotQA fixed-budget and loop-budget results plus 2WikiMultiHopQA k=1/k=3/k=5 generalization. Gains are smaller than the paper's GPT/Pinecone system, but the fixed-budget direction holds across the implemented experiment groups."
