@@ -29,9 +29,9 @@
         },
         "seal_rag": {
           "answer_supported": 69.2,
-          "gold_title_precision": 51.00000000000007,
-          "gold_title_recall": 76.3,
-          "gold_title_f1": 61.119999999999465,
+          "gold_title_precision": 50.96666666666674,
+          "gold_title_recall": 76.25,
+          "gold_title_f1": 61.07999999999946,
           "fixed_k_compliance": 100.0
         }
       }
