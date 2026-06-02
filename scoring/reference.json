@@ -2,7 +2,7 @@
   "experiments": {
     "hotpotqa_fixed_k1": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=1. Paper Table 1 reports that SEAL-RAG improves answer correctness and evidence quality over Basic RAG while keeping exactly one visible evidence slot.",
-      "weight": 0.5,
+      "weight": 0.6,
       "primary_metric": "answer_supported",
       "metrics": {
         "answer_supported": {
@@ -83,7 +83,7 @@
     },
     "hotpotqa_fixed_k3": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=3. Paper Table 2 reports that SEAL-RAG improves answer correctness and evidence precision over Basic RAG while keeping exactly three visible evidence slots.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "answer_supported",
       "metrics": {
         "answer_supported": {

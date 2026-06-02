@@ -1,10 +1,24 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
+import re
+from dataclasses import dataclass
 from pathlib import Path
 
 from data.hotpotqa import answer_in_text, load_multihop_examples, normalize_title
+
+
+FIXED_RE = re.compile(r"(?P<prefix>.+)_hotpotqa_k(?P<k>[13])\.jsonl$")
+
+
+@dataclass(frozen=True)
+class Artifact:
+    experiment: str
+    method_key: str
+    path: Path
+    expected_k: int
 
 
 def _load_predictions(path: Path) -> dict[str, dict]:
@@ -24,6 +38,36 @@ def _declares_expected_k(row: dict, expected_k: int) -> bool:
         return int(row.get("k", -1)) == expected_k
     except (TypeError, ValueError):
         return False
+
+
+def _method_name(path: Path, fallback_prefix: str) -> str:
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                row = json.loads(line)
+                return str(row.get("method") or fallback_prefix)
+    return fallback_prefix
+
+
+def _discover_artifacts(prediction_glob: str) -> list[Artifact]:
+    artifacts: list[Artifact] = []
+    for path_str in sorted(glob.glob(prediction_glob)):
+        path = Path(path_str)
+        if not path.is_file():
+            continue
+        fixed_match = FIXED_RE.fullmatch(path.name)
+        if fixed_match is None:
+            continue
+        k = int(fixed_match.group("k"))
+        artifacts.append(
+            Artifact(
+                experiment=f"hotpotqa_fixed_k{k}",
+                method_key=_method_name(path, fixed_match.group("prefix")),
+                path=path,
+                expected_k=k,
+            )
+        )
+    return artifacts
 
 
 def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> dict[str, float]:
@@ -107,25 +151,31 @@ def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> di
     return scores
 
 
-def _fixed_k_experiment(examples, name: str, basic_path: Path, seal_path: Path, expected_k: int) -> tuple[str, dict] | None:
-    results = {}
-    if basic_path.exists():
-        results["basic_rag"] = _score_method(examples, _load_predictions(basic_path), expected_k)
-    if seal_path.exists():
-        results["seal_rag"] = _score_method(examples, _load_predictions(seal_path), expected_k)
-    if not results:
-        return None
-    return name, {"results": results}
+def _build_scores(examples, artifacts: list[Artifact]) -> dict:
+    experiments: dict[str, dict] = {}
+    for artifact in artifacts:
+        experiment = experiments.setdefault(artifact.experiment, {"results": {}})
+        if artifact.method_key in experiment["results"]:
+            raise ValueError(
+                f"duplicate artifact for {artifact.experiment}/{artifact.method_key}: {artifact.path}"
+            )
+        experiment["results"][artifact.method_key] = _score_method(
+            examples,
+            _load_predictions(artifact.path),
+            artifact.expected_k,
+        )
+    return experiments
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
     parser.add_argument("--twiki-data", default="data/downloads/2wikimultihopqa/dev.json")
-    parser.add_argument("--basic", default="checkpoints/basic_hotpotqa_k1.jsonl")
-    parser.add_argument("--seal", default="checkpoints/seal_hotpotqa_k1.jsonl")
-    parser.add_argument("--basic-k3", default="checkpoints/basic_hotpotqa_k3.jsonl")
-    parser.add_argument("--seal-k3", default="checkpoints/seal_hotpotqa_k3.jsonl")
+    parser.add_argument(
+        "--prediction-glob",
+        default="checkpoints/*_hotpotqa_k*.jsonl",
+        help="Prediction artifacts to score. Files must be named <prefix>_hotpotqa_k1.jsonl or <prefix>_hotpotqa_k3.jsonl.",
+    )
     parser.add_argument("--twiki-basic-k1", default="checkpoints/basic_2wiki_k1.jsonl")
     parser.add_argument("--twiki-seal-k1", default="checkpoints/seal_2wiki_k1.jsonl")
     parser.add_argument("--twiki-basic-k3", default="checkpoints/basic_2wiki_k3.jsonl")
@@ -151,14 +201,7 @@ def main() -> None:
     args = parser.parse_args()
 
     examples = load_multihop_examples("hotpotqa", args.data, limit=args.limit)
-    experiments = {}
-    for name, basic_path, seal_path, expected_k in [
-        ("hotpotqa_fixed_k1", Path(args.basic), Path(args.seal), 1),
-        ("hotpotqa_fixed_k3", Path(args.basic_k3), Path(args.seal_k3), 3),
-    ]:
-        experiment = _fixed_k_experiment(examples, name, basic_path, seal_path, expected_k)
-        if experiment is not None:
-            experiments[experiment[0]] = experiment[1]
+    experiments = _build_scores(examples, _discover_artifacts(args.prediction_glob))
     if args.include_loop_budget:
         loop_results = {}
         for loops, path in [

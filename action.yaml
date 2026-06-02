@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: secondary_claims
-notes: "Final verification passed on 2026-06-02: HotpotQA fixed-budget SEAL-RAG gym is packaged, scores validate, and reproduced k=1/k=3 gains plus documented limitations support secondary_claims."
+notes: "Final verifier CPU smoke job: regenerate default/train/test scores with the generalized evaluator and run validate.py --compare."
