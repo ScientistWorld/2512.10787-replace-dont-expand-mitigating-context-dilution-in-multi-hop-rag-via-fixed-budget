@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Fixed HotpotQA nested parquet field conversion after df715b23-261. Retry CPU job: run Basic RAG and SEAL-RAG on 200 examples, write scores.json, and validate comparison."
+milestone: method_runs
+notes: "Fixed scores.json metric contract and tuned SEAL-RAG replacement utility after ba7d8ac7-c92. Run CPU reproduction on 200 HotpotQA examples and validate regenerated scores."

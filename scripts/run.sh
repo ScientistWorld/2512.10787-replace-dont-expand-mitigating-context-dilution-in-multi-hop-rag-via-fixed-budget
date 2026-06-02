@@ -20,6 +20,7 @@ df = pd.read_parquet("data/downloads/hotpotqa/validation.parquet")
 print(f"HotpotQA validation rows: {len(df)}")
 PY
 
+# Regenerate scores after the schema fix and replacement-policy tuning.
 LIMIT=200 K=1 bash scripts/baseline.sh
 LIMIT=200 K=1 LOOPS=3 bash scripts/method.sh
 python validate.py --compare

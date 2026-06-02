@@ -3,7 +3,6 @@
     "hotpotqa_fixed_k1": {
       "results": {
         "basic_rag": {
-          "n": 200,
           "answer_supported": 33.5,
           "gold_title_precision": 84.5,
           "gold_title_recall": 42.25,
@@ -11,7 +10,6 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "n": 200,
           "answer_supported": 33.5,
           "gold_title_precision": 48.5,
           "gold_title_recall": 24.25,

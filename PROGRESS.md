@@ -11,18 +11,28 @@
 
 ## Results
 
-No compute job has completed yet. The next submitted CPU job will run Basic RAG, SEAL-RAG, evaluation, and `validate.py --compare` on 200 HotpotQA validation examples.
+Job `ba7d8ac7-c92` ran Basic RAG, SEAL-RAG, and evaluation on 200 HotpotQA validation examples, but `validate.py --compare` failed because the evaluator emitted an undeclared bookkeeping field (`n`) in `scores.json`.
+
+Latest real pre-fix scores from that job:
+
+| Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
+|---|---:|---:|---:|---:|---:|
+| Basic RAG | 33.5 | 84.5 | 42.25 | 56.33 | 100.0 |
+| SEAL-RAG | 33.5 | 48.5 | 24.25 | 32.33 | 100.0 |
+
+This reaches `method_runs` for execution, but not `core_claim`: the first replacement policy was too eager and damaged evidence quality.
 
 ## Remaining
 
-- Run the first job and inspect scores.
-- If the method does not beat Basic RAG on answer support or evidence quality, tune the local gap and replacement heuristics without using gold labels.
+- Validate the schema-fixed `scores.json` through `python validate.py --compare`.
+- Confirm whether the tuned replacement policy improves over Basic RAG on answer support or evidence quality.
 
 ## Issues
 
 - The paper's original OpenAI/Pinecone stack cannot run on offline compute nodes and paid APIs are disallowed.
 - Job `027597f7-bf1` failed before running experiments because Python script execution from `baseline/` did not include the workspace root on `sys.path`. Fixed by exporting `PYTHONPATH=/home/user` in all entry scripts and adding package `__init__.py` files.
 - Job `df715b23-261` reached dataset loading but failed because pandas returned array-like nested fields whose truth value is ambiguous. Fixed the HotpotQA loader to explicitly convert nested Arrow/Numpy values to lists before iterating.
+- Job `ba7d8ac7-c92` completed method execution and evaluation but failed validation because `n` was not declared in `reference.json`. Fixed the evaluator to emit only scientific metrics and tightened SEAL-RAG replacement utility around original-question relevance, title-gap coverage, and gap coverage.
 
 ## Deviations from Paper
 

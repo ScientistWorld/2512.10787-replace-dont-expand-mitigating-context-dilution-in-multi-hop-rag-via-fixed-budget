@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 - Reviewed failed job `df715b23-261`.
 - Fixed HotpotQA parquet loader handling for array-like nested fields.
 - Resubmitting the CPU reproduction job; no method run has completed yet.
+
+### [2026-06-02 16:18] - method_runs
+- Reviewed job `ba7d8ac7-c92`; Basic RAG, SEAL-RAG, and evaluation executed on 200 HotpotQA examples.
+- Validation failed only because `scores.json` included undeclared sample-count field `n`.
+- Fixed the evaluator metric contract and tuned the replacement controller after observing that the first policy over-replaced strong evidence.
 
 ## Stop Justification

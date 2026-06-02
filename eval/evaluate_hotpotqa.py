@@ -43,7 +43,6 @@ def _score_method(examples, predictions: dict[str, dict]) -> dict[str, float]:
         fixed_k_ok.append(1.0 if len(evidence) == int(row.get("k", len(evidence))) else 0.0)
     n = max(1, len(precisions))
     return {
-        "n": len(precisions),
         "answer_supported": 100.0 * sum(answer_supported) / n,
         "gold_title_precision": 100.0 * sum(precisions) / n,
         "gold_title_recall": 100.0 * sum(recalls) / n,

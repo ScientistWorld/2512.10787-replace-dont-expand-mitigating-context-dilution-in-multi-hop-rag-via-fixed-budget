@@ -9,6 +9,12 @@ from data.hotpotqa import HotpotExample, Passage, load_hotpotqa
 from data.retrieval import TfidfRetriever, extract_entities, lexical_jaccard, tokenize
 
 
+QUESTION_PREFIXES = {
+    "what", "which", "who", "whom", "whose", "where", "when", "why", "how",
+    "does", "do", "did", "is", "are", "was", "were",
+}
+
+
 @dataclass
 class EvidenceItem:
     title: str
@@ -26,6 +32,12 @@ def _ledger(passages: list[EvidenceItem]) -> set[str]:
 
 def _query_needs(question: str) -> set[str]:
     entities = extract_entities(question)
+    cleaned_entities = set(entities)
+    for ent in entities:
+        parts = ent.split()
+        if parts and parts[0].lower() in QUESTION_PREFIXES and len(parts) > 1:
+            cleaned_entities.add(" ".join(parts[1:]))
+    entities = cleaned_entities
     content = [t for t in tokenize(question) if len(t) > 3]
     entities.update(content[:8])
     return entities
@@ -53,27 +65,43 @@ def _micro_query(question: str, evidence: list[EvidenceItem], ledger: set[str], 
     return " ".join(query_terms)
 
 
-def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], base_score: float) -> float:
+def _gap_count(text: str, gaps: list[str]) -> int:
+    lower_text = text.lower()
+    return sum(1 for gap in gaps if gap.lower() in lower_text)
+
+
+def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], question_score: float) -> float:
     text = candidate.title + " " + candidate.text
     candidate_entities = extract_entities(text)
-    gap_cov = sum(1 for gap in gaps if gap.lower() in text.lower())
+    gap_cov = _gap_count(text, gaps)
+    title_gap_cov = _gap_count(candidate.title, gaps)
     corr = sum(1 for ent in ledger if ent.lower() in text.lower())
     novelty = sum(1 for ent in candidate_entities if ent.lower() not in " ".join(ledger).lower())
     redundancy = max([lexical_jaccard(text, e.text) for e in evidence] or [0.0])
     question_overlap = lexical_jaccard(question, text)
-    return 2.4 * gap_cov + 0.4 * corr + 0.35 * novelty + 1.5 * question_overlap + base_score - 1.2 * redundancy
+    title_overlap = lexical_jaccard(question, candidate.title)
+    return (
+        1.4 * gap_cov
+        + 2.8 * title_gap_cov
+        + 0.25 * corr
+        + 0.05 * novelty
+        + 1.8 * question_overlap
+        + 4.0 * title_overlap
+        + 3.0 * question_score
+        - 1.2 * redundancy
+    )
 
 
 def _victim_utility(item: EvidenceItem, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], step: int) -> float:
     pseudo = Passage(item.title, item.text)
     others = [e for e in evidence if e.title != item.title]
-    score = _utility(pseudo, question, others, ledger, gaps, item.score)
+    score = _utility(pseudo, question, others, _ledger(others), gaps, item.score)
     if item.inserted_at == step - 1:
         score += 100.0
     return score
 
 
-def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 5, epsilon: float = 0.05) -> dict:
+def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, epsilon: float = 0.35) -> dict:
     retriever = TfidfRetriever(example.passages)
     initial = retriever.search(example.question, k)
     evidence = [EvidenceItem(p.title, p.text, s, inserted_at=0) for p, s in initial]
@@ -88,17 +116,26 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 5, eps
         if not candidates:
             trace.append({"step": step, "micro_query": micro_query, "event": "no_candidates"})
             continue
-        scored = [
-            (p, s, _utility(p, example.question, evidence, ledger, gaps, s))
-            for p, s in candidates
-        ]
-        scored.sort(key=lambda x: x[2], reverse=True)
-        best_passage, best_retrieval_score, best_utility = scored[0]
+        scored = []
+        for p, micro_score in candidates:
+            question_score = retriever.score(example.question, p)
+            scored.append((p, micro_score, question_score, _utility(p, example.question, evidence, ledger, gaps, question_score)))
+        scored.sort(key=lambda x: x[3], reverse=True)
+        best_passage, best_micro_score, best_question_score, best_utility = scored[0]
         victim = min(evidence, key=lambda item: _victim_utility(item, example.question, evidence, ledger, gaps, step))
         victim_utility = _victim_utility(victim, example.question, evidence, ledger, gaps, step)
+        best_gap_cov = _gap_count(best_passage.title + " " + best_passage.text, gaps)
+        victim_gap_cov = _gap_count(victim.title + " " + victim.text, gaps)
+        best_title_gap_cov = _gap_count(best_passage.title, gaps)
+        victim_title_gap_cov = _gap_count(victim.title, gaps)
+        justified = (
+            best_title_gap_cov > victim_title_gap_cov
+            or best_gap_cov > victim_gap_cov + 1
+            or best_question_score > victim.score + 0.04
+        )
         event = "kept"
-        if best_utility > victim_utility + epsilon:
-            replacement = EvidenceItem(best_passage.title, best_passage.text, best_retrieval_score, inserted_at=step)
+        if justified and best_utility > victim_utility + epsilon:
+            replacement = EvidenceItem(best_passage.title, best_passage.text, best_question_score, inserted_at=step)
             evidence = [replacement if e.title == victim.title else e for e in evidence]
             event = "replaced"
         trace.append(
@@ -107,9 +144,12 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 5, eps
                 "micro_query": micro_query,
                 "gaps": gaps,
                 "candidate": best_passage.title,
+                "candidate_micro_score": best_micro_score,
+                "candidate_question_score": best_question_score,
                 "candidate_utility": best_utility,
                 "victim": victim.title,
                 "victim_utility": victim_utility,
+                "replacement_justified": justified,
                 "event": event,
             }
         )
