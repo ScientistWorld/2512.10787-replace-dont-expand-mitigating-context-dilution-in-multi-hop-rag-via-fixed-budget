@@ -9,4 +9,9 @@
 - Implemented local fixed-k SEAL-RAG controller, Basic RAG baseline, and evaluator.
 - Prepared first CPU job; no run has completed yet, so no higher milestone is claimed.
 
+### [2026-06-02 16:02] - none
+- Reviewed failed job `027597f7-bf1`.
+- Fixed container import path failure in scripts and package layout.
+- Resubmitting the same CPU reproduction job; no method run has completed yet.
+
 ## Stop Justification

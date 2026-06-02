@@ -16,6 +16,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python baseline/basic_rag.py \
   --data data/downloads/hotpotqa/validation.parquet \

@@ -17,6 +17,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 LIMIT="${LIMIT:-200}" K="${K:-1}" bash scripts/baseline.sh
 LIMIT="${LIMIT:-200}" K="${K:-1}" LOOPS="${LOOPS:-3}" bash scripts/method.sh

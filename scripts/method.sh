@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python method/seal_rag.py \
   --data data/downloads/hotpotqa/validation.parquet \
