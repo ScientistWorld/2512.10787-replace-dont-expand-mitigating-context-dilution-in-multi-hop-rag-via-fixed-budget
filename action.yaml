@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Audited download paths and public fetches; fixed data/downloads placeholder tracking while leaving fetched datasets ignored."
+notes: "Regenerate HotpotQA official scores with the expanded guardrail evaluator, train/test scores, and validate.py --compare inside the container."

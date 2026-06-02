@@ -19,45 +19,100 @@ def _load_predictions(path: Path) -> dict[str, dict]:
     return rows
 
 
-def _score_method(examples, predictions: dict[str, dict]) -> dict[str, float]:
+def _declares_expected_k(row: dict, expected_k: int) -> bool:
+    try:
+        return int(row.get("k", -1)) == expected_k
+    except (TypeError, ValueError):
+        return False
+
+
+def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> dict[str, float]:
+    answer_supported = []
+    answer_in_gold_evidence = []
+    source_budgeted_answer_supported = []
+    answer_leakage_rate = []
     precisions = []
     recalls = []
     f1s = []
-    answer_supported = []
+    full_gold_coverage = []
     fixed_k_ok = []
+    declared_k_ok = []
+    source_passage_ok = []
+    diversity = []
     for ex in examples:
         row = predictions.get(ex.qid)
         if row is None:
+            answer_supported.append(0.0)
+            answer_in_gold_evidence.append(0.0)
+            source_budgeted_answer_supported.append(0.0)
+            answer_leakage_rate.append(0.0)
+            precisions.append(0.0)
+            recalls.append(0.0)
+            f1s.append(0.0)
+            full_gold_coverage.append(0.0)
+            fixed_k_ok.append(0.0)
+            declared_k_ok.append(0.0)
+            source_passage_ok.append(0.0)
+            diversity.append(0.0)
             continue
+
         evidence = row.get("evidence", [])
-        pred_titles = {normalize_title(e.get("title", "")) for e in evidence}
-        hits = len(pred_titles & ex.gold_titles)
-        precision = hits / max(1, len(pred_titles))
+        pred_titles = [normalize_title(e.get("title", "")) for e in evidence]
+        pred_title_set = set(pred_titles)
+        hits = len(pred_title_set & ex.gold_titles)
+        precision = hits / max(1, len(pred_title_set))
         recall = hits / max(1, len(ex.gold_titles))
         f1 = 0.0 if precision + recall == 0 else 2 * precision * recall / (precision + recall)
         context = "\n".join(e.get("text", "") for e in evidence)
+        gold_context = "\n".join(
+            e.get("text", "") for e in evidence if normalize_title(e.get("title", "")) in ex.gold_titles
+        )
+        source_passages = {(normalize_title(p.title), p.text) for p in ex.passages}
+        required_k = min(expected_k, len(ex.passages))
+        valid_source_budget = len(evidence) == required_k and all(
+            (normalize_title(e.get("title", "")), e.get("text", "")) in source_passages for e in evidence
+        )
+        has_answer = answer_in_text(ex.answer, context)
+        has_gold_answer = answer_in_text(ex.answer, gold_context)
+
+        answer_supported.append(1.0 if has_answer else 0.0)
+        answer_in_gold_evidence.append(1.0 if has_gold_answer else 0.0)
+        source_budgeted_answer_supported.append(1.0 if has_answer and valid_source_budget else 0.0)
+        answer_leakage_rate.append(1.0 if has_answer and not has_gold_answer else 0.0)
         precisions.append(precision)
         recalls.append(recall)
         f1s.append(f1)
-        answer_supported.append(1.0 if answer_in_text(ex.answer, context) else 0.0)
-        expected_k = min(int(row.get("k", len(evidence))), len(ex.passages))
-        fixed_k_ok.append(1.0 if len(evidence) == expected_k else 0.0)
-    n = max(1, len(precisions))
-    return {
+        full_gold_coverage.append(1.0 if ex.gold_titles <= pred_title_set else 0.0)
+        fixed_k_ok.append(1.0 if len(evidence) == required_k else 0.0)
+        declared_k_ok.append(1.0 if _declares_expected_k(row, expected_k) else 0.0)
+        source_passage_ok.append(1.0 if valid_source_budget else 0.0)
+        diversity.append(len(pred_title_set) / max(1, len(evidence)))
+
+    n = max(1, len(examples))
+    scores = {
         "answer_supported": 100.0 * sum(answer_supported) / n,
+        "answer_in_gold_evidence": 100.0 * sum(answer_in_gold_evidence) / n,
+        "source_budgeted_answer_supported": 100.0 * sum(source_budgeted_answer_supported) / n,
+        "answer_leakage_rate": 100.0 * sum(answer_leakage_rate) / n,
         "gold_title_precision": 100.0 * sum(precisions) / n,
         "gold_title_recall": 100.0 * sum(recalls) / n,
         "gold_title_f1": 100.0 * sum(f1s) / n,
         "fixed_k_compliance": 100.0 * sum(fixed_k_ok) / n,
+        "declared_k_compliance": 100.0 * sum(declared_k_ok) / n,
+        "source_passage_compliance": 100.0 * sum(source_passage_ok) / n,
+        "evidence_diversity": 100.0 * sum(diversity) / n,
     }
+    if expected_k > 1:
+        scores["full_gold_coverage"] = 100.0 * sum(full_gold_coverage) / n
+    return scores
 
 
-def _fixed_k_experiment(examples, name: str, basic_path: Path, seal_path: Path) -> tuple[str, dict] | None:
+def _fixed_k_experiment(examples, name: str, basic_path: Path, seal_path: Path, expected_k: int) -> tuple[str, dict] | None:
     results = {}
     if basic_path.exists():
-        results["basic_rag"] = _score_method(examples, _load_predictions(basic_path))
+        results["basic_rag"] = _score_method(examples, _load_predictions(basic_path), expected_k)
     if seal_path.exists():
-        results["seal_rag"] = _score_method(examples, _load_predictions(seal_path))
+        results["seal_rag"] = _score_method(examples, _load_predictions(seal_path), expected_k)
     if not results:
         return None
     return name, {"results": results}
@@ -97,11 +152,11 @@ def main() -> None:
 
     examples = load_multihop_examples("hotpotqa", args.data, limit=args.limit)
     experiments = {}
-    for name, basic_path, seal_path in [
-        ("hotpotqa_fixed_k1", Path(args.basic), Path(args.seal)),
-        ("hotpotqa_fixed_k3", Path(args.basic_k3), Path(args.seal_k3)),
+    for name, basic_path, seal_path, expected_k in [
+        ("hotpotqa_fixed_k1", Path(args.basic), Path(args.seal), 1),
+        ("hotpotqa_fixed_k3", Path(args.basic_k3), Path(args.seal_k3), 3),
     ]:
-        experiment = _fixed_k_experiment(examples, name, basic_path, seal_path)
+        experiment = _fixed_k_experiment(examples, name, basic_path, seal_path, expected_k)
         if experiment is not None:
             experiments[experiment[0]] = experiment[1]
     if args.include_loop_budget:
@@ -113,18 +168,18 @@ def main() -> None:
             (5, Path(args.seal_l5)),
         ]:
             if path.exists():
-                loop_results[f"seal_rag_L{loops}"] = _score_method(examples, _load_predictions(path))
+                loop_results[f"seal_rag_L{loops}"] = _score_method(examples, _load_predictions(path), 1)
         if loop_results:
             experiments["hotpotqa_loop_budget_k1"] = {"results": loop_results}
     twiki_data = Path(args.twiki_data)
     if args.include_2wiki and twiki_data.exists():
         twiki_examples = load_multihop_examples("2wiki", twiki_data, limit=200)
-        for name, basic_path, seal_path in [
-            ("2wiki_fixed_k1", Path(args.twiki_basic_k1), Path(args.twiki_seal_k1)),
-            ("2wiki_fixed_k3", Path(args.twiki_basic_k3), Path(args.twiki_seal_k3)),
-            ("2wiki_fixed_k5", Path(args.twiki_basic_k5), Path(args.twiki_seal_k5)),
+        for name, basic_path, seal_path, expected_k in [
+            ("2wiki_fixed_k1", Path(args.twiki_basic_k1), Path(args.twiki_seal_k1), 1),
+            ("2wiki_fixed_k3", Path(args.twiki_basic_k3), Path(args.twiki_seal_k3), 3),
+            ("2wiki_fixed_k5", Path(args.twiki_basic_k5), Path(args.twiki_seal_k5), 5),
         ]:
-            experiment = _fixed_k_experiment(twiki_examples, name, basic_path, seal_path)
+            experiment = _fixed_k_experiment(twiki_examples, name, basic_path, seal_path, expected_k)
             if experiment is not None:
                 experiments[experiment[0]] = experiment[1]
     scores = {"experiments": experiments}

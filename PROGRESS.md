@@ -44,6 +44,8 @@ Job `cd4fa56f-86c` validated the single-slot stop fix. The HotpotQA fixed-budget
 
 Job `a603545c-8a5` generated 2WikiMultiHopQA expansion artifacts at `k=1`, `k=3`, and `k=5`. SEAL-RAG improved `answer_supported` over Basic RAG on the local 2Wiki slice at each budget, but the system consistency check rejected the expansion because `2wiki_fixed_k1` SEAL-RAG `answer_supported=23.5` was 2.6x below the paper reference value of 61.0. I removed 2Wiki from the accepted scoring contract instead of claiming the paper result. The final accepted milestone is `secondary_claims`.
 
+Continuation audit at 2026-06-02 17:34 found that the accepted HotpotQA benchmark is structurally valid, but the default `scores.json` scorer emitted fewer guardrail metrics than `scoring/reference.json` and the train/test split scorers. I updated `eval/evaluate_hotpotqa.py` so the official evaluator now reports the same source-compliance, leakage, answer-in-gold-evidence, declared-`k`, diversity, and full-gold-coverage diagnostics. The login-node Python lacks `pandas`, so this scoring refresh is being submitted as a CPU container validation job rather than run locally.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -116,6 +118,7 @@ Exploratory 2WikiMultiHopQA 200-example slice, not part of accepted `scores.json
 - Job `662027f3-f99` passed validation after the fidelity patch but exposed a `k=1` regression from over-repair. Fixed by stopping the single-slot controller after an accepted replacement; the next CPU job should verify whether this restores the main `k=1` fixed-budget result.
 - Job `cd4fa56f-86c` passed validation and restored `secondary_claims`. A local 2Wiki loader smoke test on the login-node Python could not run because pandas is not installed there, but pandas is part of `environment/setup.sh`; the next CPU job will validate the new dataset path inside the compute container.
 - Job `a603545c-8a5` generated 2Wiki expansion scores, but the subsequent system validation rejected `2wiki_fixed_k1` because the reproduced primary metric was 2.6x below the paper reference. Fixed by removing 2Wiki from `reference.json`, `scores.json`, `TARGETS.md`, and the default evaluator while documenting the exploratory results here.
+- Local post-audit scoring failed before evaluation because the login-node Python does not have `pandas`; `environment/setup.sh` installs `pandas` and `pyarrow`, so the next CPU container job will regenerate scores and validate the scorer contract in the intended runtime.
 
 ## Deviations from Paper
 

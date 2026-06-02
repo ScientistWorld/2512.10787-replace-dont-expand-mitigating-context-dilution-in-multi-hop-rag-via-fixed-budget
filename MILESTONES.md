@@ -55,3 +55,7 @@
 - System validation rejected the loop-budget split because `reference.json` used the paper's Judge-EM loop table as the reference value for the workspace's `answer_supported` evidence proxy.
 - Removed `hotpotqa_loop_budget_k1` from the accepted default benchmark instead of forcing agreement between different metrics.
 - Final accepted reproduction covers the central HotpotQA fixed-budget claim at `k=1` and `k=3`; SEAL-RAG improves answer support over Basic RAG while preserving fixed evidence budgets.
+
+### [2026-06-02 17:34] - core_claim_plus
+- Aligned the default HotpotQA evaluator with the train/test scoring contract by adding answer-in-gold-evidence, source-budgeted answer support, leakage, declared-`k`, source-passage, diversity, and full-gold-coverage guardrails.
+- Local validation cannot execute because the login-node Python lacks `pandas`; submitting a CPU container job to regenerate official scores and rerun `validate.py --compare`.
