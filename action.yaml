@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged HotpotQA fixed-budget SEAL-RAG reproduction. Validation passes; scores support the core claim at k=1 and k=3."
+notes: "CPU job to regenerate HotpotQA k=1/k=3 results and score the new k=1 loop-budget ablation for the paper's secondary loop-budget claim."

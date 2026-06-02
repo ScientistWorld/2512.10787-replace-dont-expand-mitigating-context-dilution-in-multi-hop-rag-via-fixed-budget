@@ -8,6 +8,8 @@
 - Implemented Basic RAG in `baseline/`.
 - Implemented reusable evaluation in `eval/` that reads JSONL artifacts and writes `scoring/scores.json`.
 - Downloaded the HotpotQA distractor validation parquet into `data/downloads/hotpotqa/`.
+- Continuation audit confirmed `eval/` and `data/` do not import `method/`, scores are computed from JSONL artifacts, and the packaged container setup installs the required `pandas` and `pyarrow` dependencies.
+- Added a HotpotQA `k=1` loop-budget ablation target for `L=0,1,3,5`, matching the paper's Table 5 secondary claim.
 
 ## Results
 
@@ -55,7 +57,8 @@ Job `b7ce0ead-412` validated the tuned controller on the paper's 1,000-example s
 
 ## Remaining
 
-- Higher milestones would require reproducing additional datasets/backbones from the paper's broader tables. The packaged gym now covers the core HotpotQA fixed-budget claim at `k=1` and `k=3`.
+- The next submitted CPU job will regenerate all HotpotQA artifacts and score the new loop-budget ablation. If the expected first-repair trend holds, this supports moving from `core_claim_plus` to `secondary_claims`.
+- Higher milestones after that would require reproducing additional datasets/backbones from the paper's broader tables.
 
 ## Issues
 

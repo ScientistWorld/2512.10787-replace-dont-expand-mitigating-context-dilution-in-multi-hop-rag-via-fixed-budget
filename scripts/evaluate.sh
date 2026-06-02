@@ -31,5 +31,11 @@ python eval/evaluate_hotpotqa.py \
   --data data/downloads/hotpotqa/validation.parquet \
   --basic checkpoints/basic_hotpotqa_k1.jsonl \
   --seal checkpoints/seal_hotpotqa_k1.jsonl \
+  --basic-k3 checkpoints/basic_hotpotqa_k3.jsonl \
+  --seal-k3 checkpoints/seal_hotpotqa_k3.jsonl \
+  --seal-l0 checkpoints/seal_hotpotqa_k1_L0.jsonl \
+  --seal-l1 checkpoints/seal_hotpotqa_k1_L1.jsonl \
+  --seal-l3 checkpoints/seal_hotpotqa_k1_L3.jsonl \
+  --seal-l5 checkpoints/seal_hotpotqa_k1_L5.jsonl \
   --limit "${LIMIT:-1000}" \
   --output scoring/scores.json

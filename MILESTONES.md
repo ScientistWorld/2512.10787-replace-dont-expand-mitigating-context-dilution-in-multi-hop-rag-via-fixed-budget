@@ -20,5 +20,9 @@
 - Extended the same HotpotQA protocol to `k=3`.
 - SEAL-RAG improves the primary support proxy over Basic RAG at both `k=1` and `k=3` on the 1,000-example validation slice while maintaining `fixed_k_compliance=100.0`.
 
+### [2026-06-02 00:00] - core_claim_plus
+- Continuation audit found the implementation is a recognizable SEAL-RAG controller rather than a surrogate.
+- Added scaffolding for the paper's HotpotQA `k=1` loop-budget ablation before submitting a CPU validation job.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

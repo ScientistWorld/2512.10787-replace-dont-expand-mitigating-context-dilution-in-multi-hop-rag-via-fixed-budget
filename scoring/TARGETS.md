@@ -17,3 +17,12 @@ Tests the same fixed-budget evidence assembly problem with three visible evidenc
 - **Benefit metrics:** `gold_title_precision`, `gold_title_recall`, `gold_title_f1` (higher is better)
 - **Constraint metric:** `fixed_k_compliance` (higher is better)
 - **How to run:** `K_VALUES="1 3" bash scripts/reproduce.sh`
+
+## Secondary: hotpotqa_loop_budget_k1
+
+Tests the paper's loop-budget ablation at `k=1`, comparing SEAL-RAG outputs produced with `L=0`, `L=1`, `L=3`, and `L=5` repair loops.
+
+- **Primary metric:** `answer_supported` (higher is better)
+- **Benefit metrics:** `gold_title_precision`, `gold_title_recall`, `gold_title_f1` (higher is better)
+- **Constraint metric:** `fixed_k_compliance` (higher is better)
+- **How to run:** `LOOP_VALUES="0 1 3 5" bash scripts/reproduce.sh`

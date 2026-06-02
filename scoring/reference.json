@@ -2,7 +2,7 @@
   "experiments": {
     "hotpotqa_fixed_k1": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=1. Paper Table 1 reports that SEAL-RAG improves answer correctness and evidence quality over Basic RAG while keeping exactly one visible evidence slot.",
-      "weight": 0.65,
+      "weight": 0.5,
       "primary_metric": "answer_supported",
       "metrics": {
         "answer_supported": {"higher_is_better": true, "coefficient": 1.0},
@@ -32,7 +32,7 @@
     },
     "hotpotqa_fixed_k3": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=3. Paper Table 2 reports that SEAL-RAG improves answer correctness and evidence precision over Basic RAG while keeping exactly three visible evidence slots.",
-      "weight": 0.35,
+      "weight": 0.3,
       "primary_metric": "answer_supported",
       "metrics": {
         "answer_supported": {"higher_is_better": true, "coefficient": 1.0},
@@ -56,6 +56,52 @@
           "gold_title_precision": 84.0,
           "gold_title_recall": 44.0,
           "gold_title_f1": 57.0,
+          "fixed_k_compliance": 100.0
+        }
+      }
+    },
+    "hotpotqa_loop_budget_k1": {
+      "description": "HotpotQA k=1 loop-budget ablation from paper Table 5. The paper reports that most SEAL-RAG answer-correctness gain appears after the first repair loop, with smaller gains from deeper loop budgets.",
+      "weight": 0.2,
+      "primary_metric": "answer_supported",
+      "metrics": {
+        "answer_supported": {"higher_is_better": true, "coefficient": 1.0},
+        "gold_title_precision": {"higher_is_better": true, "coefficient": 0.4},
+        "gold_title_recall": {"higher_is_better": true, "coefficient": 0.4},
+        "gold_title_f1": {"higher_is_better": true, "coefficient": 0.4},
+        "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.4}
+      },
+      "results": {
+        "seal_rag_L0": {
+          "type": "proposed",
+          "answer_supported": 29.0,
+          "gold_title_precision": 85.0,
+          "gold_title_recall": 42.0,
+          "gold_title_f1": 57.0,
+          "fixed_k_compliance": 100.0
+        },
+        "seal_rag_L1": {
+          "type": "proposed",
+          "answer_supported": 64.0,
+          "gold_title_precision": 86.0,
+          "gold_title_recall": 44.0,
+          "gold_title_f1": 58.0,
+          "fixed_k_compliance": 100.0
+        },
+        "seal_rag_L3": {
+          "type": "proposed",
+          "answer_supported": 68.0,
+          "gold_title_precision": 86.0,
+          "gold_title_recall": 44.0,
+          "gold_title_f1": 58.0,
+          "fixed_k_compliance": 100.0
+        },
+        "seal_rag_L5": {
+          "type": "proposed",
+          "answer_supported": 70.0,
+          "gold_title_precision": 86.0,
+          "gold_title_recall": 44.0,
+          "gold_title_f1": 58.0,
           "fixed_k_compliance": 100.0
         }
       }
