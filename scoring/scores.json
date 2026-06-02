@@ -10,10 +10,10 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "answer_supported": 34.5,
-          "gold_title_precision": 65.0,
-          "gold_title_recall": 32.5,
-          "gold_title_f1": 43.333333333333364,
+          "answer_supported": 37.5,
+          "gold_title_precision": 83.0,
+          "gold_title_recall": 41.5,
+          "gold_title_f1": 55.33333333333345,
           "fixed_k_compliance": 100.0
         }
       }
