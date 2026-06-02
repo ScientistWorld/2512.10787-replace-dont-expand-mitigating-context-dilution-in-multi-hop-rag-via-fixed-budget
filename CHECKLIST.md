@@ -31,7 +31,6 @@
 
 ## Data
 - [x] Dataset acquired
-- [x] 2WikiMultiHopQA dev split acquired
 - [x] No pretrained models required for the current reproduction
 
 ## Milestones

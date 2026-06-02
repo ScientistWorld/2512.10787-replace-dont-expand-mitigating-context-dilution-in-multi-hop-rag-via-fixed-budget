@@ -46,6 +46,8 @@ Job `a603545c-8a5` generated 2WikiMultiHopQA expansion artifacts at `k=1`, `k=3`
 
 Continuation audit at 2026-06-02 17:34 found that the accepted HotpotQA benchmark is structurally valid, but the default `scores.json` scorer emitted fewer guardrail metrics than `scoring/reference.json` and the train/test split scorers. I updated `eval/evaluate_hotpotqa.py` so the official evaluator now reports the same source-compliance, leakage, answer-in-gold-evidence, declared-`k`, diversity, and full-gold-coverage diagnostics. The login-node Python lacks `pandas`, so this scoring refresh is being submitted as a CPU container validation job rather than run locally.
 
+Final verification at 2026-06-02 17:39 accepted the prior container-generated HotpotQA scores and `secondary_claims` milestone. The official gym score contract now includes the same guardrail metrics as the train/test split, uses a negative coefficient for answer leakage, and excludes the exploratory 2Wiki and loop-budget artifacts from `scores.json` because their available metrics are not directly comparable to the paper's accepted reference values.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |

@@ -22,7 +22,7 @@
         },
         "answer_leakage_rate": {
           "higher_is_better": false,
-          "coefficient": 0.4,
+          "coefficient": -0.4,
           "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."
         },
         "gold_title_precision": {
@@ -78,7 +78,8 @@
           "gold_title_f1": 58.0,
           "fixed_k_compliance": 100.0
         }
-      }
+      },
+      "notes": "The paper reports Judge-EM for answer correctness and gold-title evidence metrics; this gym uses an offline answer-supported proxy on the same percentage scale. Guardrail metrics such as source compliance, leakage, declared-k compliance, diversity, and full gold coverage are evaluator-added diagnostics and were not reported in the paper tables."
     },
     "hotpotqa_fixed_k3": {
       "description": "HotpotQA distractor validation at fixed retrieval depth k=3. Paper Table 2 reports that SEAL-RAG improves answer correctness and evidence precision over Basic RAG while keeping exactly three visible evidence slots.",
@@ -102,7 +103,7 @@
         },
         "answer_leakage_rate": {
           "higher_is_better": false,
-          "coefficient": 0.4,
+          "coefficient": -0.4,
           "description": "Measures cases where the answer appears in returned evidence but not in gold-title evidence, catching answer-bearing distractor shortcuts."
         },
         "gold_title_precision": {
@@ -163,7 +164,8 @@
           "gold_title_f1": 57.0,
           "fixed_k_compliance": 100.0
         }
-      }
+      },
+      "notes": "The paper reports Judge-EM for answer correctness and gold-title evidence metrics; this gym uses an offline answer-supported proxy on the same percentage scale. Guardrail metrics such as source compliance, leakage, declared-k compliance, diversity, and full gold coverage are evaluator-added diagnostics and were not reported in the paper tables."
     }
   }
 }

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -59,3 +59,8 @@
 ### [2026-06-02 17:34] - core_claim_plus
 - Aligned the default HotpotQA evaluator with the train/test scoring contract by adding answer-in-gold-evidence, source-budgeted answer support, leakage, declared-`k`, source-passage, diversity, and full-gold-coverage guardrails.
 - Local validation cannot execute because the login-node Python lacks `pandas`; submitting a CPU container job to regenerate official scores and rerun `validate.py --compare`.
+
+### [2026-06-02 17:39] - secondary_claims
+- Final verification accepted the prior `secondary_claims` result after `python validate.py --compare` passed for the default and train/test scoring files.
+- Tightened method-agnostic documentation, removed the unused 2Wiki download path from the portable setup, aligned official `scores.json` with declared guardrail metrics, and fixed the leakage metric coefficient sign.
+- The accepted gym remains HotpotQA fixed-budget evidence assembly at `k=1` and `k=3`; exploratory 2Wiki and loop-budget artifacts are documented but excluded from the default score contract.
