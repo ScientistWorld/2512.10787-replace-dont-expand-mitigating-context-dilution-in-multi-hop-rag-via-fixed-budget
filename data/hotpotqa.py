@@ -47,14 +47,23 @@ def _as_py(value: Any) -> Any:
     return value
 
 
+def _to_list(value: Any) -> list[Any]:
+    value = _as_py(value)
+    if value is None:
+        return []
+    if hasattr(value, "tolist"):
+        return list(value.tolist())
+    return list(value)
+
+
 def _extract_context(row: pd.Series) -> list[Passage]:
     context = _as_py(row["context"])
     if isinstance(context, dict):
-        titles = list(context.get("title") or [])
-        sentence_groups = list(context.get("sentences") or [])
+        titles = _to_list(context.get("title"))
+        sentence_groups = _to_list(context.get("sentences"))
     else:
-        titles = list(getattr(context, "title", []) or [])
-        sentence_groups = list(getattr(context, "sentences", []) or [])
+        titles = _to_list(getattr(context, "title", None))
+        sentence_groups = _to_list(getattr(context, "sentences", None))
 
     passages: list[Passage] = []
     for title, sentences in zip(titles, sentence_groups):
@@ -71,9 +80,9 @@ def _extract_gold_titles(row: pd.Series) -> set[str]:
     facts = _as_py(row["supporting_facts"])
     titles: list[str]
     if isinstance(facts, dict):
-        titles = list(facts.get("title") or [])
+        titles = _to_list(facts.get("title"))
     else:
-        titles = list(getattr(facts, "title", []) or [])
+        titles = _to_list(getattr(facts, "title", None))
     return {normalize_title(t) for t in titles}
 
 

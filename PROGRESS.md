@@ -22,6 +22,7 @@ No compute job has completed yet. The next submitted CPU job will run Basic RAG,
 
 - The paper's original OpenAI/Pinecone stack cannot run on offline compute nodes and paid APIs are disallowed.
 - Job `027597f7-bf1` failed before running experiments because Python script execution from `baseline/` did not include the workspace root on `sys.path`. Fixed by exporting `PYTHONPATH=/home/user` in all entry scripts and adding package `__init__.py` files.
+- Job `df715b23-261` reached dataset loading but failed because pandas returned array-like nested fields whose truth value is ambiguous. Fixed the HotpotQA loader to explicitly convert nested Arrow/Numpy values to lists before iterating.
 
 ## Deviations from Paper
 
