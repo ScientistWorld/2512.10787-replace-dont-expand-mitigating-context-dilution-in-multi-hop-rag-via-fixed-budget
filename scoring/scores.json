@@ -10,10 +10,10 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "answer_supported": 35.6,
-          "gold_title_precision": 83.4,
-          "gold_title_recall": 41.7,
-          "gold_title_f1": 55.60000000000033,
+          "answer_supported": 36.8,
+          "gold_title_precision": 86.3,
+          "gold_title_recall": 43.15,
+          "gold_title_f1": 57.53333333333355,
           "fixed_k_compliance": 100.0
         }
       }
@@ -28,10 +28,10 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "answer_supported": 68.8,
-          "gold_title_precision": 50.93333333333341,
-          "gold_title_recall": 76.2,
-          "gold_title_f1": 61.03999999999946,
+          "answer_supported": 69.2,
+          "gold_title_precision": 51.00000000000007,
+          "gold_title_recall": 76.3,
+          "gold_title_f1": 61.119999999999465,
           "fixed_k_compliance": 100.0
         }
       }
