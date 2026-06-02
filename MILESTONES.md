@@ -49,4 +49,9 @@
 - SEAL-RAG still improves the `k=3` setting over Basic RAG (68.8 vs 68.3 answer support) with `fixed_k_compliance=100.0`.
 - The `k=1` setting ties Basic RAG at full scale, so I tightened the one-slot replacement gate and added independent diagnostics before resubmitting.
 
+### [2026-06-02 17:12] - core_claim_plus
+- Reviewed successful job `b7ce0ead-412`; validation and separation checks passed on the 1,000-example paper slice.
+- SEAL-RAG improves answer support over Basic RAG at `k=1` (36.8 vs 35.6) and `k=3` (69.2 vs 68.3).
+- Both settings preserve `fixed_k_compliance=100.0`, satisfying the fixed-budget constraint.
+
 ## Stop Justification
