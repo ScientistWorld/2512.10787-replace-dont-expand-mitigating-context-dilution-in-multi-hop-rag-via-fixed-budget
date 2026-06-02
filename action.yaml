@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Fixed ModuleNotFoundError by exporting PYTHONPATH and adding package markers. Retry CPU job: run Basic RAG and SEAL-RAG on 200 HotpotQA examples, write scores.json, and validate comparison."
+notes: "Fixed HotpotQA nested parquet field conversion after df715b23-261. Retry CPU job: run Basic RAG and SEAL-RAG on 200 examples, write scores.json, and validate comparison."
