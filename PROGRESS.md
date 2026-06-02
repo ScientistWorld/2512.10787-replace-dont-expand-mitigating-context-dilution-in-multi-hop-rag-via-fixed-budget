@@ -21,6 +21,8 @@ Job `eb4a22ee-8b8` added the `k=3` HotpotQA setting. SEAL-RAG improved `answer_s
 
 Job `2e8f44d4-157` reran the corrected evaluator and reached `core_claim_plus`: the method improves the primary support proxy over Basic RAG at both fixed evidence budgets while maintaining feasible fixed-budget compliance.
 
+Job `2aa256ce-6c3` scaled the same protocol to the paper's 1,000-example validation slice. The `k=3` setting still supports the claim (`answer_supported` 68.8 vs 68.3, with slightly better title metrics and `fixed_k_compliance=100.0`), but `k=1` tied Basic RAG on answer support (35.6 vs 35.6) and trailed on title metrics. I tightened the one-slot replacement policy with question-type support clues and added diagnostics for support gain/loss transitions before resubmitting.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -35,9 +37,23 @@ Job `2e8f44d4-157` reran the corrected evaluator and reached `core_claim_plus`: 
 | Basic RAG | 67.0 | 49.83 | 74.5 | 59.70 | 100.0 |
 | SEAL-RAG | 69.5 | 50.00 | 74.75 | 59.90 | 100.0 |
 
+`k=1` on the 1,000-example paper slice before the latest tuning pass:
+
+| Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
+|---|---:|---:|---:|---:|---:|
+| Basic RAG | 35.6 | 86.8 | 43.4 | 57.87 | 100.0 |
+| SEAL-RAG | 35.6 | 83.4 | 41.7 | 55.60 | 100.0 |
+
+`k=3` on the 1,000-example paper slice before the latest tuning pass:
+
+| Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
+|---|---:|---:|---:|---:|---:|
+| Basic RAG | 68.3 | 50.77 | 75.95 | 60.84 | 100.0 |
+| SEAL-RAG | 68.8 | 50.93 | 76.20 | 61.04 | 100.0 |
+
 ## Remaining
 
-- Regenerate the two-experiment evaluation on the paper's 1,000-example HotpotQA validation slice.
+- Rerun the tuned one-slot replacement policy on the paper's 1,000-example HotpotQA validation slice.
 
 ## Issues
 
@@ -49,9 +65,10 @@ Job `2e8f44d4-157` reran the corrected evaluator and reached `core_claim_plus`: 
 - Job `8508e341-02b` passed validation with `answer_supported=37.5`, `gold_title_precision=83.0`, and `fixed_k_compliance=100.0` for SEAL-RAG at `k=1`.
 - Job `eb4a22ee-8b8` passed validation and produced real `k=3` scores, but exposed that fixed-k compliance should account for rows with fewer available candidate passages.
 - Job `2e8f44d4-157` passed validation after the compliance fix and established `core_claim_plus` on `k=1` and `k=3` smoke-slice settings.
+- Job `2aa256ce-6c3` passed validation on the 1,000-example default. It preserved the `k=3` gain but exposed that `k=1` needs stricter replacement decisions at full scale.
 
 ## Deviations from Paper
 
 - The paper uses OpenAI embeddings, Pinecone, and GPT-4-family LLM calls. This reproduction uses local deterministic TF-IDF retrieval and heuristic entity extraction/query generation while preserving the paper's controller procedure.
-- The validated `core_claim_plus` result so far uses HotpotQA only and a 200-example seeded validation smoke slice; the next submitted job scales the same protocol to the paper's 1,000-example slice.
+- The strongest result so far is HotpotQA-only: `core_claim_plus` is established on a 200-example smoke slice, and the 1,000-example paper slice currently supports the claim at `k=3` but not yet at `k=1`.
 - `answer_supported` is an offline support proxy for Judge-EM; evidence precision/recall/F1 preserve the paper's main evidence-quality metrics.

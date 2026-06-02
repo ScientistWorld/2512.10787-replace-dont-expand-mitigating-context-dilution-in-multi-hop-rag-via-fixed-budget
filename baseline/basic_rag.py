@@ -12,7 +12,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
     parser.add_argument("--output", default="checkpoints/basic_hotpotqa_k1.jsonl")
-    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--k", type=int, default=1)
     args = parser.parse_args()
 

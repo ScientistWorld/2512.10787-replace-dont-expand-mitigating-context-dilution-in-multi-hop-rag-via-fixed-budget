@@ -172,6 +172,7 @@ mcr_cache/
 *.bundle.lock
 
 # Experiment tracking
+scoring/diagnostics.json
 wandb/
 .wandb/
 mlruns/

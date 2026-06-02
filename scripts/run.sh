@@ -40,4 +40,5 @@ for path in ["checkpoints/seal_hotpotqa_k1.jsonl", "checkpoints/seal_hotpotqa_k3
             events.update(t.get("event", "unknown") for t in row.get("trace", []))
     print(f"{path}: rows={rows}; events={dict(events)}")
 PY
+python eval/diagnose_hotpotqa.py --limit "${RUN_LIMIT}"
 python validate.py --compare

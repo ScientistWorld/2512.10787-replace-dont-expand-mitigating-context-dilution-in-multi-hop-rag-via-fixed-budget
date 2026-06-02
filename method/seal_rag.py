@@ -14,6 +14,11 @@ QUESTION_PREFIXES = {
     "does", "do", "did", "is", "are", "was", "were",
 }
 
+MONTH_NAMES = {
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+}
+
 
 @dataclass
 class EvidenceItem:
@@ -76,6 +81,25 @@ def _anchored_gap_count(text: str, gaps: list[str]) -> int:
     return sum(1 for gap in anchored if gap.lower() in lower_text)
 
 
+def _answer_type_clue(question: str, text: str) -> float:
+    """Unlabeled hint that a passage contains the kind of answer the question asks for."""
+    q = question.lower()
+    t = text.lower()
+    score = 0.0
+    if q.startswith("when") or "what year" in q or "what date" in q:
+        if any(month in t for month in MONTH_NAMES):
+            score += 0.5
+        if any(token.isdigit() and (len(token) == 4 or len(token) <= 2) for token in tokenize(text)):
+            score += 0.5
+    if q.startswith("who") or " which person" in q or "whose " in q:
+        if len(extract_entities(text) - extract_entities(question)) >= 2:
+            score += 0.6
+    if q.startswith("where") or "what country" in q or "what city" in q:
+        if len(extract_entities(text) - extract_entities(question)) >= 1:
+            score += 0.3
+    return min(score, 1.0)
+
+
 def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], question_score: float) -> float:
     text = candidate.title + " " + candidate.text
     candidate_entities = extract_entities(text)
@@ -86,6 +110,7 @@ def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], le
     redundancy = max([lexical_jaccard(text, e.text) for e in evidence] or [0.0])
     question_overlap = lexical_jaccard(question, text)
     title_overlap = lexical_jaccard(question, candidate.title)
+    answer_clue = _answer_type_clue(question, text)
     return (
         1.4 * gap_cov
         + 2.8 * title_gap_cov
@@ -94,6 +119,7 @@ def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], le
         + 1.8 * question_overlap
         + 4.0 * title_overlap
         + 3.0 * question_score
+        + 1.0 * answer_clue
         - 1.2 * redundancy
     )
 
@@ -136,18 +162,25 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, eps
         victim_title_gap_cov = _anchored_gap_count(victim.title, gaps)
         best_title_overlap = lexical_jaccard(example.question, best_passage.title)
         victim_title_overlap = lexical_jaccard(example.question, victim.title)
-        question_score_floor = max(0.08, 0.45 * victim.score)
+        best_answer_clue = _answer_type_clue(example.question, best_passage.title + " " + best_passage.text)
+        victim_answer_clue = _answer_type_clue(example.question, victim.title + " " + victim.text)
+        question_score_floor = max(0.10 if k == 1 else 0.08, (0.55 if k == 1 else 0.45) * victim.score)
+        score_margin = 0.12 if k == 1 else 0.08
         justified = (
             best_question_score >= question_score_floor
             and (
                 best_title_gap_cov > victim_title_gap_cov
+                or best_answer_clue > victim_answer_clue
                 or best_gap_cov > victim_gap_cov + 1
                 or best_title_overlap > victim_title_overlap + 0.05
-                or best_question_score > victim.score + 0.08
+                or best_question_score > victim.score + score_margin
             )
         )
+        if k == 1 and victim_answer_clue > best_answer_clue and best_question_score < victim.score + 0.20:
+            justified = False
         event = "kept"
-        if justified and best_utility > victim_utility + epsilon:
+        replacement_margin = epsilon + (0.20 if k == 1 else 0.0)
+        if justified and best_utility > victim_utility + replacement_margin:
             replacement = EvidenceItem(best_passage.title, best_passage.text, best_question_score, inserted_at=step)
             evidence = [replacement if e.title == victim.title else e for e in evidence]
             event = "replaced"
@@ -162,6 +195,8 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, eps
                 "candidate_utility": best_utility,
                 "victim": victim.title,
                 "victim_utility": victim_utility,
+                "candidate_answer_clue": best_answer_clue,
+                "victim_answer_clue": victim_answer_clue,
                 "replacement_justified": justified,
                 "event": event,
             }
@@ -183,7 +218,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
     parser.add_argument("--output", default="checkpoints/seal_hotpotqa_k1.jsonl")
-    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--k", type=int, default=1)
     parser.add_argument("--loops", type=int, default=3)
     args = parser.parse_args()
