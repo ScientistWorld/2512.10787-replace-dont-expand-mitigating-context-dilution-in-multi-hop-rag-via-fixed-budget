@@ -10,10 +10,10 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "answer_supported": 36.8,
-          "gold_title_precision": 86.3,
-          "gold_title_recall": 43.15,
-          "gold_title_f1": 57.53333333333355,
+          "answer_supported": 35.9,
+          "gold_title_precision": 88.0,
+          "gold_title_recall": 44.0,
+          "gold_title_f1": 58.66666666666683,
           "fixed_k_compliance": 100.0
         }
       }
@@ -28,10 +28,10 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag": {
-          "answer_supported": 69.2,
-          "gold_title_precision": 50.96666666666674,
-          "gold_title_recall": 76.25,
-          "gold_title_f1": 61.07999999999946,
+          "answer_supported": 68.6,
+          "gold_title_precision": 50.900000000000055,
+          "gold_title_recall": 76.15,
+          "gold_title_f1": 60.99999999999945,
           "fixed_k_compliance": 100.0
         }
       }
@@ -46,24 +46,24 @@
           "fixed_k_compliance": 100.0
         },
         "seal_rag_L1": {
-          "answer_supported": 35.6,
-          "gold_title_precision": 86.8,
-          "gold_title_recall": 43.4,
-          "gold_title_f1": 57.866666666666866,
-          "fixed_k_compliance": 100.0
-        },
-        "seal_rag_L3": {
           "answer_supported": 36.8,
           "gold_title_precision": 86.3,
           "gold_title_recall": 43.15,
           "gold_title_f1": 57.53333333333355,
           "fixed_k_compliance": 100.0
         },
+        "seal_rag_L3": {
+          "answer_supported": 35.9,
+          "gold_title_precision": 87.9,
+          "gold_title_recall": 43.95,
+          "gold_title_f1": 58.60000000000016,
+          "fixed_k_compliance": 100.0
+        },
         "seal_rag_L5": {
-          "answer_supported": 35.8,
-          "gold_title_precision": 87.8,
-          "gold_title_recall": 43.9,
-          "gold_title_f1": 58.533333333333495,
+          "answer_supported": 36.7,
+          "gold_title_precision": 86.5,
+          "gold_title_recall": 43.25,
+          "gold_title_f1": 57.66666666666688,
           "fixed_k_compliance": 100.0
         }
       }
