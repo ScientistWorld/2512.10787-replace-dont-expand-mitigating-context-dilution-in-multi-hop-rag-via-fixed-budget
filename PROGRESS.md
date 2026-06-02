@@ -29,6 +29,8 @@ Job `b7ce0ead-412` validated the tuned controller on the paper's 1,000-example s
 
 Job `b192ffaa-089` regenerated the HotpotQA artifacts and successfully produced loop-budget JSONL files for `L=0,1,3,5` with 1,000 rows each. It exposed a script-ordering bug: `scripts/run.sh` generated the loop artifacts after the last evaluator call, so `scores.json` still contained only the fixed-`k` experiments. Fixed by running `scripts/evaluate.sh` again after loop artifact generation and by adding loop-budget diagnostics.
 
+Job `05010786-f14` scored the loop-budget experiment, but the ablation exposed a controller bug: `L=1` made no replacements because the dwell guard protected the initial retrieval items at the first repair step. The paper's dwell-time guard should protect newly inserted items for one iteration, not all initial items. Fixed `method/seal_rag.py` so dwell protection applies only when `inserted_at > 0`.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -75,6 +77,7 @@ Job `b192ffaa-089` regenerated the HotpotQA artifacts and successfully produced 
 - Job `2aa256ce-6c3` passed validation on the 1,000-example default. It preserved the `k=3` gain but exposed that `k=1` needs stricter replacement decisions at full scale.
 - Job `b7ce0ead-412` passed validation on the 1,000-example default after the tuning pass and restored a positive `k=1` support gain while improving the `k=3` gain.
 - Job `b192ffaa-089` passed but did not score the new loop-budget experiment because the final evaluation call was missing after artifact generation. Fixed in `scripts/run.sh`; the next CPU job should update `scoring/scores.json` with `hotpotqa_loop_budget_k1`.
+- Job `05010786-f14` passed and scored `hotpotqa_loop_budget_k1`, but revealed the first repair was blocked by an over-broad dwell guard. Fixed the guard and resubmitted.
 
 ## Deviations from Paper
 

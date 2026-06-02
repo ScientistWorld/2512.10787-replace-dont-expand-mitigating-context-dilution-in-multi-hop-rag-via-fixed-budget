@@ -128,7 +128,7 @@ def _victim_utility(item: EvidenceItem, question: str, evidence: list[EvidenceIt
     pseudo = Passage(item.title, item.text)
     others = [e for e in evidence if e.title != item.title]
     score = _utility(pseudo, question, others, _ledger(others), gaps, item.score)
-    if item.inserted_at == step - 1:
+    if item.inserted_at > 0 and item.inserted_at == step - 1:
         score += 100.0
     return score
 
