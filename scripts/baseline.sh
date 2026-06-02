@@ -17,4 +17,8 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/basic_rag.py \
+  --data data/downloads/hotpotqa/validation.parquet \
+  --output checkpoints/basic_hotpotqa_k1.jsonl \
+  --limit "${LIMIT:-200}" \
+  --k "${K:-1}"

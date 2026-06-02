@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the central claim: fixed-budget evidence repair should replace distractors instead of expanding context.
+- Cloned and inspected the authors' GitHub release in `tmp/SEAL-RAG`; it depends on OpenAI and Pinecone.
+- Implemented a local SEAL-RAG controller in `method/` with entity ledger extraction, gap specification, targeted micro-queries, entity-first utility scoring, fixed-`k` replacement, hysteresis, and a dwell guard.
+- Implemented Basic RAG in `baseline/`.
+- Implemented reusable evaluation in `eval/` that reads JSONL artifacts and writes `scoring/scores.json`.
+- Downloaded the HotpotQA distractor validation parquet into `data/downloads/hotpotqa/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted CPU job will run Basic RAG, SEAL-RAG, evaluation, and `validate.py --compare` on 200 HotpotQA validation examples.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first job and inspect scores.
+- If the method does not beat Basic RAG on answer support or evidence quality, tune the local gap and replacement heuristics without using gold labels.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper's original OpenAI/Pinecone stack cannot run on offline compute nodes and paid APIs are disallowed.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper uses OpenAI embeddings, Pinecone, and GPT-4-family LLM calls. This reproduction uses local deterministic TF-IDF retrieval and heuristic entity extraction/query generation while preserving the paper's controller procedure.
+- The first experiment uses HotpotQA only and a 200-example seeded validation slice rather than the full 1,000-example slice.
+- `answer_supported` is an offline support proxy for Judge-EM; evidence precision/recall/F1 preserve the paper's main evidence-quality metrics.

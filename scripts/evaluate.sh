@@ -26,5 +26,9 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python eval/evaluate_hotpotqa.py \
+  --data data/downloads/hotpotqa/validation.parquet \
+  --basic checkpoints/basic_hotpotqa_k1.jsonl \
+  --seal checkpoints/seal_hotpotqa_k1.jsonl \
+  --limit "${LIMIT:-200}" \
+  --output scoring/scores.json

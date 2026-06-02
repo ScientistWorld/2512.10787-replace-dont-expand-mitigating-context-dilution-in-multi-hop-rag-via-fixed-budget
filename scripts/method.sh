@@ -10,5 +10,11 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/seal_rag.py \
+  --data data/downloads/hotpotqa/validation.parquet \
+  --output checkpoints/seal_hotpotqa_k1.jsonl \
+  --limit "${LIMIT:-200}" \
+  --k "${K:-1}" \
+  --loops "${LOOPS:-3}"
+
+bash scripts/evaluate.sh

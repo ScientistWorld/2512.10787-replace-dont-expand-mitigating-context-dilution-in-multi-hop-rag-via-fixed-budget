@@ -18,7 +18,5 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+LIMIT="${LIMIT:-200}" K="${K:-1}" bash scripts/baseline.sh
+LIMIT="${LIMIT:-200}" K="${K:-1}" LOOPS="${LOOPS:-3}" bash scripts/method.sh

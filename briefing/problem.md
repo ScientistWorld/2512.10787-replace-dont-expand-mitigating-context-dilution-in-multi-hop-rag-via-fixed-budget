@@ -1,17 +1,7 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Multi-hop retrieval-augmented question answering must answer questions whose evidence is spread across multiple Wikipedia passages. The benchmark setting provides each question with candidate pages containing both supporting evidence and distractors.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The task is to select a fixed-size evidence set of `k` passages for each question. The selected set should contain the gold supporting page titles and enough textual support for the answer, while keeping the number of visible passages exactly fixed. Future methods should output JSONL predictions with question id, selected evidence titles/text, and the configured `k`.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+This reproduction focuses on the strict fixed-budget setting `k=1`, where the system must decide which single passage should occupy the only visible evidence slot.

@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python - <<'PY'
+import pandas as pd
+df = pd.read_parquet("data/downloads/hotpotqa/validation.parquet")
+print(f"HotpotQA validation rows: {len(df)}")
+PY
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+LIMIT=200 K=1 bash scripts/baseline.sh
+LIMIT=200 K=1 LOOPS=3 bash scripts/method.sh
+python validate.py --compare

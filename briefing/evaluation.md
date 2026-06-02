@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The evaluator reads prediction JSONL files and does not call any method code. It compares selected evidence against HotpotQA supporting-fact titles.
 
-## Metrics
+Metrics:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `answer_supported`: percentage of examples where the selected evidence text contains the gold answer after normalization.
+- `gold_title_precision`: selected supporting-title hits divided by selected titles.
+- `gold_title_recall`: selected supporting-title hits divided by gold supporting titles.
+- `gold_title_f1`: harmonic mean of title precision and recall.
+- `fixed_k_compliance`: percentage of examples whose output evidence count equals the declared `k`.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The current default scores Basic RAG and the proposed method on a deterministic seeded slice of 200 HotpotQA validation examples.

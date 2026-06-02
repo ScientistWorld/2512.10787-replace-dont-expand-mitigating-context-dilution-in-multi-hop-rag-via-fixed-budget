@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from data.hotpotqa import answer_in_text, load_hotpotqa, normalize_title
+
+
+def _load_predictions(path: Path) -> dict[str, dict]:
+    rows = {}
+    if not path.exists():
+        return rows
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                row = json.loads(line)
+                rows[str(row["id"])] = row
+    return rows
+
+
+def _score_method(examples, predictions: dict[str, dict]) -> dict[str, float]:
+    precisions = []
+    recalls = []
+    f1s = []
+    answer_supported = []
+    fixed_k_ok = []
+    for ex in examples:
+        row = predictions.get(ex.qid)
+        if row is None:
+            continue
+        evidence = row.get("evidence", [])
+        pred_titles = {normalize_title(e.get("title", "")) for e in evidence}
+        hits = len(pred_titles & ex.gold_titles)
+        precision = hits / max(1, len(pred_titles))
+        recall = hits / max(1, len(ex.gold_titles))
+        f1 = 0.0 if precision + recall == 0 else 2 * precision * recall / (precision + recall)
+        context = "\n".join(e.get("text", "") for e in evidence)
+        precisions.append(precision)
+        recalls.append(recall)
+        f1s.append(f1)
+        answer_supported.append(1.0 if answer_in_text(ex.answer, context) else 0.0)
+        fixed_k_ok.append(1.0 if len(evidence) == int(row.get("k", len(evidence))) else 0.0)
+    n = max(1, len(precisions))
+    return {
+        "n": len(precisions),
+        "answer_supported": 100.0 * sum(answer_supported) / n,
+        "gold_title_precision": 100.0 * sum(precisions) / n,
+        "gold_title_recall": 100.0 * sum(recalls) / n,
+        "gold_title_f1": 100.0 * sum(f1s) / n,
+        "fixed_k_compliance": 100.0 * sum(fixed_k_ok) / n,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
+    parser.add_argument("--basic", default="checkpoints/basic_hotpotqa_k1.jsonl")
+    parser.add_argument("--seal", default="checkpoints/seal_hotpotqa_k1.jsonl")
+    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--output", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    examples = load_hotpotqa(args.data, limit=args.limit)
+    scores = {
+        "experiments": {
+            "hotpotqa_fixed_k1": {
+                "results": {
+                    "basic_rag": _score_method(examples, _load_predictions(Path(args.basic))),
+                    "seal_rag": _score_method(examples, _load_predictions(Path(args.seal))),
+                }
+            }
+        }
+    }
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
+        json.dump(scores, f, indent=2)
+        f.write("\n")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
