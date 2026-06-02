@@ -43,6 +43,13 @@ def _method_name(path: Path, fallback_prefix: str) -> str:
     return fallback_prefix
 
 
+def _declares_expected_k(row: dict, expected_k: int) -> bool:
+    try:
+        return int(row.get("k", -1)) == expected_k
+    except (TypeError, ValueError):
+        return False
+
+
 def _split_examples(examples, seed: str):
     ranked = sorted(
         examples,
@@ -89,43 +96,73 @@ def _discover_artifacts(prediction_glob: str) -> list[Artifact]:
 
 def _score_method(examples, predictions: dict[str, dict], expected_k: int) -> dict[str, float]:
     answer_supported = []
+    answer_in_gold_evidence = []
     precisions = []
     recalls = []
     f1s = []
+    full_gold_coverage = []
     fixed_k_ok = []
+    declared_k_ok = []
+    source_passage_ok = []
+    diversity = []
 
     for ex in examples:
         row = predictions.get(ex.qid)
         if row is None:
             answer_supported.append(0.0)
+            answer_in_gold_evidence.append(0.0)
             precisions.append(0.0)
             recalls.append(0.0)
             f1s.append(0.0)
+            full_gold_coverage.append(0.0)
             fixed_k_ok.append(0.0)
+            declared_k_ok.append(0.0)
+            source_passage_ok.append(0.0)
+            diversity.append(0.0)
             continue
 
         evidence = row.get("evidence", [])
-        pred_titles = {normalize_title(e.get("title", "")) for e in evidence}
-        hits = len(pred_titles & ex.gold_titles)
-        precision = hits / max(1, len(pred_titles))
+        pred_titles = [normalize_title(e.get("title", "")) for e in evidence]
+        pred_title_set = set(pred_titles)
+        hits = len(pred_title_set & ex.gold_titles)
+        precision = hits / max(1, len(pred_title_set))
         recall = hits / max(1, len(ex.gold_titles))
         f1 = 0.0 if precision + recall == 0 else 2 * precision * recall / (precision + recall)
         context = "\n".join(e.get("text", "") for e in evidence)
+        gold_context = "\n".join(
+            e.get("text", "") for e in evidence if normalize_title(e.get("title", "")) in ex.gold_titles
+        )
+        source_passages = {(normalize_title(p.title), p.text) for p in ex.passages}
         required_k = min(expected_k, len(ex.passages))
 
         answer_supported.append(1.0 if answer_in_text(ex.answer, context) else 0.0)
+        answer_in_gold_evidence.append(1.0 if answer_in_text(ex.answer, gold_context) else 0.0)
         precisions.append(precision)
         recalls.append(recall)
         f1s.append(f1)
+        full_gold_coverage.append(1.0 if ex.gold_titles <= pred_title_set else 0.0)
         fixed_k_ok.append(1.0 if len(evidence) == required_k else 0.0)
+        declared_k_ok.append(1.0 if _declares_expected_k(row, expected_k) else 0.0)
+        source_passage_ok.append(
+            1.0
+            if len(evidence) == required_k
+            and all((normalize_title(e.get("title", "")), e.get("text", "")) in source_passages for e in evidence)
+            else 0.0
+        )
+        diversity.append(len(pred_title_set) / max(1, len(evidence)))
 
     n = max(1, len(examples))
     return {
         "answer_supported": 100.0 * sum(answer_supported) / n,
+        "answer_in_gold_evidence": 100.0 * sum(answer_in_gold_evidence) / n,
         "gold_title_precision": 100.0 * sum(precisions) / n,
         "gold_title_recall": 100.0 * sum(recalls) / n,
         "gold_title_f1": 100.0 * sum(f1s) / n,
+        "full_gold_coverage": 100.0 * sum(full_gold_coverage) / n,
         "fixed_k_compliance": 100.0 * sum(fixed_k_ok) / n,
+        "declared_k_compliance": 100.0 * sum(declared_k_ok) / n,
+        "source_passage_compliance": 100.0 * sum(source_passage_ok) / n,
+        "evidence_diversity": 100.0 * sum(diversity) / n,
     }
 
 
@@ -156,7 +193,7 @@ def main() -> None:
 
     examples = load_multihop_examples("hotpotqa", args.data, limit=args.limit)
     slice_examples = _split_examples(examples, args.split_seed)
-    scores = _build_scores(slice_examples, _discover_artifacts(args.prediction_glob))
+    scores = {"slice": SLICE_NAME, **_build_scores(slice_examples, _discover_artifacts(args.prediction_glob))}
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
