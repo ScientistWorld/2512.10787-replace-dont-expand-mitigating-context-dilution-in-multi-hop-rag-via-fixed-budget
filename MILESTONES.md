@@ -34,4 +34,9 @@
 - SEAL-RAG improved `answer_supported` over Basic RAG from 33.5 to 37.5 while preserving `fixed_k_compliance=100.0` at `k=1`.
 - Evidence-title F1 is close to Basic RAG but slightly lower, so the next job expands to the paper's `k=3` HotpotQA setting before claiming any higher milestone.
 
+### [2026-06-02 16:39] - core_claim
+- Reviewed successful job `eb4a22ee-8b8`; the added `k=3` setting improved SEAL-RAG answer support over Basic RAG from 67.0 to 69.5.
+- Found an evaluator edge case where one sampled row has fewer than three candidate passages, lowering fixed-k compliance for both methods to 99.5.
+- Fixed compliance to use the feasible budget for such rows and resubmitting before claiming `core_claim_plus`.
+
 ## Stop Justification

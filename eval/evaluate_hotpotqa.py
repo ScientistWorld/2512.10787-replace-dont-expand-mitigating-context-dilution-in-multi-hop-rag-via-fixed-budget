@@ -40,7 +40,8 @@ def _score_method(examples, predictions: dict[str, dict]) -> dict[str, float]:
         recalls.append(recall)
         f1s.append(f1)
         answer_supported.append(1.0 if answer_in_text(ex.answer, context) else 0.0)
-        fixed_k_ok.append(1.0 if len(evidence) == int(row.get("k", len(evidence))) else 0.0)
+        expected_k = min(int(row.get("k", len(evidence))), len(ex.passages))
+        fixed_k_ok.append(1.0 if len(evidence) == expected_k else 0.0)
     n = max(1, len(precisions))
     return {
         "answer_supported": 100.0 * sum(answer_supported) / n,

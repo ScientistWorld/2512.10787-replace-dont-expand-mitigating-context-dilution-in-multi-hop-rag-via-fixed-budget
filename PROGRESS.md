@@ -17,6 +17,8 @@ Job `c13e6e5e-6b0` validated the fixed schema successfully. It showed that the t
 
 Job `8508e341-02b` validated the stricter replacement gate and reached `core_claim`: SEAL-RAG improved the primary answer-support proxy by 4 points over Basic RAG under the strict `k=1` budget, while keeping exactly one visible evidence slot for every example.
 
+Job `eb4a22ee-8b8` added the `k=3` HotpotQA setting. SEAL-RAG improved `answer_supported` over Basic RAG from 67.0 to 69.5, but both methods were marked at `fixed_k_compliance=99.5` because one sampled row has fewer than three candidate passages. The evaluator now treats the feasible fixed budget as `min(k, available_passages)` for that edge case.
+
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
 |---|---:|---:|---:|---:|---:|
 | Basic RAG | 33.5 | 84.5 | 42.25 | 56.33 | 100.0 |
@@ -24,9 +26,16 @@ Job `8508e341-02b` validated the stricter replacement gate and reached `core_cla
 
 This supports the central fixed-budget replacement claim on the minimum HotpotQA setting. The next run adds the paper's `k=3` HotpotQA setting to test whether the gain persists with a larger fixed evidence buffer.
 
+Latest `k=3` result before the compliance edge-case fix:
+
+| Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
+|---|---:|---:|---:|---:|---:|
+| Basic RAG | 67.0 | 49.83 | 74.5 | 59.7 | 99.5 |
+| SEAL-RAG | 69.5 | 49.83 | 74.5 | 59.7 | 99.5 |
+
 ## Remaining
 
-- Run the added `hotpotqa_fixed_k3` experiment and compare it against the paper's Table 2 values.
+- Rerun the two-experiment evaluation after the feasible fixed-budget compliance fix.
 
 ## Issues
 
@@ -36,6 +45,7 @@ This supports the central fixed-budget replacement claim on the minimum HotpotQA
 - Job `ba7d8ac7-c92` completed method execution and evaluation but failed validation because `n` was not declared in `reference.json`. Fixed the evaluator to emit only scientific metrics and tightened SEAL-RAG replacement utility around original-question relevance, title-gap coverage, and gap coverage.
 - Job `c13e6e5e-6b0` passed validation. It improved `answer_supported` from 33.5 to 34.5 versus Basic RAG but still reduced gold-title F1 from 56.33 to 43.33, so the next run uses a stricter replacement justification based on anchored gaps and an original-question score floor.
 - Job `8508e341-02b` passed validation with `answer_supported=37.5`, `gold_title_precision=83.0`, and `fixed_k_compliance=100.0` for SEAL-RAG at `k=1`.
+- Job `eb4a22ee-8b8` passed validation and produced real `k=3` scores, but exposed that fixed-k compliance should account for rows with fewer available candidate passages.
 
 ## Deviations from Paper
 

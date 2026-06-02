@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Core k=1 claim reached in 8508e341-02b. Expand to HotpotQA k=3 by running Basic RAG and SEAL-RAG for k=1 and k=3, then validate the two-experiment scores.json."
+notes: "Fix feasible fixed-k compliance for rows with fewer than k candidate passages. Rerun k=1 and k=3 HotpotQA scores and validate the corrected two-experiment scores.json."
