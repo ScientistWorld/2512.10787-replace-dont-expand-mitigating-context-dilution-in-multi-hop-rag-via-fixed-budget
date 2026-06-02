@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Accepted default benchmark reduced to HotpotQA fixed-budget k=1 and k=3 after loop-budget Judge-EM/reference mismatch. Real scores remain from CPU runs: SEAL-RAG improves answer support over Basic RAG on full k=1 (37.4 vs 35.6) and k=3 (69.9 vs 68.3), with fixed_k_compliance=100.0. Train/test split has 46 metric values per split, no nulls, and non-identical primary metrics."
+notes: "Audited download paths and public fetches; fixed data/downloads placeholder tracking while leaving fetched datasets ignored."
