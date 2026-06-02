@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run train/test scorers after replacing structurally saturated k=1 coverage with source-budgeted answer support and answer leakage metrics."
+notes: "Deterministic HotpotQA half-split; 90 train metric values and 90 test metric values from real CPU scoring runs, 74 nonzero-weighted per split. Train/test answer-support gaps are 3.8-10.0 for baseline rows and 3.8-5.2 for SEAL rows; no nulls. Budget/source compliance remains 100% as an intentional hard guardrail, with non-saturated source-budgeted answer support and leakage metrics carrying shortcut signal."

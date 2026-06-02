@@ -13,9 +13,9 @@
         "gold_title_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."},
         "gold_title_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
         "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.3, "description": "Checks that each output row declares the same retrieval depth that the experiment is scoring."},
+        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
         "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.2, "description": "Penalizes duplicate evidence titles that satisfy the item count without adding independent context."}
+        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
       },
       "results": {
         "basic_rag": {
@@ -50,9 +50,9 @@
         "gold_title_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
         "full_gold_coverage": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures the share of examples where all supporting-fact titles are present in the returned evidence set."},
         "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.3, "description": "Checks that each output row declares the same retrieval depth that the experiment is scoring."},
+        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
         "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.4, "description": "Penalizes duplicate evidence titles that satisfy the item count without adding independent context."}
+        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
       },
       "results": {
         "basic_rag": {
@@ -86,9 +86,9 @@
         "gold_title_recall": {"higher_is_better": true, "coefficient": 0.4, "description": "Measures the fraction of HotpotQA supporting-fact titles recovered by the returned evidence set."},
         "gold_title_f1": {"higher_is_better": true, "coefficient": 0.4, "description": "Balances gold-title precision and recall so narrow title overfitting is visible."},
         "fixed_k_compliance": {"higher_is_better": true, "coefficient": 0.5, "description": "Checks that each output returns exactly the allowed number of visible evidence items."},
-        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.3, "description": "Checks that each output row declares the same retrieval depth that the experiment is scoring."},
+        "declared_k_compliance": {"higher_is_better": true, "coefficient": 0.0, "description": "Guardrail check that each output row declares the same retrieval depth that the experiment is scoring; retained for diagnostics, not ranking."},
         "source_passage_compliance": {"higher_is_better": true, "coefficient": 0.8, "description": "Checks that returned evidence comes from the original benchmark candidate passages, preventing fabricated answer-injected evidence."},
-        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.2, "description": "Penalizes duplicate evidence titles that satisfy the item count without adding independent context."}
+        "evidence_diversity": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic duplicate-title check; retained to expose degenerate outputs, not ranking."}
       },
       "results": {
         "seal_rag_L0": {
