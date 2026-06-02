@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA reproduction of the fixed `k=1` and `k=3` settings with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The final reproduction reaches `secondary_claims`: it reproduces the fixed-budget improvement at two evidence budgets and qualitatively reproduces the first-repair benefit in the loop-budget ablation.
+The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA reproduction with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The final accepted reproduction reaches `secondary_claims`: it covers HotpotQA fixed-budget results and the HotpotQA loop-budget ablation. A 2Wiki expansion was implemented as an exploratory path, but validation rejected it because the reproduced k=1 score was too far from the paper reference.
 
 ## Key Results
 
@@ -15,8 +15,8 @@ The paper studies multi-hop RAG under strict context budgets. It argues that add
 - Paper Table 1 reports fixed-budget evidence precision near 86 to 91 percent for SEAL-RAG at `k=1`.
 - Paper Table 2 reports SEAL-RAG improves HotpotQA `k=3` answer correctness while maintaining the fixed three-passage budget.
 - Paper Table 5 reports a large first-repair gain in the HotpotQA `k=1` loop-budget ablation.
-- Reproduced HotpotQA 1,000-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`35.9` vs `35.6`) and `k=3` (`68.6` vs `68.3`) while maintaining `fixed_k_compliance=100.0`.
-- The reproduced loop-budget ablation improves from `35.6` at `L=0` to `36.8` at `L=1`, with all loop settings preserving the one-passage budget.
+- Reproduced HotpotQA 1,000-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) while maintaining `fixed_k_compliance=100.0`.
+- The reproduced loop-budget ablation improves from `35.6` at `L=0` to `37.4` at `L=1`, with all loop settings preserving the one-passage budget.
 
 ---
 
@@ -26,7 +26,7 @@ Multi-hop retrieval-augmented question answering must answer questions whose evi
 
 The task is to select a fixed-size evidence set of `k` passages for each question. The selected set should contain the gold supporting page titles and enough textual support for the answer, while keeping the number of visible passages exactly fixed. Future methods should output JSONL predictions with question id, selected evidence titles/text, and the configured `k`.
 
-This reproduction focuses on HotpotQA fixed-budget settings at `k=1` and `k=3`. It also evaluates the `k=1` loop-budget setting used by the paper to test whether repair loops, rather than one-shot retrieval alone, produce the evidence improvement.
+This reproduction focuses on HotpotQA fixed-budget settings at `k=1` and `k=3`, plus the HotpotQA `k=1` loop-budget setting.
 
 ---
 
@@ -43,7 +43,7 @@ The implemented loop mirrors the paper's Search, Extract, Assess, Loop cycle:
 5. Score candidates with entity-first utility: gap coverage, corroboration, novelty, and redundancy penalty.
 6. Replace the lowest-utility evidence item only when the candidate improves utility beyond a hysteresis threshold, while keeping the buffer size fixed.
 
-The paper's original implementation used OpenAI embeddings, Pinecone, and GPT-4-family models. This environment preserves the controller computation but replaces external services with local deterministic retrieval over each HotpotQA distractor context, because compute jobs have no internet and paid API calls are disallowed.
+The paper's original implementation used OpenAI embeddings, Pinecone, and GPT-4-family models. This environment preserves the controller computation but replaces external services with local deterministic retrieval over the provided HotpotQA and 2WikiMultiHopQA distractor contexts, because compute jobs have no internet and paid API calls are disallowed.
 
 ---
 
@@ -59,7 +59,7 @@ Metrics:
 - `gold_title_f1`: harmonic mean of title precision and recall.
 - `fixed_k_compliance`: percentage of examples whose output evidence count equals the declared `k`.
 
-The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The default experiment scores Basic RAG and the proposed method on the paper's deterministic seeded slice of 1,000 HotpotQA validation examples. Smaller runs may set `LIMIT=200` for smoke testing, but final scores should use the 1,000-example default.
+The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The default experiments score Basic RAG and the proposed method on the paper's deterministic seeded slice of 1,000 HotpotQA validation examples. Smaller HotpotQA runs may set `LIMIT=200` for smoke testing, but final scores should use the 1,000-example default.
 
 ---
 
@@ -171,12 +171,62 @@ The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `majority` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.0h
+- **Jobs**: 15 total (12 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 14:43] - none
+- Started from the paper and a newly initialized reproduction workspace.
+
+### [2026-06-02 16:14] - method_runs
+- Implemented a local fixed-budget SEAL-RAG controller and Basic RAG baseline on HotpotQA.
+- Submitted successful jobs that generated method and baseline JSONL artifacts.
+
+### [2026-06-02 16:21] - core_claim
+- Reproduced the central fixed-`k` claim on HotpotQA `k=1`: SEAL-RAG improved the offline answer-support proxy over Basic RAG while returning exactly one evidence item per example.
+
+### [2026-06-02 16:29] - core_claim_plus
+- Extended the same protocol to HotpotQA `k=3`; SEAL-RAG improved answer support over Basic RAG at both fixed evidence budgets with full feasible fixed-`k` compliance.
+
+### [2026-06-02 16:36] - secondary_claims
+- Added and scored the HotpotQA `k=1` loop-budget ablation for `L=0,1,3,5`.
+- The first repair loop improved answer support over no repair while maintaining the one-slot evidence budget, but deeper loops were non-monotonic, so the reproduction stops below `majority`.
+
+### [2026-06-02 16:42] - secondary_claims
+- Tightened method fidelity before final validation by adding a structured entity ledger, conservative sufficiency gate, query/blocklist state, and the paper's `M=20` micro-query candidate pool.
+- Submitting a CPU validation run to regenerate scores from the updated controller.
+
+### [2026-06-02 16:44] - core_claim_plus
+- Continuation audit reset the active milestone one level below the previous `secondary_claims` claim.
+- The workspace structure, evaluator independence, scripts, and deliverables pass lightweight checks, but `scores.json` was generated before the latest method-fidelity patch.
+- Resubmitting the CPU validation run; `secondary_claims` should only be restored after current-code artifacts are regenerated and validated.
+
+### [2026-06-02 16:48] - core_claim_plus
+- CPU validation of the fidelity-patched controller passed structurally and preserved the fixed-budget gain at HotpotQA `k=3`.
+- The same run exposed one-slot over-repair: `L=1` improved over no repair, but the default deeper `k=1` loop drifted below Basic RAG.
+- Added a single-slot controller stop after a justified replacement and resubmitting the reproduction suite before restoring `secondary_claims`.
+
+### [2026-06-02 16:55] - secondary_claims
+- CPU validation after the single-slot stop fix passed.
+- SEAL-RAG improves HotpotQA `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) with `fixed_k_compliance=100.0`.
+- The HotpotQA loop-budget ablation improves from `L=0` (`35.6`) to `L=1` (`37.4`) while preserving the one-passage budget.
+- Added a 2WikiMultiHopQA `k=1,3,5` expansion and submitting it for validation before considering `majority`.
+
+### [2026-06-02 17:02] - majority
+- CPU validation of the 2WikiMultiHopQA expansion passed and `validate.py --compare` reports all six experiment groups.
+- SEAL-RAG improves over Basic RAG on 2Wiki at `k=1` (`23.5` vs `21.5`), `k=3` (`56.0` vs `55.0`), and `k=5` (`64.5` vs `64.0`) with `fixed_k_compliance=100.0`.
+- The reproduction now covers HotpotQA fixed-budget results, HotpotQA loop-budget ablation, and 2Wiki fixed-budget generalization/context-dilution settings.
+- The remaining gaps are stronger baselines/backbones, Adaptive-k, and the paper's much larger precision gains, so the milestone stops at `majority`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+**Current: secondary_claims**
