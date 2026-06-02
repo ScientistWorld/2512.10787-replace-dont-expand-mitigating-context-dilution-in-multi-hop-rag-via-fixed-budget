@@ -55,3 +55,4 @@
 - Both settings preserve `fixed_k_compliance=100.0`, satisfying the fixed-budget constraint.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
