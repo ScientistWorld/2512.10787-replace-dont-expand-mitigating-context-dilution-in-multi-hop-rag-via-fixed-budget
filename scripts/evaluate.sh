@@ -31,5 +31,5 @@ python eval/evaluate_hotpotqa.py \
   --data data/downloads/hotpotqa/validation.parquet \
   --basic checkpoints/basic_hotpotqa_k1.jsonl \
   --seal checkpoints/seal_hotpotqa_k1.jsonl \
-  --limit "${LIMIT:-200}" \
+  --limit "${LIMIT:-1000}" \
   --output scoring/scores.json

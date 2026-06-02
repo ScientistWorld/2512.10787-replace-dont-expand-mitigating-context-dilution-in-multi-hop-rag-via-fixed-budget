@@ -13,6 +13,7 @@ set -e
 
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
+RUN_LIMIT="${LIMIT:-1000}"
 
 python - <<'PY'
 import pandas as pd
@@ -22,8 +23,8 @@ PY
 
 # Regenerate scores for the core k=1 setting and the k=3 extension.
 for RETRIEVAL_K in 1 3; do
-  LIMIT=200 K="${RETRIEVAL_K}" bash scripts/baseline.sh
-  LIMIT=200 K="${RETRIEVAL_K}" LOOPS=3 bash scripts/method.sh
+  LIMIT="${RUN_LIMIT}" K="${RETRIEVAL_K}" bash scripts/baseline.sh
+  LIMIT="${RUN_LIMIT}" K="${RETRIEVAL_K}" LOOPS=3 bash scripts/method.sh
 done
 python - <<'PY'
 import json

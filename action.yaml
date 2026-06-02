@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Fix feasible fixed-k compliance for rows with fewer than k candidate passages. Rerun k=1 and k=3 HotpotQA scores and validate the corrected two-experiment scores.json."
+milestone: core_claim_plus
+notes: "Scale the validated k=1 and k=3 HotpotQA reproduction from the 200-example smoke slice to the paper's 1,000-example default; regenerate scores and validate."

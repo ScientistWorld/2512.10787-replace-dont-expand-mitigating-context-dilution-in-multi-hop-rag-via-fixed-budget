@@ -20,6 +20,6 @@ cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 for RETRIEVAL_K in ${K_VALUES:-1 3}; do
-  LIMIT="${LIMIT:-200}" K="${RETRIEVAL_K}" bash scripts/baseline.sh
-  LIMIT="${LIMIT:-200}" K="${RETRIEVAL_K}" LOOPS="${LOOPS:-3}" bash scripts/method.sh
+  LIMIT="${LIMIT:-1000}" K="${RETRIEVAL_K}" bash scripts/baseline.sh
+  LIMIT="${LIMIT:-1000}" K="${RETRIEVAL_K}" LOOPS="${LOOPS:-3}" bash scripts/method.sh
 done

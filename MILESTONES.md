@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -38,5 +38,10 @@
 - Reviewed successful job `eb4a22ee-8b8`; the added `k=3` setting improved SEAL-RAG answer support over Basic RAG from 67.0 to 69.5.
 - Found an evaluator edge case where one sampled row has fewer than three candidate passages, lowering fixed-k compliance for both methods to 99.5.
 - Fixed compliance to use the feasible budget for such rows and resubmitting before claiming `core_claim_plus`.
+
+### [2026-06-02 16:48] - core_claim_plus
+- Reviewed successful job `2e8f44d4-157`; corrected two-experiment evaluation validated.
+- SEAL-RAG improves answer support over Basic RAG at both `k=1` (37.5 vs 33.5) and `k=3` (69.5 vs 67.0).
+- Both experiments preserve feasible fixed-budget compliance at 100.0, so the core claim is reproduced on an additional paper setting.
 
 ## Stop Justification

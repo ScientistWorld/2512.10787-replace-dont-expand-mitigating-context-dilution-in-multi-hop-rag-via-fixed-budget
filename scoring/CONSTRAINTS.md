@@ -2,7 +2,7 @@
 
 ## Data
 
-Use the HotpotQA distractor validation parquet downloaded by `scripts/download.sh`. For the default experiment, use the same seeded 200-example validation slice. Additional experiments may use larger slices, but they must be reported under separate experiment names.
+Use the HotpotQA distractor validation parquet downloaded by `scripts/download.sh`. For the default experiment, use the same seeded 1,000-example validation slice reported in the paper. Smaller slices may be used only for smoke testing before regenerating final scores.
 
 ## Evidence Budget
 
@@ -19,7 +19,7 @@ Evaluation must read method outputs from `checkpoints/*.jsonl`; it must not rege
 ## Compliance Checklist
 
 - [ ] Default experiment uses the HotpotQA validation file from `scripts/download.sh`
-- [ ] Default experiment uses the seeded 200-example slice
+- [ ] Default experiment uses the seeded 1,000-example slice
 - [ ] Each `hotpotqa_fixed_k1` output row has `k=1` and exactly one evidence item
 - [ ] Each `hotpotqa_fixed_k3` output row has `k=3` and exactly three evidence items, or all available passages when fewer than three candidates exist
 - [ ] Method does not use gold answers or supporting-fact titles during evidence selection

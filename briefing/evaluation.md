@@ -10,4 +10,4 @@ Metrics:
 - `gold_title_f1`: harmonic mean of title precision and recall.
 - `fixed_k_compliance`: percentage of examples whose output evidence count equals the declared `k`.
 
-The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The current default scores Basic RAG and the proposed method on a deterministic seeded slice of 200 HotpotQA validation examples.
+The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The default experiment scores Basic RAG and the proposed method on the paper's deterministic seeded slice of 1,000 HotpotQA validation examples. Smaller runs may set `LIMIT=200` for smoke testing, but final scores should use the 1,000-example default.

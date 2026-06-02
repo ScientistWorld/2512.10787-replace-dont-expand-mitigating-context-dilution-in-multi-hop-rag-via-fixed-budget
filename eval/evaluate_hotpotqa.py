@@ -59,7 +59,7 @@ def main() -> None:
     parser.add_argument("--seal", default="checkpoints/seal_hotpotqa_k1.jsonl")
     parser.add_argument("--basic-k3", default="checkpoints/basic_hotpotqa_k3.jsonl")
     parser.add_argument("--seal-k3", default="checkpoints/seal_hotpotqa_k3.jsonl")
-    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
