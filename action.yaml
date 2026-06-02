@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "Continuation audit passed structurally. Submit CPU test job to install pandas/pyarrow, run Basic RAG and local SEAL-RAG on 200 HotpotQA examples, write scores.json, and validate comparison."
+notes: "Fixed ModuleNotFoundError by exporting PYTHONPATH and adding package markers. Retry CPU job: run Basic RAG and SEAL-RAG on 200 HotpotQA examples, write scores.json, and validate comparison."
