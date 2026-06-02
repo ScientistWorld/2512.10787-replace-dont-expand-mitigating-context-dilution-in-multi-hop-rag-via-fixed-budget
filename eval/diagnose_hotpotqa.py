@@ -74,6 +74,31 @@ def diagnose(examples, basic_rows: dict[str, dict], seal_rows: dict[str, dict]) 
     }
 
 
+def loop_budget_diagnostics(examples, loop_rows: dict[int, dict[str, dict]]) -> dict:
+    summary = {}
+    for loops, rows in sorted(loop_rows.items()):
+        compared = 0
+        supported = 0
+        trace_events: Counter[str] = Counter()
+        fixed_k_ok = 0
+        for ex in examples:
+            row = rows.get(ex.qid)
+            if not row:
+                continue
+            compared += 1
+            supported += int(_supported(ex, row))
+            fixed_k_ok += int(len(row.get("evidence", [])) == min(int(row.get("k", 1)), len(ex.passages)))
+            trace_events.update(t.get("event", "unknown") for t in row.get("trace", []))
+        denom = max(1, compared)
+        summary[f"L{loops}"] = {
+            "compared": compared,
+            "answer_supported": 100.0 * supported / denom,
+            "fixed_k_compliance": 100.0 * fixed_k_ok / denom,
+            "trace_events": dict(trace_events),
+        }
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
@@ -92,6 +117,15 @@ def main() -> None:
             examples,
             _load_predictions(Path("checkpoints/basic_hotpotqa_k3.jsonl")),
             _load_predictions(Path("checkpoints/seal_hotpotqa_k3.jsonl")),
+        ),
+        "hotpotqa_loop_budget_k1": loop_budget_diagnostics(
+            examples,
+            {
+                0: _load_predictions(Path("checkpoints/seal_hotpotqa_k1_L0.jsonl")),
+                1: _load_predictions(Path("checkpoints/seal_hotpotqa_k1_L1.jsonl")),
+                3: _load_predictions(Path("checkpoints/seal_hotpotqa_k1_L3.jsonl")),
+                5: _load_predictions(Path("checkpoints/seal_hotpotqa_k1_L5.jsonl")),
+            },
         ),
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

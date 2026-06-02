@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU job to regenerate HotpotQA k=1/k=3 results and score the new k=1 loop-budget ablation for the paper's secondary loop-budget claim."
+notes: "CPU rerun after fixing run.sh so evaluation happens after L=0/1/3/5 loop-budget artifacts are generated; expected to populate hotpotqa_loop_budget_k1 in scores.json."

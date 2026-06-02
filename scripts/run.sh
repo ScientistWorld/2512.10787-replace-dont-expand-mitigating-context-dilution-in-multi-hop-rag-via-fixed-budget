@@ -36,6 +36,10 @@ for LOOP_BUDGET in 0 1 3 5; do
     --k 1 \
     --loops "${LOOP_BUDGET}"
 done
+
+# Score again after the loop-budget artifacts exist.
+LIMIT="${RUN_LIMIT}" bash scripts/evaluate.sh
+
 python - <<'PY'
 import json
 from collections import Counter

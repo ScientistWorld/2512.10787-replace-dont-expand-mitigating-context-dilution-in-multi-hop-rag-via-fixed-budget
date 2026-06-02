@@ -27,6 +27,8 @@ Job `2aa256ce-6c3` scaled the same protocol to the paper's 1,000-example validat
 
 Job `b7ce0ead-412` validated the tuned controller on the paper's 1,000-example slice. SEAL-RAG now improves the primary support proxy over Basic RAG at both fixed budgets while maintaining `fixed_k_compliance=100.0`: `k=1` improves from 35.6 to 36.8, and `k=3` improves from 68.3 to 69.2. The diagnostic transitions show net support gains in both settings (`seal_only_supported` exceeds `basic_only_supported`).
 
+Job `b192ffaa-089` regenerated the HotpotQA artifacts and successfully produced loop-budget JSONL files for `L=0,1,3,5` with 1,000 rows each. It exposed a script-ordering bug: `scripts/run.sh` generated the loop artifacts after the last evaluator call, so `scores.json` still contained only the fixed-`k` experiments. Fixed by running `scripts/evaluate.sh` again after loop artifact generation and by adding loop-budget diagnostics.
+
 `k=1` on the 200-example validation smoke slice:
 
 | Method | answer_supported | gold_title_precision | gold_title_recall | gold_title_f1 | fixed_k_compliance |
@@ -72,6 +74,7 @@ Job `b7ce0ead-412` validated the tuned controller on the paper's 1,000-example s
 - Job `2e8f44d4-157` passed validation after the compliance fix and established `core_claim_plus` on `k=1` and `k=3` smoke-slice settings.
 - Job `2aa256ce-6c3` passed validation on the 1,000-example default. It preserved the `k=3` gain but exposed that `k=1` needs stricter replacement decisions at full scale.
 - Job `b7ce0ead-412` passed validation on the 1,000-example default after the tuning pass and restored a positive `k=1` support gain while improving the `k=3` gain.
+- Job `b192ffaa-089` passed but did not score the new loop-budget experiment because the final evaluation call was missing after artifact generation. Fixed in `scripts/run.sh`; the next CPU job should update `scoring/scores.json` with `hotpotqa_loop_budget_k1`.
 
 ## Deviations from Paper
 
