@@ -1,8 +1,26 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+### [2026-06-02 14:43] - none
+- Started from the paper and a newly initialized reproduction workspace.
+
+### [2026-06-02 16:14] - method_runs
+- Implemented a local fixed-budget SEAL-RAG controller and Basic RAG baseline on HotpotQA.
+- Submitted successful jobs that generated method and baseline JSONL artifacts.
+
+### [2026-06-02 16:21] - core_claim
+- Reproduced the central fixed-`k` claim on HotpotQA `k=1`: SEAL-RAG improved the offline answer-support proxy over Basic RAG while returning exactly one evidence item per example.
+
+### [2026-06-02 16:29] - core_claim_plus
+- Extended the same protocol to HotpotQA `k=3`; SEAL-RAG improved answer support over Basic RAG at both fixed evidence budgets with full feasible fixed-`k` compliance.
+
+### [2026-06-02 16:36] - secondary_claims
+- Added and scored the HotpotQA `k=1` loop-budget ablation for `L=0,1,3,5`.
+- The first repair loop improved answer support over no repair while maintaining the one-slot evidence budget, but deeper loops were non-monotonic, so the reproduction stops below `majority`.
+
+### [2026-06-02 16:42] - secondary_claims
+- Tightened method fidelity before final validation by adding a structured entity ledger, conservative sufficiency gate, query/blocklist state, and the paper's `M=20` micro-query candidate pool.
+- Submitting a CPU validation run to regenerate scores from the updated controller.

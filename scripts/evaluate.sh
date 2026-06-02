@@ -28,14 +28,14 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 mkdir -p scoring
 
 python eval/evaluate_hotpotqa.py \
-  --data data/downloads/hotpotqa/validation.parquet \
-  --basic checkpoints/basic_hotpotqa_k1.jsonl \
-  --seal checkpoints/seal_hotpotqa_k1.jsonl \
-  --basic-k3 checkpoints/basic_hotpotqa_k3.jsonl \
-  --seal-k3 checkpoints/seal_hotpotqa_k3.jsonl \
-  --seal-l0 checkpoints/seal_hotpotqa_k1_L0.jsonl \
-  --seal-l1 checkpoints/seal_hotpotqa_k1_L1.jsonl \
-  --seal-l3 checkpoints/seal_hotpotqa_k1_L3.jsonl \
-  --seal-l5 checkpoints/seal_hotpotqa_k1_L5.jsonl \
+  --data "${DATA_PATH:-data/downloads/hotpotqa/validation.parquet}" \
+  --basic "${BASIC_K1_PATH:-checkpoints/basic_hotpotqa_k1.jsonl}" \
+  --seal "${SEAL_K1_PATH:-checkpoints/seal_hotpotqa_k1.jsonl}" \
+  --basic-k3 "${BASIC_K3_PATH:-checkpoints/basic_hotpotqa_k3.jsonl}" \
+  --seal-k3 "${SEAL_K3_PATH:-checkpoints/seal_hotpotqa_k3.jsonl}" \
+  --seal-l0 "${SEAL_L0_PATH:-checkpoints/seal_hotpotqa_k1_L0.jsonl}" \
+  --seal-l1 "${SEAL_L1_PATH:-checkpoints/seal_hotpotqa_k1_L1.jsonl}" \
+  --seal-l3 "${SEAL_L3_PATH:-checkpoints/seal_hotpotqa_k1_L3.jsonl}" \
+  --seal-l5 "${SEAL_L5_PATH:-checkpoints/seal_hotpotqa_k1_L5.jsonl}" \
   --limit "${LIMIT:-1000}" \
-  --output scoring/scores.json
+  --output "${SCORES_PATH:-scoring/scores.json}"

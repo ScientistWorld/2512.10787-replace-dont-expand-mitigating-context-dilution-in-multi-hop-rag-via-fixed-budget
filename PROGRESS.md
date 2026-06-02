@@ -5,6 +5,7 @@
 - Read the paper and identified the central claim: fixed-budget evidence repair should replace distractors instead of expanding context.
 - Cloned and inspected the authors' GitHub release in `tmp/SEAL-RAG`; it depends on OpenAI and Pinecone.
 - Implemented a local SEAL-RAG controller in `method/` with entity ledger extraction, gap specification, targeted micro-queries, entity-first utility scoring, fixed-`k` replacement, hysteresis, and a dwell guard.
+- Tightened the controller to more closely match the paper's state machine: the ledger now stores entities, relation-like triples, qualifiers, and provenance; the loop has a conservative sufficiency gate, failed-query/blocklist state, and uses the paper's `M=20` micro-query candidate pool.
 - Implemented Basic RAG in `baseline/`.
 - Implemented reusable evaluation in `eval/` that reads JSONL artifacts and writes `scoring/scores.json`.
 - Downloaded the HotpotQA distractor validation parquet into `data/downloads/hotpotqa/`.
@@ -32,6 +33,8 @@ Job `b192ffaa-089` regenerated the HotpotQA artifacts and successfully produced 
 Job `05010786-f14` scored the loop-budget experiment, but the ablation exposed a controller bug: `L=1` made no replacements because the dwell guard protected the initial retrieval items at the first repair step. The paper's dwell-time guard should protect newly inserted items for one iteration, not all initial items. Fixed `method/seal_rag.py` so dwell protection applies only when `inserted_at > 0`.
 
 Job `3a339cfe-b08` reran the full CPU reproduction after the dwell-guard fix. It passed `validate.py --compare`, regenerated all fixed-budget and loop-budget artifacts, and supports `secondary_claims`: the core fixed-budget HotpotQA result remains positive at both `k=1` and `k=3`, and the Table 5-style loop-budget ablation shows that enabling the first repair improves answer support over the no-repair condition while preserving `fixed_k_compliance=100.0`.
+
+Current submission updates the method implementation for closer paper fidelity by adding structured ledger state, explicit sufficiency assessment, query/blocklist state, and `M=20` micro-query candidates. The next CPU job regenerates all artifacts and reruns validation after these method changes.
 
 `k=1` on the 200-example validation smoke slice:
 

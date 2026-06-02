@@ -28,11 +28,40 @@ class EvidenceItem:
     inserted_at: int = 0
 
 
-def _ledger(passages: list[EvidenceItem]) -> set[str]:
+@dataclass
+class EntityLedger:
+    entities: set[str]
+    relations: set[tuple[str, str, str]]
+    qualifiers: set[str]
+    provenance: dict[str, set[str]]
+
+    def text(self) -> str:
+        rel_text = [" ".join(rel) for rel in self.relations]
+        return " ".join(sorted(self.entities | self.qualifiers | set(rel_text)))
+
+
+def _ledger(passages: list[EvidenceItem]) -> EntityLedger:
     ents: set[str] = set()
+    relations: set[tuple[str, str, str]] = set()
+    qualifiers: set[str] = set()
+    provenance: dict[str, set[str]] = {}
     for p in passages:
-        ents.update(extract_entities(p.title + " " + p.text))
-    return ents
+        text = p.title + " " + p.text
+        passage_entities = extract_entities(text)
+        ents.update(passage_entities)
+        for ent in passage_entities:
+            provenance.setdefault(ent, set()).add(p.title)
+        qualifiers.update(ent for ent in passage_entities if ent.isdigit())
+        for sentence in p.text.split("."):
+            sent_entities = list(extract_entities(sentence))
+            if len(sent_entities) < 2:
+                continue
+            sent_tokens = tokenize(sentence)
+            relation = " ".join(sent_tokens[:6])
+            for head, tail in zip(sent_entities, sent_entities[1:]):
+                if head != tail and relation:
+                    relations.add((head, relation, tail))
+    return EntityLedger(entities=ents, relations=relations, qualifiers=qualifiers, provenance=provenance)
 
 
 def _query_needs(question: str) -> set[str]:
@@ -48,8 +77,8 @@ def _query_needs(question: str) -> set[str]:
     return entities
 
 
-def _gap_spec(question: str, ledger: set[str]) -> list[str]:
-    ledger_text = " ".join(ledger).lower()
+def _gap_spec(question: str, ledger: EntityLedger) -> list[str]:
+    ledger_text = ledger.text().lower()
     gaps = []
     for need in _query_needs(question):
         if need.lower() not in ledger_text:
@@ -57,13 +86,27 @@ def _gap_spec(question: str, ledger: set[str]) -> list[str]:
     return gaps
 
 
-def _micro_query(question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str]) -> str:
+def _sufficient(question: str, evidence: list[EvidenceItem], ledger: EntityLedger, gaps: list[str]) -> bool:
+    needs = _query_needs(question)
+    if not needs:
+        return False
+    ledger_text = ledger.text().lower()
+    covered = sum(1 for need in needs if need.lower() in ledger_text)
+    coverage = covered / max(1, len(needs))
+    context = " ".join(e.title + " " + e.text for e in evidence)
+    answerability = max([_answer_type_clue(question, e.title + " " + e.text) for e in evidence] or [0.0])
+    corroborated = any(len(titles) > 1 for titles in ledger.provenance.values())
+    contradiction = False
+    return coverage >= 0.90 and (answerability >= 0.5 or corroborated) and not contradiction and not gaps
+
+
+def _micro_query(question: str, evidence: list[EvidenceItem], ledger: EntityLedger, gaps: list[str], blocked_terms: set[str]) -> str:
     anchors = []
-    for ent in sorted(ledger, key=len, reverse=True):
+    for ent in sorted(ledger.entities, key=len, reverse=True):
         if ent.lower() not in question.lower() and len(anchors) < 4:
             anchors.append(ent)
-    years = [e for e in ledger if e.isdigit()]
-    gap_terms = gaps[:6]
+    years = [e for e in ledger.qualifiers if e.isdigit()]
+    gap_terms = [gap for gap in gaps if gap.lower() not in blocked_terms][:6]
     query_terms = years[:2] + gap_terms + anchors[:3]
     if not query_terms:
         query_terms = list(_query_needs(question))[:8]
@@ -100,13 +143,13 @@ def _answer_type_clue(question: str, text: str) -> float:
     return min(score, 1.0)
 
 
-def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], question_score: float) -> float:
+def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], ledger: EntityLedger, gaps: list[str], question_score: float) -> float:
     text = candidate.title + " " + candidate.text
     candidate_entities = extract_entities(text)
     gap_cov = _gap_count(text, gaps)
     title_gap_cov = _gap_count(candidate.title, gaps)
-    corr = sum(1 for ent in ledger if ent.lower() in text.lower())
-    novelty = sum(1 for ent in candidate_entities if ent.lower() not in " ".join(ledger).lower())
+    corr = sum(1 for ent in ledger.entities if ent.lower() in text.lower())
+    novelty = sum(1 for ent in candidate_entities if ent.lower() not in ledger.text().lower())
     redundancy = max([lexical_jaccard(text, e.text) for e in evidence] or [0.0])
     question_overlap = lexical_jaccard(question, text)
     title_overlap = lexical_jaccard(question, candidate.title)
@@ -124,7 +167,7 @@ def _utility(candidate: Passage, question: str, evidence: list[EvidenceItem], le
     )
 
 
-def _victim_utility(item: EvidenceItem, question: str, evidence: list[EvidenceItem], ledger: set[str], gaps: list[str], step: int) -> float:
+def _victim_utility(item: EvidenceItem, question: str, evidence: list[EvidenceItem], ledger: EntityLedger, gaps: list[str], step: int) -> float:
     pseudo = Passage(item.title, item.text)
     others = [e for e in evidence if e.title != item.title]
     score = _utility(pseudo, question, others, _ledger(others), gaps, item.score)
@@ -133,19 +176,29 @@ def _victim_utility(item: EvidenceItem, question: str, evidence: list[EvidenceIt
     return score
 
 
-def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, epsilon: float = 0.35) -> dict:
+def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 20, epsilon: float = 0.35) -> dict:
     retriever = TfidfRetriever(example.passages)
     initial = retriever.search(example.question, k)
     evidence = [EvidenceItem(p.title, p.text, s, inserted_at=0) for p, s in initial]
     trace = []
+    blocked_terms: set[str] = set()
+    blocked_titles: set[str] = set()
+    failed_queries: set[str] = set()
 
     for step in range(1, loops + 1):
         ledger = _ledger(evidence)
         gaps = _gap_spec(example.question, ledger)
-        micro_query = _micro_query(example.question, evidence, ledger, gaps)
-        seen = {e.title.lower() for e in evidence}
+        if _sufficient(example.question, evidence, ledger, gaps):
+            trace.append({"step": step, "event": "sufficient", "gaps": gaps})
+            break
+        micro_query = _micro_query(example.question, evidence, ledger, gaps, blocked_terms)
+        if micro_query.lower() in failed_queries:
+            blocked_terms.update(t for t in tokenize(micro_query)[:4])
+            micro_query = _micro_query(example.question, evidence, ledger, gaps, blocked_terms)
+        seen = {e.title.lower() for e in evidence} | blocked_titles
         candidates = retriever.search(micro_query, pool_size, exclude_titles=seen)
         if not candidates:
+            failed_queries.add(micro_query.lower())
             trace.append({"step": step, "micro_query": micro_query, "event": "no_candidates"})
             continue
         scored = []
@@ -184,11 +237,18 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 8, eps
             replacement = EvidenceItem(best_passage.title, best_passage.text, best_question_score, inserted_at=step)
             evidence = [replacement if e.title == victim.title else e for e in evidence]
             event = "replaced"
+        else:
+            failed_queries.add(micro_query.lower())
+            if best_utility <= victim_utility:
+                blocked_titles.add(best_passage.title.lower())
         trace.append(
             {
                 "step": step,
                 "micro_query": micro_query,
                 "gaps": gaps,
+                "ledger_entities": sorted(ledger.entities),
+                "ledger_relations": [list(rel) for rel in sorted(ledger.relations)],
+                "blocked_terms": sorted(blocked_terms),
                 "candidate": best_passage.title,
                 "candidate_micro_score": best_micro_score,
                 "candidate_question_score": best_question_score,
