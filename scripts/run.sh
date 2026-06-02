@@ -16,15 +16,25 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 RUN_LIMIT="${LIMIT:-1000}"
 
 python - <<'PY'
+import json
 import pandas as pd
 df = pd.read_parquet("data/downloads/hotpotqa/validation.parquet")
 print(f"HotpotQA validation rows: {len(df)}")
+with open("data/downloads/2wikimultihopqa/dev.json", encoding="utf-8") as f:
+    twiki = json.load(f)
+print(f"2WikiMultiHopQA dev rows: {len(twiki)}")
 PY
 
 # Regenerate scores for the core k=1 setting and the k=3 extension.
 for RETRIEVAL_K in 1 3; do
   LIMIT="${RUN_LIMIT}" K="${RETRIEVAL_K}" bash scripts/baseline.sh
   LIMIT="${RUN_LIMIT}" K="${RETRIEVAL_K}" LOOPS=3 bash scripts/method.sh
+done
+
+# Reproduce the paper's 2WikiMultiHopQA generalization setting.
+for RETRIEVAL_K in 1 3 5; do
+  DATASET=2wiki LIMIT=200 K="${RETRIEVAL_K}" bash scripts/baseline.sh
+  DATASET=2wiki LIMIT=200 K="${RETRIEVAL_K}" LOOPS=3 bash scripts/method.sh
 done
 
 # Reproduce the paper's HotpotQA k=1 loop-budget ablation.
@@ -51,6 +61,9 @@ for path in [
     "checkpoints/seal_hotpotqa_k1_L1.jsonl",
     "checkpoints/seal_hotpotqa_k1_L3.jsonl",
     "checkpoints/seal_hotpotqa_k1_L5.jsonl",
+    "checkpoints/seal_2wiki_k1.jsonl",
+    "checkpoints/seal_2wiki_k3.jsonl",
+    "checkpoints/seal_2wiki_k5.jsonl",
 ]:
     events = Counter()
     rows = 0

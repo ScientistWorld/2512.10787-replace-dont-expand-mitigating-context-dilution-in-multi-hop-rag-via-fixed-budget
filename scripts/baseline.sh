@@ -18,8 +18,18 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
+DATASET="${DATASET:-hotpotqa}"
+if [ "${DATASET}" = "2wiki" ]; then
+  DEFAULT_DATA="data/downloads/2wikimultihopqa/dev.json"
+  DEFAULT_OUTPUT="checkpoints/basic_2wiki_k${K:-1}.jsonl"
+else
+  DEFAULT_DATA="data/downloads/hotpotqa/validation.parquet"
+  DEFAULT_OUTPUT="checkpoints/basic_hotpotqa_k${K:-1}.jsonl"
+fi
+
 python baseline/basic_rag.py \
-  --data data/downloads/hotpotqa/validation.parquet \
-  --output "checkpoints/basic_hotpotqa_k${K:-1}.jsonl" \
+  --dataset "${DATASET}" \
+  --data "${DATA_PATH:-${DEFAULT_DATA}}" \
+  --output "${OUTPUT_PATH:-${DEFAULT_OUTPUT}}" \
   --limit "${LIMIT:-1000}" \
   --k "${K:-1}"

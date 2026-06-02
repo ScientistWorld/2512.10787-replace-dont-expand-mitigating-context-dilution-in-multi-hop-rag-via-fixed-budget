@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "Fixes one-slot over-repair by stopping after a justified k=1 replacement. CPU test reruns scripts/run.sh to regenerate HotpotQA fixed-k and loop-budget artifacts and validate scores."
+milestone: secondary_claims
+notes: "HotpotQA secondary claims are restored. This CPU test validates the new 2WikiMultiHopQA k=1/k=3/k=5 expansion, regenerates all artifacts, and runs validate.py --compare."

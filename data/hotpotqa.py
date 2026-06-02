@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -103,3 +104,38 @@ def load_hotpotqa(path: str | Path, limit: int | None = None, seed: int = 202501
             )
         )
     return examples
+
+
+def load_2wiki(path: str | Path, limit: int | None = None, seed: int = 20250101) -> list[HotpotExample]:
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)
+    if limit is not None and limit < len(rows):
+        df = pd.DataFrame(rows)
+        rows = df.sample(n=limit, random_state=seed).to_dict(orient="records")
+
+    examples: list[HotpotExample] = []
+    for row in rows:
+        passages = []
+        for title, sentences in row.get("context", []):
+            sentence_list = [str(s) for s in sentences]
+            clean_title = str(title)
+            passages.append(Passage(title=clean_title, text=f"{clean_title}: " + " ".join(sentence_list)))
+        gold_titles = {normalize_title(fact[0]) for fact in row.get("supporting_facts", []) if fact}
+        examples.append(
+            HotpotExample(
+                qid=str(row.get("_id", len(examples))),
+                question=str(row["question"]),
+                answer=str(row["answer"]),
+                passages=passages,
+                gold_titles=gold_titles,
+            )
+        )
+    return examples
+
+
+def load_multihop_examples(dataset: str, path: str | Path, limit: int | None = None, seed: int = 20250101) -> list[HotpotExample]:
+    if dataset == "hotpotqa":
+        return load_hotpotqa(path, limit=limit, seed=seed)
+    if dataset == "2wiki":
+        return load_2wiki(path, limit=limit, seed=seed)
+    raise ValueError(f"unknown dataset: {dataset}")

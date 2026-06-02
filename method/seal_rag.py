@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from data.hotpotqa import HotpotExample, Passage, load_hotpotqa
+from data.hotpotqa import HotpotExample, Passage, load_multihop_examples
 from data.retrieval import TfidfRetriever, extract_entities, lexical_jaccard, tokenize
 
 
@@ -286,13 +286,14 @@ def run_seal(example: HotpotExample, k: int, loops: int, pool_size: int = 20, ep
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
+    parser.add_argument("--dataset", choices=["hotpotqa", "2wiki"], default="hotpotqa")
     parser.add_argument("--output", default="checkpoints/seal_hotpotqa_k1.jsonl")
     parser.add_argument("--limit", type=int, default=1000)
     parser.add_argument("--k", type=int, default=1)
     parser.add_argument("--loops", type=int, default=3)
     args = parser.parse_args()
 
-    examples = load_hotpotqa(args.data, limit=args.limit)
+    examples = load_multihop_examples(args.dataset, args.data, limit=args.limit)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         for ex in examples:

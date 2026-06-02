@@ -11,4 +11,4 @@ The implemented loop mirrors the paper's Search, Extract, Assess, Loop cycle:
 5. Score candidates with entity-first utility: gap coverage, corroboration, novelty, and redundancy penalty.
 6. Replace the lowest-utility evidence item only when the candidate improves utility beyond a hysteresis threshold, while keeping the buffer size fixed.
 
-The paper's original implementation used OpenAI embeddings, Pinecone, and GPT-4-family models. This environment preserves the controller computation but replaces external services with local deterministic retrieval over each HotpotQA distractor context, because compute jobs have no internet and paid API calls are disallowed.
+The paper's original implementation used OpenAI embeddings, Pinecone, and GPT-4-family models. This environment preserves the controller computation but replaces external services with local deterministic retrieval over the provided HotpotQA and 2WikiMultiHopQA distractor contexts, because compute jobs have no internet and paid API calls are disallowed.

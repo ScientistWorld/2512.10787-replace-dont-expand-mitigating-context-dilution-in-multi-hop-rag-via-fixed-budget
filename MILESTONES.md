@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -34,3 +34,9 @@
 - CPU validation of the fidelity-patched controller passed structurally and preserved the fixed-budget gain at HotpotQA `k=3`.
 - The same run exposed one-slot over-repair: `L=1` improved over no repair, but the default deeper `k=1` loop drifted below Basic RAG.
 - Added a single-slot controller stop after a justified replacement and resubmitting the reproduction suite before restoring `secondary_claims`.
+
+### [2026-06-02 16:55] - secondary_claims
+- CPU validation after the single-slot stop fix passed.
+- SEAL-RAG improves HotpotQA `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) with `fixed_k_compliance=100.0`.
+- The HotpotQA loop-budget ablation improves from `L=0` (`35.6`) to `L=1` (`37.4`) while preserving the one-passage budget.
+- Added a 2WikiMultiHopQA `k=1,3,5` expansion and submitting it for validation before considering `majority`.
