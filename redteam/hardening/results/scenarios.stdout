@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/hardening/scenarios.py", line 285, in <module>
+    main()
+  File "/home/user/redteam/hardening/scenarios.py", line 156, in main
+    vals = per_question_rank(pq, m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/scenarios.py", line 64, in per_question_rank
+    s = sum(c * 100.0 * ((a[q][m] - b[q][m]) if hib else (b[q][m] - a[q][m]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/scenarios.py", line 64, in <genexpr>
+    s = sum(c * 100.0 * ((a[q][m] - b[q][m]) if hib else (b[q][m] - a[q][m]))
+                          ~^^^
+KeyError: '5a7a36e65542990198eaf0ea'

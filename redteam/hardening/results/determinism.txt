@@ -1,0 +1,4 @@
+seal_rag k=1 rerun (1 worker, PYTHONHASHSEED=7): identical
+seal_rag k=3 rerun (1 worker, PYTHONHASHSEED=7): identical
+seal_rag k=1 rerun (1 worker, PYTHONHASHSEED=7): identical
+seal_rag k=3 rerun (1 worker, PYTHONHASHSEED=7): identical
