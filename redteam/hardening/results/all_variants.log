@@ -8,14 +8,14 @@ hotpotqa_fixed_k1  seal_rag_L3                  ok     answer_supported=50.17 an
 hotpotqa_fixed_k1  seal_rag_learned_k3          ok     answer_supported=50.27 answer_in_gold_evidence=47.20 gold_title_precision=73.13 gold_title_recall=36.57 gold_title_f1=48.76
 hotpotqa_fixed_k1  seal_rag_noconsume           ok     answer_supported=43.93 answer_in_gold_evidence=41.70 gold_title_precision=79.67 gold_title_recall=39.83 gold_title_f1=53.11
 hotpotqa_fixed_k1  simple_bridge_rule           ok     answer_supported=41.10 answer_in_gold_evidence=36.57 gold_title_precision=48.83 gold_title_recall=24.42 gold_title_f1=32.56
-hotpotqa_fixed_k3  basic_rag                    failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00 full_gold_coverage=0.00
+hotpotqa_fixed_k3  basic_rag                    ok     answer_supported=57.53 answer_in_gold_evidence=53.73 gold_title_precision=41.19 gold_title_recall=61.78 gold_title_f1=49.43 full_gold_coverage=32.50
 hotpotqa_fixed_k3  random_top20                 ok     answer_supported=22.63 answer_in_gold_evidence=13.40 gold_title_precision=8.44 gold_title_recall=12.67 gold_title_f1=10.13 full_gold_coverage=1.20
 hotpotqa_fixed_k3  seal_rag                     ok     answer_supported=75.43 answer_in_gold_evidence=73.33 gold_title_precision=51.94 gold_title_recall=77.92 gold_title_f1=62.33 full_gold_coverage=61.60
-hotpotqa_fixed_k3  seal_rag_L0                  failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00 full_gold_coverage=0.00
+hotpotqa_fixed_k3  seal_rag_L0                  ok     answer_supported=57.53 answer_in_gold_evidence=53.73 gold_title_precision=41.19 gold_title_recall=61.78 gold_title_f1=49.43 full_gold_coverage=32.50
 hotpotqa_fixed_k3  seal_rag_L1                  ok     answer_supported=73.67 answer_in_gold_evidence=71.17 gold_title_precision=50.98 gold_title_recall=76.47 gold_title_f1=61.17 full_gold_coverage=59.10
 hotpotqa_fixed_k3  seal_rag_L3                  ok     answer_supported=75.43 answer_in_gold_evidence=73.33 gold_title_precision=51.94 gold_title_recall=77.92 gold_title_f1=62.33 full_gold_coverage=61.60
-hotpotqa_fixed_k3  seal_rag_learned_k3          failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00 full_gold_coverage=0.00
+hotpotqa_fixed_k3  seal_rag_learned_k3          ok     answer_supported=76.43 answer_in_gold_evidence=74.43 gold_title_precision=52.67 gold_title_recall=79.00 gold_title_f1=63.20 full_gold_coverage=64.00
 hotpotqa_fixed_k3  seal_rag_noconsume           ok     answer_supported=75.43 answer_in_gold_evidence=73.33 gold_title_precision=51.94 gold_title_recall=77.92 gold_title_f1=62.33 full_gold_coverage=61.60
-hotpotqa_fixed_k3  simple_bridge_rule           failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00 full_gold_coverage=0.00
+hotpotqa_fixed_k3  simple_bridge_rule           ok     answer_supported=68.97 answer_in_gold_evidence=66.37 gold_title_precision=46.37 gold_title_recall=69.55 gold_title_f1=55.64 full_gold_coverage=48.43
 
 --- stderr ---

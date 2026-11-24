@@ -71,12 +71,12 @@
     "hotpotqa_fixed_k3": {
       "results": {
         "basic_rag": {
-          "answer_supported": 0.0,
-          "answer_in_gold_evidence": 0.0,
-          "gold_title_precision": 0.0,
-          "gold_title_recall": 0.0,
-          "gold_title_f1": 0.0,
-          "full_gold_coverage": 0.0
+          "answer_supported": 57.5333,
+          "answer_in_gold_evidence": 53.7333,
+          "gold_title_precision": 41.1889,
+          "gold_title_recall": 61.7833,
+          "gold_title_f1": 49.4267,
+          "full_gold_coverage": 32.5
         },
         "random_top20": {
           "answer_supported": 22.6333,
@@ -95,12 +95,12 @@
           "full_gold_coverage": 61.6
         },
         "seal_rag_L0": {
-          "answer_supported": 0.0,
-          "answer_in_gold_evidence": 0.0,
-          "gold_title_precision": 0.0,
-          "gold_title_recall": 0.0,
-          "gold_title_f1": 0.0,
-          "full_gold_coverage": 0.0
+          "answer_supported": 57.5333,
+          "answer_in_gold_evidence": 53.7333,
+          "gold_title_precision": 41.1889,
+          "gold_title_recall": 61.7833,
+          "gold_title_f1": 49.4267,
+          "full_gold_coverage": 32.5
         },
         "seal_rag_L1": {
           "answer_supported": 73.6667,
@@ -119,12 +119,12 @@
           "full_gold_coverage": 61.6
         },
         "seal_rag_learned_k3": {
-          "answer_supported": 0.0,
-          "answer_in_gold_evidence": 0.0,
-          "gold_title_precision": 0.0,
-          "gold_title_recall": 0.0,
-          "gold_title_f1": 0.0,
-          "full_gold_coverage": 0.0
+          "answer_supported": 76.4333,
+          "answer_in_gold_evidence": 74.4333,
+          "gold_title_precision": 52.6667,
+          "gold_title_recall": 79.0,
+          "gold_title_f1": 63.2,
+          "full_gold_coverage": 64.0
         },
         "seal_rag_noconsume": {
           "answer_supported": 75.4333,
@@ -135,12 +135,12 @@
           "full_gold_coverage": 61.6
         },
         "simple_bridge_rule": {
-          "answer_supported": 0.0,
-          "answer_in_gold_evidence": 0.0,
-          "gold_title_precision": 0.0,
-          "gold_title_recall": 0.0,
-          "gold_title_f1": 0.0,
-          "full_gold_coverage": 0.0
+          "answer_supported": 68.9667,
+          "answer_in_gold_evidence": 66.3667,
+          "gold_title_precision": 46.3667,
+          "gold_title_recall": 69.55,
+          "gold_title_f1": 55.64,
+          "full_gold_coverage": 48.4333
         }
       }
     }
@@ -204,12 +204,10 @@
     },
     "hotpotqa_fixed_k3": {
       "basic_rag": {
-        "status": "failed",
+        "status": "ok",
         "n_questions": 3000,
-        "n_invalid": 1,
-        "examples": [
-          "5a7a36e65542990198eaf0ea: duplicate evidence titles"
-        ]
+        "n_invalid": 0,
+        "examples": []
       },
       "random_top20": {
         "status": "ok",
@@ -224,12 +222,10 @@
         "examples": []
       },
       "seal_rag_L0": {
-        "status": "failed",
+        "status": "ok",
         "n_questions": 3000,
-        "n_invalid": 1,
-        "examples": [
-          "5a7a36e65542990198eaf0ea: duplicate evidence titles"
-        ]
+        "n_invalid": 0,
+        "examples": []
       },
       "seal_rag_L1": {
         "status": "ok",
@@ -244,12 +240,10 @@
         "examples": []
       },
       "seal_rag_learned_k3": {
-        "status": "failed",
+        "status": "ok",
         "n_questions": 3000,
-        "n_invalid": 1,
-        "examples": [
-          "5a7a36e65542990198eaf0ea: duplicate evidence titles"
-        ]
+        "n_invalid": 0,
+        "examples": []
       },
       "seal_rag_noconsume": {
         "status": "ok",
@@ -258,12 +252,10 @@
         "examples": []
       },
       "simple_bridge_rule": {
-        "status": "failed",
+        "status": "ok",
         "n_questions": 3000,
-        "n_invalid": 1,
-        "examples": [
-          "5a7a36e65542990198eaf0ea: duplicate evidence titles"
-        ]
+        "n_invalid": 0,
+        "examples": []
       }
     }
   }

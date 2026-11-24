@@ -1,0 +1,46 @@
+── Scoring ──
+  reference.json — OK (2 experiments, 4 methods)
+  scores.json — OK (3 experiments, 4 methods)
+
+=== hotpotqa_fixed_k1 (weight: 0.6) ===
+    HotpotQA distractor validation, fixed retrieval depth k=1: assemble exactly 1 evidence page(s) per question from one shared index of all 66,581 benchmark pages. Paper Table 1 (k=1): SEAL-RAG raises answer correctness over Basic RAG by replacing the single slot's first-hop page with the answer-bearing page.
+
+    Method                    Source    answer_supported *answer_in_gold_evidencegold_title_precisiongold_title_recall  gold_title_f1
+    ------------------------- ----------───────────────────────────────────────────────────────────────────────────
+    basic_rag [baseline]      paper              41.000              —         85.000         42.000         57.000
+                              repro              34.500         32.300         81.300         40.650         54.200
+
+    seal_rag [proposed]       paper              62.000              —         86.000         44.000         58.000
+                              repro              49.000         46.500         74.100         37.050         49.400
+
+
+=== hotpotqa_fixed_k3 (weight: 0.4) ===
+    HotpotQA distractor validation, fixed retrieval depth k=3: assemble exactly 3 evidence page(s) per question from one shared index of all 66,581 benchmark pages. Paper Table 2 (k=3): SEAL-RAG raises answer correctness and evidence precision over Basic RAG while keeping exactly three slots.
+
+    Method                    Source    answer_supported *answer_in_gold_evidencegold_title_precisiongold_title_recall  gold_title_f1full_gold_coverage
+    ------------------------- ----------──────────────────────────────────────────────────────────────────────────────────────────
+    basic_rag [baseline]      paper              63.000              —         49.000         72.000         59.000              —
+                              repro              55.100         51.300         41.067         61.600         49.280         31.300
+
+    seal_rag [proposed]       paper              69.000              —         84.000         44.000         57.000              —
+                              repro              73.300         71.100         51.500         77.250         61.800         60.100
+
+  scores_train.json — OK (3 experiments, 4 methods)
+  scores_test.json — OK (3 experiments, 4 methods)
+  split-mode artifacts — OK (all 6 present)
+  scores ↔ paper consistency — OK (checked scores.json, scores_train.json, scores_test.json)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.

@@ -1,0 +1,102 @@
+{
+  "slice": "test",
+  "experiments": {
+    "hotpotqa_fixed_k1": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 37.2667,
+          "answer_in_gold_evidence": 34.1667,
+          "gold_title_precision": 78.6667,
+          "gold_title_recall": 39.3333,
+          "gold_title_f1": 52.4444
+        },
+        "seal_rag": {
+          "answer_supported": 50.2667,
+          "answer_in_gold_evidence": 47.2,
+          "gold_title_precision": 73.1333,
+          "gold_title_recall": 36.5667,
+          "gold_title_f1": 48.7556
+        },
+        "seal_rag_noconsume": {
+          "answer_supported": 43.9333,
+          "answer_in_gold_evidence": 41.7,
+          "gold_title_precision": 79.6667,
+          "gold_title_recall": 39.8333,
+          "gold_title_f1": 53.1111
+        }
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 57.5333,
+          "answer_in_gold_evidence": 53.7333,
+          "gold_title_precision": 41.1889,
+          "gold_title_recall": 61.7833,
+          "gold_title_f1": 49.4267,
+          "full_gold_coverage": 32.5
+        },
+        "seal_rag": {
+          "answer_supported": 75.4333,
+          "answer_in_gold_evidence": 73.3333,
+          "gold_title_precision": 51.9444,
+          "gold_title_recall": 77.9167,
+          "gold_title_f1": 62.3333,
+          "full_gold_coverage": 61.6
+        },
+        "seal_rag_noconsume": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "hotpotqa_fixed_k1": {
+      "basic_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "seal_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "seal_rag_noconsume": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "basic_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "seal_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "seal_rag_noconsume": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "artifact missing"
+        ]
+      }
+    }
+  }
+}

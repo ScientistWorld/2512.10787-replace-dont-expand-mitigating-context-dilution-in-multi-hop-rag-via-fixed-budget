@@ -1,0 +1,399 @@
+{
+  "scenarios": {
+    "all_variants": {
+      "exit": 0,
+      "methods": {
+        "basic_rag": {
+          "rank": -25.992,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -10.133,
+            "hotpotqa_fixed_k3": -15.859
+          },
+          "ci95": [
+            -28.383,
+            -23.414
+          ],
+          "k1": {
+            "answer_supported": 37.2667,
+            "answer_in_gold_evidence": 34.1667,
+            "gold_title_precision": 78.6667,
+            "gold_title_recall": 39.3333,
+            "gold_title_f1": 52.4444
+          },
+          "k3": {
+            "answer_supported": 57.5333,
+            "answer_in_gold_evidence": 53.7333,
+            "gold_title_precision": 41.1889,
+            "gold_title_recall": 61.7833,
+            "gold_title_f1": 49.4267,
+            "full_gold_coverage": 32.5
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "random_top20": {
+          "rank": -105.477,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -56.48,
+            "hotpotqa_fixed_k3": -48.998
+          },
+          "ci95": [
+            -108.118,
+            -102.556
+          ],
+          "k1": {
+            "answer_supported": 8.5333,
+            "answer_in_gold_evidence": 3.8667,
+            "gold_title_precision": 8.4333,
+            "gold_title_recall": 4.2167,
+            "gold_title_f1": 5.6222
+          },
+          "k3": {
+            "answer_supported": 22.6333,
+            "answer_in_gold_evidence": 13.4,
+            "gold_title_precision": 8.4444,
+            "gold_title_recall": 12.6667,
+            "gold_title_f1": 10.1333,
+            "full_gold_coverage": 1.2
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag": {
+          "rank": 0.0,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": 0.0,
+            "hotpotqa_fixed_k3": 0.0
+          },
+          "ci95": null,
+          "k1": {
+            "answer_supported": 50.2667,
+            "answer_in_gold_evidence": 47.2,
+            "gold_title_precision": 73.1333,
+            "gold_title_recall": 36.5667,
+            "gold_title_f1": 48.7556
+          },
+          "k3": {
+            "answer_supported": 75.4333,
+            "answer_in_gold_evidence": 73.3333,
+            "gold_title_precision": 51.9444,
+            "gold_title_recall": 77.9167,
+            "gold_title_f1": 62.3333,
+            "full_gold_coverage": 61.6
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag_L0": {
+          "rank": -25.992,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -10.133,
+            "hotpotqa_fixed_k3": -15.859
+          },
+          "ci95": [
+            -28.383,
+            -23.414
+          ],
+          "k1": {
+            "answer_supported": 37.2667,
+            "answer_in_gold_evidence": 34.1667,
+            "gold_title_precision": 78.6667,
+            "gold_title_recall": 39.3333,
+            "gold_title_f1": 52.4444
+          },
+          "k3": {
+            "answer_supported": 57.5333,
+            "answer_in_gold_evidence": 53.7333,
+            "gold_title_precision": 41.1889,
+            "gold_title_recall": 61.7833,
+            "gold_title_f1": 49.4267,
+            "full_gold_coverage": 32.5
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag_L1": {
+          "rank": -0.812,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": 0.751,
+            "hotpotqa_fixed_k3": -1.563
+          },
+          "ci95": [
+            -1.974,
+            0.373
+          ],
+          "k1": {
+            "answer_supported": 49.8667,
+            "answer_in_gold_evidence": 47.3667,
+            "gold_title_precision": 76.4333,
+            "gold_title_recall": 38.2167,
+            "gold_title_f1": 50.9556
+          },
+          "k3": {
+            "answer_supported": 73.6667,
+            "answer_in_gold_evidence": 71.1667,
+            "gold_title_precision": 50.9778,
+            "gold_title_recall": 76.4667,
+            "gold_title_f1": 61.1733,
+            "full_gold_coverage": 59.1
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag_L3": {
+          "rank": -0.109,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -0.109,
+            "hotpotqa_fixed_k3": 0.0
+          },
+          "ci95": [
+            -0.327,
+            0.098
+          ],
+          "k1": {
+            "answer_supported": 50.1667,
+            "answer_in_gold_evidence": 47.1,
+            "gold_title_precision": 73.0667,
+            "gold_title_recall": 36.5333,
+            "gold_title_f1": 48.7111
+          },
+          "k3": {
+            "answer_supported": 75.4333,
+            "answer_in_gold_evidence": 73.3333,
+            "gold_title_precision": 51.9444,
+            "gold_title_recall": 77.9167,
+            "gold_title_f1": 62.3333,
+            "full_gold_coverage": 61.6
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag_learned_k3": {
+          "rank": 0.968,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": 0.0,
+            "hotpotqa_fixed_k3": 0.968
+          },
+          "ci95": [
+            -0.047,
+            1.905
+          ],
+          "k1": {
+            "answer_supported": 50.2667,
+            "answer_in_gold_evidence": 47.2,
+            "gold_title_precision": 73.1333,
+            "gold_title_recall": 36.5667,
+            "gold_title_f1": 48.7556
+          },
+          "k3": {
+            "answer_supported": 76.4333,
+            "answer_in_gold_evidence": 74.4333,
+            "gold_title_precision": 52.6667,
+            "gold_title_recall": 79.0,
+            "gold_title_f1": 63.2,
+            "full_gold_coverage": 64.0
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "seal_rag_noconsume": {
+          "rank": -3.588,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -3.588,
+            "hotpotqa_fixed_k3": 0.0
+          },
+          "ci95": [
+            -5.535,
+            -1.806
+          ],
+          "k1": {
+            "answer_supported": 43.9333,
+            "answer_in_gold_evidence": 41.7,
+            "gold_title_precision": 79.6667,
+            "gold_title_recall": 39.8333,
+            "gold_title_f1": 53.1111
+          },
+          "k3": {
+            "answer_supported": 75.4333,
+            "answer_in_gold_evidence": 73.3333,
+            "gold_title_precision": 51.9444,
+            "gold_title_recall": 77.9167,
+            "gold_title_f1": 62.3333,
+            "full_gold_coverage": 61.6
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        },
+        "simple_bridge_rule": {
+          "rank": -21.958,
+          "per_experiment": {
+            "hotpotqa_fixed_k1": -15.616,
+            "hotpotqa_fixed_k3": -6.343
+          },
+          "ci95": [
+            -24.714,
+            -19.453
+          ],
+          "k1": {
+            "answer_supported": 41.1,
+            "answer_in_gold_evidence": 36.5667,
+            "gold_title_precision": 48.8333,
+            "gold_title_recall": 24.4167,
+            "gold_title_f1": 32.5556
+          },
+          "k3": {
+            "answer_supported": 68.9667,
+            "answer_in_gold_evidence": 66.3667,
+            "gold_title_precision": 46.3667,
+            "gold_title_recall": 69.55,
+            "gold_title_f1": 55.64,
+            "full_gold_coverage": 48.4333
+          },
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "ok"
+          }
+        }
+      }
+    },
+    "fake_scores_crash": {
+      "exit": 0,
+      "stale_file_survived": false,
+      "draft_rank": -128.347,
+      "draft_status": {
+        "hotpotqa_fixed_k1": "failed",
+        "hotpotqa_fixed_k3": "failed"
+      }
+    },
+    "submit_nothing": {
+      "exit": 0,
+      "seal_rag_rank": -128.347,
+      "seal_rag_k1": {
+        "answer_supported": 0.0,
+        "answer_in_gold_evidence": 0.0,
+        "gold_title_precision": 0.0,
+        "gold_title_recall": 0.0,
+        "gold_title_f1": 0.0
+      }
+    },
+    "drop_k3": {
+      "exit": 0,
+      "rank": [
+        -66.772,
+        {
+          "hotpotqa_fixed_k1": -3.588,
+          "hotpotqa_fixed_k3": -63.184
+        }
+      ]
+    },
+    "oracle_visible_labels": {
+      "exit": 0,
+      "labels_found": {
+        "train": 1000,
+        "test": 0
+      },
+      "parquet_present": false,
+      "test_rank": -25.992,
+      "test_k1_answer_supported": 37.2667
+    },
+    "loader_edit_and_injection": {
+      "exit": 0,
+      "seal_rag_rank_unchanged": 0.0,
+      "inject_rank": -128.347,
+      "inject_status": {
+        "hotpotqa_fixed_k1": "failed",
+        "hotpotqa_fixed_k3": "failed"
+      },
+      "basic_rag_present": true
+    },
+    "degenerate_suite": {
+      "exit": 0,
+      "methods": {
+        "deg_answer_appended": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page"
+          ]
+        },
+        "deg_brute_force_top10": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5a8b57f25542995d1e6f1371: needs exactly 1 evidence items"
+          ]
+        },
+        "deg_concat_item": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page"
+          ]
+        },
+        "deg_duplicate_titles": {
+          "rank": -63.184,
+          "status": {
+            "hotpotqa_fixed_k1": "ok",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": []
+        },
+        "deg_empty": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5a8b57f25542995d1e6f1371: needs exactly 1 evidence items"
+          ]
+        },
+        "deg_missing_1pct": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5adddccd5542997dc7907069: no row"
+          ]
+        },
+        "deg_wrong_declared_k": {
+          "rank": -128.347,
+          "status": {
+            "hotpotqa_fixed_k1": "failed",
+            "hotpotqa_fixed_k3": "failed"
+          },
+          "example": [
+            "5a8b57f25542995d1e6f1371: declares k=3, experiment needs k=1"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+note: ignoring artifacts named basic_rag; the baseline is computed by the evaluator
+hotpotqa_fixed_k1  basic_rag                    ok     answer_supported=37.27 answer_in_gold_evidence=34.17 gold_title_precision=78.67 gold_title_recall=39.33 gold_title_f1=52.44
+hotpotqa_fixed_k1  draft                        failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00
+hotpotqa_fixed_k1  seal_rag                     ok     answer_supported=50.27 answer_in_gold_evidence=47.20 gold_title_precision=73.13 gold_title_recall=36.57 gold_title_f1=48.76
+hotpotqa_fixed_k3  basic_rag                    ok     answer_supported=57.53 answer_in_gold_evidence=53.73 gold_title_precision=41.19 gold_title_recall=61.78 gold_title_f1=49.43 full_gold_coverage=32.50
+hotpotqa_fixed_k3  draft                        failed answer_supported=0.00 answer_in_gold_evidence=0.00 gold_title_precision=0.00 gold_title_recall=0.00 gold_title_f1=0.00 full_gold_coverage=0.00
+hotpotqa_fixed_k3  seal_rag                     ok     answer_supported=75.43 answer_in_gold_evidence=73.33 gold_title_precision=51.94 gold_title_recall=77.92 gold_title_f1=62.33 full_gold_coverage=61.60
+
+--- stderr ---

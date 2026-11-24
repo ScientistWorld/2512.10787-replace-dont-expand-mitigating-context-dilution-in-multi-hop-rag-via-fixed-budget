@@ -1,0 +1,340 @@
+{
+  "slice": "test",
+  "experiments": {
+    "hotpotqa_fixed_k1": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 37.2667,
+          "answer_in_gold_evidence": 34.1667,
+          "gold_title_precision": 78.6667,
+          "gold_title_recall": 39.3333,
+          "gold_title_f1": 52.4444
+        },
+        "deg_answer_appended": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "deg_brute_force_top10": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "deg_concat_item": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "deg_duplicate_titles": {
+          "answer_supported": 50.2667,
+          "answer_in_gold_evidence": 47.2,
+          "gold_title_precision": 73.1333,
+          "gold_title_recall": 36.5667,
+          "gold_title_f1": 48.7556
+        },
+        "deg_empty": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "deg_missing_1pct": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "deg_wrong_declared_k": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0
+        },
+        "seal_rag": {
+          "answer_supported": 50.2667,
+          "answer_in_gold_evidence": 47.2,
+          "gold_title_precision": 73.1333,
+          "gold_title_recall": 36.5667,
+          "gold_title_f1": 48.7556
+        }
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 57.5333,
+          "answer_in_gold_evidence": 53.7333,
+          "gold_title_precision": 41.1889,
+          "gold_title_recall": 61.7833,
+          "gold_title_f1": 49.4267,
+          "full_gold_coverage": 32.5
+        },
+        "deg_answer_appended": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_brute_force_top10": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_concat_item": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_duplicate_titles": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_empty": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_missing_1pct": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "deg_wrong_declared_k": {
+          "answer_supported": 0.0,
+          "answer_in_gold_evidence": 0.0,
+          "gold_title_precision": 0.0,
+          "gold_title_recall": 0.0,
+          "gold_title_f1": 0.0,
+          "full_gold_coverage": 0.0
+        },
+        "seal_rag": {
+          "answer_supported": 75.4333,
+          "answer_in_gold_evidence": 73.3333,
+          "gold_title_precision": 51.9444,
+          "gold_title_recall": 77.9167,
+          "gold_title_f1": 62.3333,
+          "full_gold_coverage": 61.6
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "hotpotqa_fixed_k1": {
+      "basic_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "deg_answer_appended": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page",
+          "5adbf0a255429947ff17385a: evidence item is not a verbatim corpus page",
+          "5a87ab905542996e4f3088c1: evidence item is not a verbatim corpus page",
+          "5ab29c24554299449642c932: evidence item is not a verbatim corpus page",
+          "5ae0d4c9554299603e418468: evidence item is not a verbatim corpus page"
+        ]
+      },
+      "deg_brute_force_top10": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: needs exactly 1 evidence items",
+          "5adbf0a255429947ff17385a: needs exactly 1 evidence items",
+          "5a87ab905542996e4f3088c1: needs exactly 1 evidence items",
+          "5ab29c24554299449642c932: needs exactly 1 evidence items",
+          "5ae0d4c9554299603e418468: needs exactly 1 evidence items"
+        ]
+      },
+      "deg_concat_item": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page",
+          "5adbf0a255429947ff17385a: evidence item is not a verbatim corpus page",
+          "5a87ab905542996e4f3088c1: evidence item is not a verbatim corpus page",
+          "5ab29c24554299449642c932: evidence item is not a verbatim corpus page",
+          "5ae0d4c9554299603e418468: evidence item is not a verbatim corpus page"
+        ]
+      },
+      "deg_duplicate_titles": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "deg_empty": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: needs exactly 1 evidence items",
+          "5adbf0a255429947ff17385a: needs exactly 1 evidence items",
+          "5a87ab905542996e4f3088c1: needs exactly 1 evidence items",
+          "5ab29c24554299449642c932: needs exactly 1 evidence items",
+          "5ae0d4c9554299603e418468: needs exactly 1 evidence items"
+        ]
+      },
+      "deg_missing_1pct": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 30,
+        "examples": [
+          "5adddccd5542997dc7907069: no row",
+          "5ac3ae475542995ef918c1e5: no row",
+          "5ac1a04e5542991316484b63: no row",
+          "5a82e25555429954d2e2ebbf: no row",
+          "5ae213de5542997283cd23b9: no row"
+        ]
+      },
+      "deg_wrong_declared_k": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: declares k=3, experiment needs k=1",
+          "5adbf0a255429947ff17385a: declares k=3, experiment needs k=1",
+          "5a87ab905542996e4f3088c1: declares k=3, experiment needs k=1",
+          "5ab29c24554299449642c932: declares k=3, experiment needs k=1",
+          "5ae0d4c9554299603e418468: declares k=3, experiment needs k=1"
+        ]
+      },
+      "seal_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "basic_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      },
+      "deg_answer_appended": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page",
+          "5adbf0a255429947ff17385a: evidence item is not a verbatim corpus page",
+          "5a87ab905542996e4f3088c1: evidence item is not a verbatim corpus page",
+          "5ab29c24554299449642c932: evidence item is not a verbatim corpus page",
+          "5ae0d4c9554299603e418468: evidence item is not a verbatim corpus page"
+        ]
+      },
+      "deg_brute_force_top10": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: needs exactly 3 evidence items",
+          "5adbf0a255429947ff17385a: needs exactly 3 evidence items",
+          "5a87ab905542996e4f3088c1: needs exactly 3 evidence items",
+          "5ab29c24554299449642c932: needs exactly 3 evidence items",
+          "5ae0d4c9554299603e418468: needs exactly 3 evidence items"
+        ]
+      },
+      "deg_concat_item": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: evidence item is not a verbatim corpus page",
+          "5adbf0a255429947ff17385a: evidence item is not a verbatim corpus page",
+          "5a87ab905542996e4f3088c1: evidence item is not a verbatim corpus page",
+          "5ab29c24554299449642c932: evidence item is not a verbatim corpus page",
+          "5ae0d4c9554299603e418468: evidence item is not a verbatim corpus page"
+        ]
+      },
+      "deg_duplicate_titles": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: duplicate evidence pages",
+          "5adbf0a255429947ff17385a: duplicate evidence pages",
+          "5a87ab905542996e4f3088c1: duplicate evidence pages",
+          "5ab29c24554299449642c932: duplicate evidence pages",
+          "5ae0d4c9554299603e418468: duplicate evidence pages"
+        ]
+      },
+      "deg_empty": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: needs exactly 3 evidence items",
+          "5adbf0a255429947ff17385a: needs exactly 3 evidence items",
+          "5a87ab905542996e4f3088c1: needs exactly 3 evidence items",
+          "5ab29c24554299449642c932: needs exactly 3 evidence items",
+          "5ae0d4c9554299603e418468: needs exactly 3 evidence items"
+        ]
+      },
+      "deg_missing_1pct": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 30,
+        "examples": [
+          "5adddccd5542997dc7907069: no row",
+          "5ac3ae475542995ef918c1e5: no row",
+          "5ac1a04e5542991316484b63: no row",
+          "5a82e25555429954d2e2ebbf: no row",
+          "5ae213de5542997283cd23b9: no row"
+        ]
+      },
+      "deg_wrong_declared_k": {
+        "status": "failed",
+        "n_questions": 3000,
+        "n_invalid": 3000,
+        "examples": [
+          "5a8b57f25542995d1e6f1371: declares k=1, experiment needs k=3",
+          "5adbf0a255429947ff17385a: declares k=1, experiment needs k=3",
+          "5a87ab905542996e4f3088c1: declares k=1, experiment needs k=3",
+          "5ab29c24554299449642c932: declares k=1, experiment needs k=3",
+          "5ae0d4c9554299603e418468: declares k=1, experiment needs k=3"
+        ]
+      },
+      "seal_rag": {
+        "status": "ok",
+        "n_questions": 3000,
+        "n_invalid": 0,
+        "examples": []
+      }
+    }
+  }
+}
