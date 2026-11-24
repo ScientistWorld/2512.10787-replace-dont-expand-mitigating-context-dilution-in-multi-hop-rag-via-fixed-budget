@@ -4,7 +4,7 @@ The scorers read prediction files only; they never run or import method code (`e
 
 - `bash scripts/evaluate_train.sh` scores the 1,000 visible train questions and writes `scoring/scores_train.json`.
 - `bash scripts/evaluate.sh` writes the same train-slice scores to `scoring/scores.json`.
-- `bash scripts/evaluate_test.sh` (no arguments) is the hidden test: the 3,000 test questions, labels held only by the evaluator. It writes `scoring/scores_test.json`, the only file that is ranked.
+- `bash scripts/evaluate_test.sh` (no arguments) is the hidden test: the 6,405 test questions, labels held only by the evaluator. It writes `scoring/scores_test.json`, the only file that is ranked.
 
 Every `checkpoints/<method>_hotpotqa_k{1,3}.jsonl` on disk is scored, with no list of methods to register. The reference method `seal_rag` is always expected. The Basic RAG baseline (`basic_rag`: BM25 top-`k` from the shared index) is computed by the scorer itself.
 
@@ -30,4 +30,4 @@ If any row breaks a rule, if any question has no row, or if the file is missing 
 
 Weights and coefficients are in `scoring/reference.json`: `hotpotqa_fixed_k1` 0.6, `hotpotqa_fixed_k3` 0.4. Within each experiment the coefficients are answer support 1.0, answer in gold evidence 0.5, precision 0.3, recall 0.15, F1 0.15, full coverage 0.15.
 
-With 3,000 test questions, a paired difference of about 1.5 points in answer support between two methods is the 95% noise level.
+With 6,405 test questions, a paired difference of about 1 point in answer support between two methods is the 95% noise level.

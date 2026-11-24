@@ -5,7 +5,7 @@
 # Inside the container, data/prepare_hotpotqa.py turns it into
 #   data/downloads/hotpotqa/corpus.jsonl          every benchmark page (shared retrieval corpus)
 #   data/downloads/hotpotqa/train.jsonl           1,000 train questions with labels
-#   data/downloads/hotpotqa/test_questions.jsonl  3,000 test questions (no labels)
+#   data/downloads/hotpotqa/test_questions.jsonl  6,405 test questions (no labels)
 # and deletes the labelled parquet. No pretrained models are needed.
 #
 # Estimated total download size: 0.03 GB

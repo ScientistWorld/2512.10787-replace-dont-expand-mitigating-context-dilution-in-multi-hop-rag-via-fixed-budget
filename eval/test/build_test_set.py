@@ -1,8 +1,8 @@
 """Provenance of the hidden test files (run once by the gym builder, never by a method).
 
 Rebuilds test_labels.json and corpus_hashes.txt from the public HotpotQA distractor validation parquet:
-  - test ids: data/hotpotqa_test_ids.txt (3,000 questions, a seeded random.Random(20251124) sample of the
-    validation questions outside the 1,000-question train slice)
+  - test ids: data/hotpotqa_test_ids.txt (all 6,405 validation questions outside the 1,000-question train
+    slice, in dataset order)
   - corpus: every page of the validation set, deduplicated by title in dataset order,
     text = "<title>: " + " ".join(sentences); hash = sha256("<title>\\0<text>")[:16]
 Compares with the committed files; --write replaces them when they differ.

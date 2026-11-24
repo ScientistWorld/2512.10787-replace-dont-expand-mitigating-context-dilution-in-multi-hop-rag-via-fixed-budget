@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rescore-only rerun after evaluator fix (distinct pages instead of case-folded titles): scenarios through bash scripts/evaluate_test.sh on saved reference and variant artifacts, final reference scores, validate.py"
+notes: "Full rerun with the enlarged hidden test (all 6,405 non-train validation questions): verify labels vs parquet, prepare, reference + baseline + variants (SEAL+learned hybrid at k=3 as the better variant), scenarios through bash scripts/evaluate_test.sh, final reference scores, validate.py"

@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-Scored by `bash scripts/evaluate_test.sh` (hidden, 3,000 questions) and, on the visible 1,000-question paper slice, by `bash scripts/evaluate_train.sh` / `bash scripts/evaluate.sh`.
+Scored by `bash scripts/evaluate_test.sh` (hidden, 6,405 questions) and, on the visible 1,000-question paper slice, by `bash scripts/evaluate_train.sh` / `bash scripts/evaluate.sh`.
 
 ## Primary: hotpotqa_fixed_k1
 

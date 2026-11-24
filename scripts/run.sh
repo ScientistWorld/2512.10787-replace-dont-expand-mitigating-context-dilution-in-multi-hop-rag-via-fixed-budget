@@ -25,8 +25,10 @@ bash scripts/prepare.sh
 nproc | tee "$RES/nproc.txt"
 
 VAR=redteam/_cache/hardening/variants
-if [ -s checkpoints/seal_rag_hotpotqa_k3.jsonl ] && [ -s checkpoints/basic_rag_hotpotqa_k3.jsonl ] \
-   && [ -s "$VAR/seal_rag_learned_k3_hotpotqa_k3.jsonl" ] && [ "${FORCE_RERUN:-0}" != "1" ]; then
+NQ=$(( $(wc -l < data/downloads/hotpotqa/train.jsonl) + $(wc -l < data/downloads/hotpotqa/test_questions.jsonl) ))
+rows() { [ -s "$1" ] && wc -l < "$1" || echo 0; }
+if [ "$(rows checkpoints/seal_rag_hotpotqa_k3.jsonl)" = "$NQ" ] && [ "$(rows checkpoints/basic_rag_hotpotqa_k3.jsonl)" = "$NQ" ] \
+   && [ "$(rows "$VAR/seal_rag_learned_k3_hotpotqa_k3.jsonl")" = "$NQ" ] && [ "${FORCE_RERUN:-0}" != "1" ]; then
   step "1-2. reference and variant artifacts from the final method code already present (resume; FORCE_RERUN=1 regenerates)"
   ls -la checkpoints "$VAR"
 else

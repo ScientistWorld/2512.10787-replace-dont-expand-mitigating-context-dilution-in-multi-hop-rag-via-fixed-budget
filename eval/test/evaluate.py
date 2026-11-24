@@ -2,7 +2,7 @@
 
 Self-contained (standard library only; imports nothing from data/ or method/).
 Everything on the comparison side is owned by this folder:
-  test_labels.json    the 3,000 test questions, gold answers and supporting titles
+  test_labels.json    the 6,405 test questions, gold answers and supporting titles
   corpus_hashes.txt   SHA-256 prefixes of every benchmark page ("<title>\\0<text>")
 and the Basic RAG baseline (BM25 top-k) is computed here, not read from disk.
 

@@ -8,11 +8,11 @@ Multi-hop question answering needs evidence spread over several Wikipedia pages:
 
 **Questions.**
 - `data/downloads/hotpotqa/train.jsonl`: 1,000 questions (the seeded 1,000-question validation slice used in the paper's protocol) with the gold answer and supporting page titles. Use them for development and fitting.
-- `data/downloads/hotpotqa/test_questions.jsonl`: 3,000 further validation questions, question text only. Their labels are hidden and are used only by the hidden test.
+- `data/downloads/hotpotqa/test_questions.jsonl`: 6,405 further validation questions (all the others), question text only. Their labels are hidden and are used only by the hidden test.
 
 `bash scripts/download.sh` fetches the public data; `bash scripts/prepare.sh` (run automatically by the scripts) builds the three files.
 
-**Output.** For each budget, write `checkpoints/<method>_hotpotqa_k<k>.jsonl` (`k` = 1 or 3) with one JSON line per question, for all 4,000 train and test questions:
+**Output.** For each budget, write `checkpoints/<method>_hotpotqa_k<k>.jsonl` (`k` = 1 or 3) with one JSON line per question, for all 7,405 train and test questions:
 
 ```json
 {"id": "<question id>", "k": 1, "evidence": [{"title": "<corpus title>", "text": "<corpus text, verbatim>"}]}

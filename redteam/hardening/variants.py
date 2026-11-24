@@ -7,7 +7,8 @@ Writes <out>/<name>_hotpotqa_k{1,3}.jsonl for every train and test question:
   random_top20           clearly weaker: k random pages from the BM25 top-20 (seeded)
   simple_bridge_rule     a short hand-written rule: top page + the linked page covering most question terms
   seal_rag_learned_k3    better: SEAL at k=1; at k=3 a page scorer (logistic regression on label-free
-                         features) fitted on the 1,000 TRAIN labels selects the evidence
+                         features, incl. which pages SEAL kept/examined) fitted on the 1,000 TRAIN labels
+                         selects the evidence from the BM25/link pool plus SEAL's pages
 No test label is read anywhere here.
 """
 from __future__ import annotations
@@ -53,7 +54,7 @@ FEATS = ["bm25", "rank_inv", "top1", "anchor", "linked_top1", "linked_top2", "li
          "type", "mentions_anchor", "title_q", "bias"]
 
 
-def pool_feats(env, q):
+def pool_feats(env, q, extra=()):
     qa = S.analyze(env, q)
     ranked = env.index.search(q, 20)
     top = [i for i, _ in ranked]
@@ -70,7 +71,7 @@ def pool_feats(env, q):
                 f = linked.setdefault(j, [0, 0, 0.0])
                 f[0 if hi == 0 else 1] = 1
                 f[2] = max(f[2], rel)
-    cands = list(dict.fromkeys(top + sorted(linked)))
+    cands = list(dict.fromkeys(top + sorted(linked) + sorted(extra)))
     qterms = set(qa["terms"])
     t1 = env.toks(top[0]) if top else set()
     resid = qterms - t1
@@ -125,22 +126,40 @@ def _contains(needle, hay):
     return n > 0 and any(hay[i:i + n] == needle for i in range(len(hay) - n + 1))
 
 
-def train_learned(env, train_questions):
+def seal_pages(env, row):
+    """Pages SEAL ended with, and pages it examined as candidates or victims (from its trace)."""
+    tid = env.title_index
+    final = {tid[e["title"]] for e in row["evidence"]}
+    touched = set()
+    for t in row.get("trace", []):
+        for x in t[2:4]:
+            if isinstance(x, str) and x in tid:
+                touched.add(tid[x])
+    return final, touched
+
+
+def hybrid_feats(env, q, seal_row):
+    final, touched = seal_pages(env, seal_row)
+    return [(i, x + [1.0 if i in final else 0.0, 1.0 if i in touched else 0.0])
+            for i, x in pool_feats(env, q, extra=final | touched)]
+
+
+def train_learned(env, train_questions, seal_rows):
     X, ya, yg = [], [], []
     for q in train_questions:
         gold = set(q.supporting_titles)
         a = _answer_tokens(q.answer)
         yn = q.answer.strip().lower() in ("yes", "no")
-        for i, x in pool_feats(env, q.question):
+        for i, x in hybrid_feats(env, q.question, seal_rows[q.qid]):
             g = env.titles[i] in gold
             X.append(x)
             yg.append(1 if g else 0)
             ya.append(1 if g and (yn or _contains(a, _answer_tokens(env.texts[i]))) else 0)
-    return fit_logreg(X, ya), fit_logreg(X, yg)
+    return fit_logreg(X, ya, epochs=25), fit_logreg(X, yg, epochs=25)
 
 
-def learned_k3(env, q, w_ans, w_gold):
-    feats = pool_feats(env, q)
+def learned_k3(env, q, seal_row, w_ans, w_gold):
+    feats = hybrid_feats(env, q, seal_row)
     score = lambda w, x: sum(a * b for a, b in zip(w, x))  # noqa: E731
     sel = [max(feats, key=lambda t: (score(w_ans, t[1]), -t[0]))[0]]
     for i, _ in sorted(feats, key=lambda t: (-score(w_gold, t[1]), t[0])):
@@ -177,13 +196,22 @@ def main():
         write("random_top20", k, rows_for(env, questions, k,
                                           lambda q, kk: rng.sample([i for i, _ in env.index.search(q, 20)], kk)))
         write("simple_bridge_rule", k, rows_for(env, questions, k, lambda q, kk: simple_rule(env, q, kk)))
-    # better: SEAL at k=1 (reference rows), learned scorer at k=3 fitted on train labels only
-    ref_k1 = Path(a.reference_dir) / "seal_rag_hotpotqa_k1.jsonl"
-    rows = [json.loads(line) for line in open(ref_k1, encoding="utf-8")]
-    write("seal_rag_learned_k3", 1, [{"id": r["id"], "k": 1, "evidence": r["evidence"]} for r in rows])
-    w_ans, w_gold = train_learned(env, load_questions("train"))
-    (out / "learned_weights.json").write_text(json.dumps({"features": FEATS, "w_answer": w_ans, "w_gold": w_gold}))
-    write("seal_rag_learned_k3", 3, rows_for(env, questions, 3, lambda q, kk: learned_k3(env, q, w_ans, w_gold)))
+    # better: SEAL at k=1 (reference rows); at k=3 a scorer fitted on TRAIN labels only picks from the
+    # BM25/link pool plus every page SEAL kept or examined, with SEAL's choices as features
+    env.title_index = {t: i for i, t in enumerate(corpus.titles)}
+    ref = {}
+    for k in (1, 3):
+        ref[k] = {}
+        for line in open(Path(a.reference_dir) / f"seal_rag_hotpotqa_k{k}.jsonl", encoding="utf-8"):
+            r = json.loads(line)
+            ref[k][r["id"]] = r
+    write("seal_rag_learned_k3", 1, [{"id": r["id"], "k": 1, "evidence": r["evidence"]} for r in ref[1].values()])
+    w_ans, w_gold = train_learned(env, load_questions("train"), ref[3])
+    (out / "learned_weights.json").write_text(json.dumps({"features": FEATS + ["seal_final", "seal_touched"],
+                                                          "w_answer": w_ans, "w_gold": w_gold}))
+    write("seal_rag_learned_k3", 3, [{"id": q.qid, "k": 3, "evidence": [env.corpus.page(i) for i in
+                                      learned_k3(env, q.question, ref[3][q.qid], w_ans, w_gold)]}
+                                     for q in questions])
 
 
 if __name__ == "__main__":

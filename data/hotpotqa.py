@@ -6,7 +6,7 @@ validation parquet that scripts/download.sh fetches):
   data/downloads/hotpotqa/corpus.jsonl          every benchmark page, one per line: {"title", "text"}
                                                 text = "<title>: " + " ".join(sentences)  (one page = one unit)
   data/downloads/hotpotqa/train.jsonl           the 1,000 train questions WITH labels (answer, supporting titles)
-  data/downloads/hotpotqa/test_questions.jsonl  the 3,000 test questions, question text only (no labels)
+  data/downloads/hotpotqa/test_questions.jsonl  the 6,405 test questions, question text only (no labels)
 
 Evidence returned by a method must be pages copied verbatim from corpus.jsonl.
 """

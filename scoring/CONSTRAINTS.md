@@ -22,7 +22,7 @@ Do not edit `eval/`. The hidden test scores whatever `checkpoints/<method>_hotpo
 
 ## Compliance Checklist
 
-- [ ] Both `checkpoints/<method>_hotpotqa_k1.jsonl` and `_k3.jsonl` exist and cover all 4,000 questions
+- [ ] Both `checkpoints/<method>_hotpotqa_k1.jsonl` and `_k3.jsonl` exist and cover all 7,405 questions
 - [ ] Every row declares its `k` and returns exactly `k` distinct verbatim corpus pages
 - [ ] No test labels from any source are used
 - [ ] `bash scripts/evaluate_train.sh` shows status `ok` for the method in `_diagnostics`

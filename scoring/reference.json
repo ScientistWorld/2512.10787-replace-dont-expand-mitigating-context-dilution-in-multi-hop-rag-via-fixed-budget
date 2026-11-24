@@ -48,7 +48,7 @@
         }
       },
       "constraint": "Fixed-budget gate (not a ranked metric): every question must have a row that declares k, returns exactly k distinct pages, each copied verbatim from the shared corpus. Any missing or violating row, or a missing artifact, fails the whole experiment for that method: every metric is scored 0.",
-      "notes": "Results are the paper's reported numbers for the gpt-4o-mini backbone (Judge-EM for answer correctness; gold-title Precision/Recall/F1), N=1,000 seeded validation questions. The gym scales the setup down: BM25 over the benchmark pages instead of text-embedding-3-small + Pinecone, rule-based ledger extraction and sufficiency instead of GPT-4-family calls, and answer support in the returned evidence instead of an LLM reader + GPT-4o judge. Scored on the hidden 3,000-question test slice (scores_test.json) and the visible 1,000-question paper slice (scores_train.json, scores.json).",
+      "notes": "Results are the paper's reported numbers for the gpt-4o-mini backbone (Judge-EM for answer correctness; gold-title Precision/Recall/F1), N=1,000 seeded validation questions. The gym scales the setup down: BM25 over the benchmark pages instead of text-embedding-3-small + Pinecone, rule-based ledger extraction and sufficiency instead of GPT-4-family calls, and answer support in the returned evidence instead of an LLM reader + GPT-4o judge. Scored on the hidden 6,405-question test slice (every validation question outside the paper slice) (scores_test.json) and the visible 1,000-question paper slice (scores_train.json, scores.json).",
       "_paper_results_other_backbones": {
         "basic_rag": {
           "gpt-4o": [
@@ -151,7 +151,7 @@
         }
       },
       "constraint": "Fixed-budget gate (not a ranked metric): every question must have a row that declares k, returns exactly k distinct pages, each copied verbatim from the shared corpus. Any missing or violating row, or a missing artifact, fails the whole experiment for that method: every metric is scored 0.",
-      "notes": "Results are the paper's reported numbers for the gpt-4o-mini backbone (Judge-EM for answer correctness; gold-title Precision/Recall/F1), N=1,000 seeded validation questions. The gym scales the setup down: BM25 over the benchmark pages instead of text-embedding-3-small + Pinecone, rule-based ledger extraction and sufficiency instead of GPT-4-family calls, and answer support in the returned evidence instead of an LLM reader + GPT-4o judge. Scored on the hidden 3,000-question test slice (scores_test.json) and the visible 1,000-question paper slice (scores_train.json, scores.json).",
+      "notes": "Results are the paper's reported numbers for the gpt-4o-mini backbone (Judge-EM for answer correctness; gold-title Precision/Recall/F1), N=1,000 seeded validation questions. The gym scales the setup down: BM25 over the benchmark pages instead of text-embedding-3-small + Pinecone, rule-based ledger extraction and sufficiency instead of GPT-4-family calls, and answer support in the returned evidence instead of an LLM reader + GPT-4o judge. Scored on the hidden 6,405-question test slice (every validation question outside the paper slice) (scores_test.json) and the visible 1,000-question paper slice (scores_train.json, scores.json).",
       "_paper_results_other_backbones": {
         "basic_rag": {
           "gpt-4o": [

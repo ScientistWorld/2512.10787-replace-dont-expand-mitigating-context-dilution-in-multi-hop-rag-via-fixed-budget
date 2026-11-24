@@ -4,7 +4,7 @@ Each scenario stages files the way a future agent could (checkpoints/, scoring/,
 test exactly as the gym does, keeps its scores_test.json under results/, and restores the workspace.
 Raw rank vs the reference = sum_e weight_e * sum_m |coef_m| * (x_m - ref_m) in the metric's better
 direction, with coefficients/weights from scoring/reference.json. 95% CIs: paired bootstrap over the
-3,000 test questions (every scored metric is a per-question mean, so rank differences are too).
+6,405 test questions (every scored metric is a per-question mean, so rank differences are too).
 """
 from __future__ import annotations
 

@@ -1,15 +1,15 @@
 """Turn the public HotpotQA distractor validation parquet into the gym's inputs.
 
 Writes corpus.jsonl (every page, deduplicated by title in dataset order),
-train.jsonl (1,000 questions with labels) and test_questions.jsonl (3,000
+train.jsonl (1,000 questions with labels) and test_questions.jsonl (6,405
 questions, no labels), then deletes the labelled parquet so no test label
 stays in the workspace. Rebuilds whenever the parquet is present; otherwise a
 no-op when the outputs exist.
 
 The train ids are the seeded 1,000-question slice used since the first
 iteration (pandas DataFrame.sample(n=1000, random_state=20250101) on the
-validation parquet, as in the paper's protocol). The test ids are a seeded
-sample (random.Random(20251124)) of 3,000 of the remaining 6,405 questions.
+validation parquet, as in the paper's protocol). The test ids are all 6,405
+remaining validation questions, in dataset order.
 Both id lists are committed next to this file.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ def main() -> int:
 
     train_ids = (ROOT / "data" / "hotpotqa_train_ids.txt").read_text().split()
     test_ids = (ROOT / "data" / "hotpotqa_test_ids.txt").read_text().split()
-    assert len(train_ids) == 1000 and len(test_ids) == 3000 and not set(train_ids) & set(test_ids)
+    assert len(train_ids) == 1000 and len(test_ids) == 6405 and not set(train_ids) & set(test_ids)
 
     df = pd.read_parquet(RAW)
     rows = {}

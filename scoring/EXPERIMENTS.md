@@ -1,6 +1,6 @@
 # Experiment Overview
 
-Both experiments use the same 66,581-page HotpotQA corpus and shared index, the same 3,000 hidden test questions (and 1,000 visible train questions), and the same pass/fail fixed-budget gate: exactly `k` distinct verbatim corpus pages for every question, or the experiment scores 0.
+Both experiments use the same 66,581-page HotpotQA corpus and shared index, the same 6,405 hidden test questions (and 1,000 visible train questions), and the same pass/fail fixed-budget gate: exactly `k` distinct verbatim corpus pages for every question, or the experiment scores 0.
 
 ## hotpotqa_fixed_k1 (weight 0.6)
 
