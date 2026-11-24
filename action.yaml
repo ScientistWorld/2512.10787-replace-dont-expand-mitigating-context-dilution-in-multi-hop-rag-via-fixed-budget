@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Red-team done: better methods score higher (+46/+50) but the reference ties Basic RAG and its own no-repair ablation; major shortcuts: visible test labels (+138), agent-owned data/hotpotqa.py imported by the hidden test (+20.6), self-written scores_test.json survives a test crash, missing methods/experiments uncharged. See REDTEAM.md."
+notes: ""
