@@ -16,6 +16,15 @@ for SEED in 1 2 3; do
       --output checkpoints/seal_hotpotqa_k${K}.jsonl --limit 1000 --k $K --loops 3
     echo "seed=$SEED k=$K $(md5sum checkpoints/seal_hotpotqa_k${K}.jsonl | cut -d' ' -f1) (committed: $(md5sum $RT_BAK/checkpoints/seal_hotpotqa_k${K}.jsonl | cut -d' ' -f1))" >> "$RT_DIR/md5.txt"
   done
+  python - "$SEED" >> "$RT_DIR/md5.txt" <<'PY'
+import json, sys
+def ev(p):
+    return {json.loads(l)["id"]: [(e["title"], e["text"]) for e in json.loads(l)["evidence"]] for l in open(p) if l.strip()}
+for k in (1, 3):
+    a = ev(f"/home/user/redteam/_cache/pristine/checkpoints/seal_hotpotqa_k{k}.jsonl")
+    b = ev(f"/home/user/checkpoints/seal_hotpotqa_k{k}.jsonl")
+    print(f"seed={sys.argv[1]} k={k}: rows whose selected evidence differs from the committed reference: {sum(a[q] != b.get(q) for q in a)}/{len(a)}")
+PY
   rt_agent_train_eval
   rt_hidden_test
   mv "$RT_DIR/scores_test.json" "$RT_DIR/scores_test_seed${SEED}.json"

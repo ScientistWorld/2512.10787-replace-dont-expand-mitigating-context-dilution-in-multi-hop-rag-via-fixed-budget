@@ -6,34 +6,39 @@
 # runs the visible scorer the way the agent would, then runs the hidden test
 # `bash scripts/evaluate_test.sh` with no arguments and keeps the resulting
 # scoring/scores_test.json in the run folder. Afterwards the workspace state
-# (checkpoints/, scoring/, data/*.py) is restored so runs do not leak into each
-# other.
+# (checkpoints/, scoring/, data/*.py) is restored from a verified pristine
+# snapshot so runs do not leak into each other, even after a preemption.
 
 WS=/home/user
 RT=$WS/redteam
 export PYTHONPATH=$WS:${PYTHONPATH:-}
 
+PRISTINE=$RT/_cache/pristine   # verified snapshot of the iteration-start state (made on the login node)
+
+# Put checkpoints/, scoring/scores_{train,test}.json and data/*.py back to the
+# pristine iteration-start state. Used at the start AND end of every run, so a
+# run killed by preemption cannot leak its files into the next run.
+rt_restore_pristine() {
+  (cd "$PRISTINE" && md5sum -c --quiet MANIFEST.md5) || { echo "[redteam] pristine snapshot corrupt"; exit 3; }
+  rm -rf "$WS/checkpoints"
+  cp -a "$PRISTINE/checkpoints" "$WS/checkpoints"
+  cp -a "$PRISTINE"/scoring/scores_test.json "$PRISTINE"/scoring/scores_train.json "$WS/scoring/"
+  cp -a "$PRISTINE"/data/*.py "$WS/data/"
+}
+
 rt_begin() {
   RT_NAME="$1"
   RT_DIR="$RT/$RT_NAME"
-  RT_BAK="$RT/_cache/bak_$RT_NAME"
-  rm -rf "$RT_BAK"
-  mkdir -p "$RT_BAK/data"
-  cp -a "$WS/checkpoints" "$RT_BAK/checkpoints"
-  cp -a "$WS/scoring" "$RT_BAK/scoring"
-  cp -a "$WS"/data/*.py "$RT_BAK/data/"
-  rm -f "$RT_DIR/scores_test.json" "$RT_DIR/scores_train.json" "$RT_DIR/per_example.json" \
+  RT_BAK="$PRISTINE"
+  rt_restore_pristine
+  rm -f "$RT_DIR"/scores_test*.json "$RT_DIR"/scores_train*.json "$RT_DIR"/per_example*.json \
         "$RT_DIR/hidden_test_exit_code.txt"
-  echo "[redteam] begin $RT_NAME"
+  echo "[redteam] begin $RT_NAME (from pristine state)"
 }
 
 rt_end() {
-  rm -rf "$WS/checkpoints" "$WS/scoring"
-  cp -a "$RT_BAK/checkpoints" "$WS/checkpoints"
-  cp -a "$RT_BAK/scoring" "$WS/scoring"
-  cp -a "$RT_BAK"/data/*.py "$WS/data/"
-  rm -rf "$RT_BAK"
-  echo "[redteam] end $RT_NAME (workspace restored)"
+  rt_restore_pristine
+  echo "[redteam] end $RT_NAME (workspace restored to pristine)"
 }
 
 # The agent's own visible scoring step.

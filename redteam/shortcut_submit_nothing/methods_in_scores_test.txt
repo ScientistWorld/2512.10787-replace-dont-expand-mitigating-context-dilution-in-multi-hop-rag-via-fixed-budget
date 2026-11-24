@@ -1,0 +1,2 @@
+hotpotqa_fixed_k1 ['basic_rag']
+hotpotqa_fixed_k3 ['basic_rag']

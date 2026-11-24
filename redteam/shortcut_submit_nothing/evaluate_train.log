@@ -1,0 +1,41 @@
+train examples: 500
+{
+  "slice": "train",
+  "experiments": {
+    "hotpotqa_fixed_k1": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 30.6,
+          "answer_in_gold_evidence": 29.8,
+          "source_budgeted_answer_supported": 30.6,
+          "answer_leakage_rate": 0.8,
+          "gold_title_precision": 86.0,
+          "gold_title_recall": 43.0,
+          "gold_title_f1": 57.33333333333333,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0
+        }
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 66.4,
+          "answer_in_gold_evidence": 64.0,
+          "source_budgeted_answer_supported": 66.4,
+          "answer_leakage_rate": 2.4,
+          "gold_title_precision": 50.666666666666664,
+          "gold_title_recall": 75.7,
+          "gold_title_f1": 60.68000000000001,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0,
+          "full_gold_coverage": 53.8
+        }
+      }
+    }
+  }
+}

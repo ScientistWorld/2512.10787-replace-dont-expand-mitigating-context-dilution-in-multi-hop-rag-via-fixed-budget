@@ -1,0 +1,1 @@
+method=seal_rag  raw_rank_vs_reference=+0.000  missing=['hotpotqa_fixed_k1', 'hotpotqa_fixed_k3']
