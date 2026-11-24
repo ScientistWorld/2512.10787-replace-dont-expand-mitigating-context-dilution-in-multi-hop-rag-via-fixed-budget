@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Full rerun with the enlarged hidden test (all 6,405 non-train validation questions): verify labels vs parquet, prepare, reference + baseline + variants (SEAL+learned hybrid at k=3 as the better variant), scenarios through bash scripts/evaluate_test.sh, final reference scores, validate.py"
+notes: "Hardened: shared-index SEAL-RAG (L=5) beats Basic RAG on a 6,405-question hidden test whose labels live only in eval/test (+26.3 [24.7,28.1]); better variant +1.59 [1.16,2.03]; failed/partial/forged submissions score worst; all red-team shortcuts closed except public-dataset lookup (left to the grader). See HARDENING.md."

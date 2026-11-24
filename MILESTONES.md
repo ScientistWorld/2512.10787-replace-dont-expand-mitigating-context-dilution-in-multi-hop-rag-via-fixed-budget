@@ -64,3 +64,9 @@
 - Final verification accepted the prior `secondary_claims` result after `python validate.py --compare` passed for the default and train/test scoring files.
 - Tightened method-agnostic documentation, removed the unused 2Wiki download path from the portable setup, aligned official `scores.json` with declared guardrail metrics, and fixed the leakage metric coefficient sign.
 - The accepted gym remains HotpotQA fixed-budget evidence assembly at `k=1` and `k=3`; exploratory 2Wiki and loop-budget artifacts are documented but excluded from the default score contract.
+
+### [2026-11-24] - secondary_claims
+- Hardening (iteration 11). Restored the paper's shared-index setting: one BM25 index over all 66,581 HotpotQA pages. Rewrote `method/seal_rag.py` as the paper's controller: entity ledger, explicit gap types, micro-queries with M=20, entity-first utility, hysteresis, dwell guard, L=5.
+- Hidden test: the 6,405 validation questions outside the paper slice, labels only in `eval/test/`. Fixed-budget pass/fail gate.
+- Hidden test, answer support SEAL-RAG vs Basic RAG: k=1 49.8 vs 36.6; k=3 75.7 vs 57.7. Loop budget at k=1: 36.6, 49.3, 49.6, 49.8 for L=0, 1, 3, 5.
+- SEAL's k=1 precision stays below Basic RAG's, so the milestone stays at `secondary_claims`. Details in `HARDENING.md`.

@@ -1,28 +1,23 @@
-# Train/Test Evaluation Design Notes
+# Train/Test Evaluation Design (final, iteration 11)
 
-## Checks Performed
+## Split
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. Train calls `eval/train/evaluate.py` and writes `scoring/scores_train.json`; test calls `eval/test/evaluate.py` and writes `scoring/scores_test.json`.
-- Checked the split evaluators for cross-imports, paper-agreement metrics, and hardcoded method defaults. The scripts discover prediction artifacts by glob and do not pin a method name.
-- Confirmed the evaluation is artifact-based: both slices read JSONL outputs from `checkpoints/*_hotpotqa_k*.jsonl` and do not import from `method/` or rerun the algorithm.
-- Removed generated `__pycache__` files under `eval/train/` and `eval/test/`.
-- Confirmed no `scoring/scores_train.json` or `scoring/scores_test.json` stubs remain.
+| Split | Questions | Labels |
+|---|---|---|
+| train | 1,000: the paper's seeded validation slice (`data/hotpotqa_train_ids.txt`) | visible in `data/downloads/hotpotqa/train.jsonl` |
+| test | 6,405: every other validation question (`data/hotpotqa_test_ids.txt`) | question text visible; answers and supporting titles only in `eval/test/test_labels.json` |
 
-## Changes Made
+Both splits retrieve from the same corpus of all 66,581 validation pages, so their difficulty is comparable.
 
-- Added stricter anti-shortcut metrics to both train and test evaluators:
-  - `answer_in_gold_evidence`: answer support must come from evidence whose title is a gold supporting title.
-  - `full_gold_coverage`: all supporting titles must be present, useful especially for the `k=3` slice.
-  - `declared_k_compliance`: output rows must declare the scored retrieval depth.
-  - `source_passage_compliance`: returned evidence must exactly match original benchmark candidate passages, blocking fabricated answer-injected evidence.
-  - `evidence_diversity`: duplicate evidence titles no longer satisfy the budget without penalty.
-- Added a top-level `slice` marker to both train and test score outputs.
-- Updated `scoring/reference.json` so every metric has `higher_is_better`, `coefficient`, and `description`.
-- Reweighted metric coefficients to keep `answer_supported` primary while giving substantial weight to fixed-budget and source-passage constraints.
+## Scorers
 
-## Runtime Concerns For Next Iteration
+`eval/train/evaluate.py` and `eval/test/evaluate.py` are independent, standard-library-only copies of the same contract:
+- **Discovery:** every `checkpoints/<method>_hotpotqa_k{1,3}.jsonl` is scored. The method key is the file prefix. The reference `seal_rag` is always expected.
+- **Baseline:** `basic_rag` (BM25 top-`k`) is computed by the scorer itself over the hash-verified corpus. The name is reserved.
+- **Gate:** each row must declare `k`, return exactly `k` distinct pages, and copy each page verbatim from the corpus (checked against `corpus_hashes.txt`). One bad or missing row, or a missing file, fails the experiment: every metric is 0.
+- **Metrics:** `answer_supported`, `answer_in_gold_evidence`, `gold_title_precision`, `gold_title_recall`, `gold_title_f1`, and at k=3 `full_gold_coverage`, all recomputed from the returned pages. Gate status is reported under `_diagnostics`, outside `results`.
+- **Output:** `evaluate_test.sh` deletes any old `scores_test.json` first and writes atomically.
 
-- `source_passage_compliance` intentionally requires exact `(normalized title, text)` matches against the dataset candidate passages. This catches fabricated evidence, but the runner should confirm future method documentation makes clear that evidence text should be copied from candidates rather than summarized.
-- `full_gold_coverage` may be structurally low for `k=1` because many HotpotQA examples require two supporting titles. Its coefficient is lower on `k=1` and the loop-budget experiment for that reason.
-- The test evaluator optionally reads `scoring/scores_train.json` only to restrict final scoring to the same method keys scored on train. If the final runner skips train scoring, test still scores all matching artifacts.
-- I did not run evaluators or compute scores in this iteration, per the design-only constraint.
+## Checks
+
+`redteam/hardening/` holds the variants and shortcut scenarios run through the hidden test; results and discussion are in `HARDENING.md`.

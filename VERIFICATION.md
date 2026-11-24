@@ -22,3 +22,7 @@ The workspace is ready to serve as a research gym in both improve and from-scrat
 - Ready for gym use: yes
 - Confidence: medium
 - Key limitation: The gym uses an offline HotpotQA proxy reproduction; 2Wiki and loop-budget exploratory results are documented but excluded from default scoring.
+
+## Iteration 11 (hardening)
+
+The gym was redesigned after the red-team audit; see `HARDENING.md`. Job `8ed1ad33-0cc` reran the reference and the baseline from the final code, checked variants and shortcuts through the hidden test, and regenerated `scores.json`, `scores_train.json` and `scores_test.json`. `python validate.py --compare --post-design` passed (`redteam/hardening/results/validate.log`).

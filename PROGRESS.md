@@ -124,6 +124,25 @@ Exploratory 2WikiMultiHopQA 200-example slice, not part of accepted `scores.json
 
 ## Deviations from Paper
 
-- The paper uses OpenAI embeddings, Pinecone, and GPT-4-family LLM calls. This reproduction uses local deterministic TF-IDF retrieval and heuristic entity extraction/query generation while preserving the paper's controller procedure.
+- The paper uses OpenAI embeddings, Pinecone, and GPT-4-family LLM calls. Since iteration 11 this reproduction uses one shared BM25 index over all benchmark pages (the paper's single-index setting, with sparse instead of dense retrieval) and rule-based ledger extraction and sufficiency, while keeping the paper's controller procedure (L=5, M=20, fixed-k replacement).
 - This reproduction implements and validates the HotpotQA data path. 2WikiMultiHopQA loader and script hooks exist for exploratory follow-up, but 2Wiki is not part of the accepted benchmark contract because the reproduced k=1 score failed paper-consistency validation.
 - `answer_supported` is an offline support proxy for Judge-EM; evidence precision/recall/F1 preserve the paper's main evidence-quality metrics.
+
+## Iteration 11 (hardener)
+
+- Read `REDTEAM.md`. The reference tied Basic RAG; test labels were visible; the hidden test imported agent-owned `data/` code; failed or partial submissions were not charged.
+- Prototyped on the login node with stdlib Python, using the HF datasets-server JSON rows (pandas is not available there). On the 1,000 train questions only:
+  - designed the shared-index SEAL controller;
+  - fitted its utility weights;
+  - fixed a k=1 loop-drift bug.
+- Job `f8ee9d95-31f` (rc=1, after one preemption):
+  - data and determinism checks passed;
+  - the scenario harness crashed because the gate treated five case-differing corpus titles as duplicates.
+  - Fixed: the gate requires distinct pages by exact title.
+- Job `dc70d4e6-522` (rc=0), 3,000-question test: the better variant was +0.97 with a CI touching 0.
+  - Enlarged the test to all 6,405 non-train questions.
+  - Strengthened the better variant: a learned page scorer at k=3 that uses SEAL's pages as features.
+- Job `8ed1ad33-0cc` (rc=0):
+  - reference +26.3 over Basic RAG; better variant +1.59 [+1.16, +2.03]; every shortcut fails;
+  - `validate.py` passed.
+  - Wrote `HARDENING.md`.

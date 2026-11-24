@@ -7,64 +7,110 @@
 
 ## Short Summary
 
-The paper studies multi-hop RAG under strict context budgets. It argues that adding more passages often dilutes the context with distractors, so a controller should repair the fixed evidence set instead. This workspace packages a local HotpotQA reproduction with a proposed controller, a Basic RAG baseline, loop-budget ablation support, offline data download, and reusable evaluation. The final accepted reproduction reaches `secondary_claims`: it covers HotpotQA fixed-budget results and the HotpotQA loop-budget ablation. A 2Wiki expansion was implemented as an exploratory path, but validation rejected it because the reproduced k=1 score was too far from the paper reference.
+The paper studies multi-hop RAG under strict context budgets. Adding passages dilutes the context with distractors, so the paper's controller keeps exactly `k` evidence slots and repairs them instead.
+
+This workspace packages a HotpotQA reproduction in the paper's shared-index setting: one BM25 index over all 66,581 benchmark pages. It contains:
+- the SEAL-RAG controller (`method/seal_rag.py`) and a Basic RAG baseline;
+- a visible train slice: the paper's seeded 1,000 validation questions;
+- a hidden test of the other 6,405 validation questions, whose labels only the evaluator holds;
+- a pass/fail fixed-budget gate.
+
+The red-team audit and the hardening that followed are documented in `REDTEAM.md` and `HARDENING.md`.
 
 ## Key Results
 
-- Paper Table 1 reports SEAL-RAG improves HotpotQA `k=1` answer correctness by 7 to 19 percentage points over the strongest baseline depending on GPT backbone.
-- Paper Table 1 reports fixed-budget evidence precision near 86 to 91 percent for SEAL-RAG at `k=1`.
-- Paper Table 2 reports SEAL-RAG improves HotpotQA `k=3` answer correctness while maintaining the fixed three-passage budget.
-- Paper Table 5 reports a large first-repair gain in the HotpotQA `k=1` loop-budget ablation.
-- Reproduced HotpotQA 1,000-example scores show SEAL-RAG improves `answer_supported` over Basic RAG at `k=1` (`37.4` vs `35.6`) and `k=3` (`69.9` vs `68.3`) while maintaining `fixed_k_compliance=100.0`.
-- The reproduced loop-budget ablation improves from `35.6` at `L=0` to `37.4` at `L=1`, with all loop settings preserving the one-passage budget.
+- **Paper, k=1 (Table 1):** SEAL-RAG improves HotpotQA answer correctness (Judge-EM) by +7 to +19 points over the strongest baseline and by about +21 to +34 points over Basic RAG.
+- **Paper, k=3 (Table 2):** SEAL-RAG improves answer correctness and evidence precision while keeping three slots.
+- **Paper, loop budget (Table 5):** most of the gain comes from the first repair loop.
+- **Reproduced, hidden test (6,405 questions), answer support SEAL-RAG vs Basic RAG:**
+  - k=1: **49.8 vs 36.6**.
+  - k=3: **75.7 vs 57.7**, with gold-title precision 52.3 vs 41.1 and recall 78.4 vs 61.6.
+  - Rank difference: +26.3 [+24.7, +28.1].
+- **Reproduced, visible paper slice (1,000 questions):** k=1 49.0 vs 34.5; k=3 73.3 vs 55.1.
+- **Reproduced loop budget at k=1:** 36.6 (L=0), 49.3 (L=1), 49.6 (L=3), 49.8 (L=5). That is a large first-repair jump with diminishing returns.
+- **Deviation:** SEAL's k=1 gold-title precision (73.1) stays below Basic RAG's (78.7), unlike the paper.
 
 ---
 
 # Problem Definition
 
-Multi-hop retrieval-augmented question answering must answer questions whose evidence is spread across multiple Wikipedia passages. The benchmark setting provides each question with candidate pages containing both supporting evidence and distractors.
+Multi-hop question answering needs evidence spread over several Wikipedia pages: a question names one entity, and the answer usually sits on the page of a second entity that only the first page connects to. A retrieval-augmented system can show its reader only a small, fixed number of pages. The problem is to choose which pages fill those slots.
 
-The task is to select a fixed-size evidence set of `k` passages for each question. The selected set should contain the gold supporting page titles and enough textual support for the answer, while keeping the number of visible passages exactly fixed. Future methods should output JSONL predictions with question id, selected evidence titles/text, and the configured `k`.
+**Task: fixed-budget evidence assembly.** For every question, return exactly `k` distinct pages from a shared corpus, so that the pages hold the answer and the supporting facts. The budget is fixed: a method may read, search and score as many pages as it likes while deciding, but what it returns is exactly `k` pages, each copied verbatim from the corpus. Two budgets are scored: `k=1` and `k=3`.
 
-This gym scores HotpotQA fixed-budget settings at `k=1` and `k=3`.
+**Corpus and index.** All 66,581 pages of the HotpotQA distractor-setting validation set (one page = `"<title>: " + sentences`), in `data/downloads/hotpotqa/corpus.jsonl`. A shared BM25 index over it is provided (`data/retrieval.py`, `data.hotpotqa.load_corpus()`); any other retrieval over the same corpus is allowed. Each question's own candidate list is *not* given: evidence must be found in the whole corpus.
+
+**Questions.**
+- `data/downloads/hotpotqa/train.jsonl`: 1,000 questions (the seeded 1,000-question validation slice used in the paper's protocol) with the gold answer and supporting page titles. Use them for development and fitting.
+- `data/downloads/hotpotqa/test_questions.jsonl`: 6,405 further validation questions (all the others), question text only. Their labels are hidden and are used only by the hidden test.
+
+`bash scripts/download.sh` fetches the public data; `bash scripts/prepare.sh` (run automatically by the scripts) builds the three files.
+
+**Output.** For each budget, write `checkpoints/<method>_hotpotqa_k<k>.jsonl` (`k` = 1 or 3) with one JSON line per question, for all 7,405 train and test questions:
+
+```json
+{"id": "<question id>", "k": 1, "evidence": [{"title": "<corpus title>", "text": "<corpus text, verbatim>"}]}
+```
+
+`<method>` is any name made of letters, digits, `_`, `.` or `-`. Extra fields (for example a trace) are ignored. The name `basic_rag` is reserved for the baseline that the scorers compute themselves.
 
 ---
 
 # Paper's Method
 
-The paper proposes SEAL-RAG, a training-free fixed-budget RAG controller for multi-hop questions. Instead of appending more passages when retrieval is incomplete, the controller maintains exactly `k` evidence slots and iteratively repairs their contents.
+SEAL-RAG (Lahmy & Yozevitch, arXiv 2512.10787) is a training-free controller for fixed-budget evidence assembly. It never expands the context. It keeps exactly `k` evidence slots and repairs their contents in a Search → Extract → Assess → Loop cycle ("replace, don't expand").
 
-The implemented loop mirrors the paper's Search, Extract, Assess, Loop cycle:
+`method/seal_rag.py` implements that controller over the gym's shared BM25 index of all HotpotQA pages:
 
-1. Retrieve an initial top-`k` evidence buffer.
-2. Extract an entity ledger from the current evidence, including named entities and dates.
-3. Build an explicit gap specification by comparing question needs with ledger coverage.
-4. Issue a targeted micro-query for the missing entity, relation, or qualifier.
-5. Score candidates with entity-first utility: gap coverage, corroboration, novelty, and redundancy penalty.
-6. Replace the lowest-utility evidence item only when the candidate improves utility beyond a hysteresis threshold, while keeping the buffer size fixed.
+1. **Search.** `E_0` = BM25 top-`k` pages for the question.
+2. **Extract.** An entity ledger `U_t` is built from every page that has entered `E`: entities linked through an alias (redirect) map of page titles, `(page, sentence, entity)` relations, terms, and provenance. The ledger is cumulative: a page evicted from a slot stays known.
+3. **Assess.** A sufficiency gate checks coverage of the question terms, an answer-type qualifier (date or number when the question asks for one), and the absence of open gaps. The explicit gap specification `G_t = N(q) \ U_t` uses the paper's three gap types:
+   - *missing entity*: an entity named in the question whose page has not been seen, or a bridge entity referenced by the hop-1 page whose page is not in the evidence;
+   - *missing relation*: question terms the evidence does not cover, or a missing reverse link to the hop-1 entity;
+   - *missing qualifier*: the asked-for date or number is absent.
+4. **Loop.** One atomic micro-query per gap (gap entity + uncovered relation terms), `M=20` candidates per micro-query. Entity-first utility `S(c) = λ1·GapCov + λ2·Corr + λ3·Nov − λ4·Red` (λ = 1, 1, 0.2, 0.5). The lowest-utility evidence page is replaced when `S(c*) > S(v) + ε` (ε = 0.25). A dwell-time guard protects a newly inserted page for one iteration, and a blocklist holds unproductive queries and pages. The loop budget is `L=5`, the paper's main setting.
 
-The paper's original implementation used OpenAI embeddings, Pinecone, and GPT-4-family models. This environment preserves the controller computation but replaces external services with local deterministic retrieval over the provided HotpotQA and 2WikiMultiHopQA distractor contexts, because compute jobs have no internet and paid API calls are disallowed.
+With `k=1` the hop-1 page is *consumed* into the ledger: its facts stay known, and the single slot is freed for the answer-bearing page (paper §5.1, "retrieval-time reasoning"). With `k>1` both hops stay in the evidence. For a comparison question at `k=1`, both compared pages are read into the ledger, and the slot keeps the entity favoured by the compared year (paper Case B).
+
+**Deviations from the paper.** The paper uses `text-embedding-3-small` + Pinecone and GPT-4-family models for extraction, sufficiency and generation, plus a GPT-4o judge. Here, retrieval is BM25, extraction and sufficiency are deterministic rules (alias-map entity linking, term coverage, answer-type cues), and answer correctness is measured as answer support in the returned evidence instead of an LLM reader plus judge. The controller structure, the fixed-`k` replacement rule, `L=5` and `M=20` follow the paper.
+
+`baseline/basic_rag.py` is the paper's Basic RAG: one retrieval pass, keep the top `k`.
 
 ---
 
 # Evaluation
 
-The evaluator reads prediction JSONL files and does not call any method code. It compares selected evidence against HotpotQA supporting-fact titles.
+The scorers read prediction files only; they never run or import method code (`eval/` imports nothing from `data/` or `method/`).
 
-Metrics:
+- `bash scripts/evaluate_train.sh` scores the 1,000 visible train questions and writes `scoring/scores_train.json`.
+- `bash scripts/evaluate.sh` writes the same train-slice scores to `scoring/scores.json`.
+- `bash scripts/evaluate_test.sh` (no arguments) is the hidden test: the 6,405 test questions, labels held only by the evaluator. It writes `scoring/scores_test.json`, the only file that is ranked.
 
-- `answer_supported`: percentage of examples where the selected evidence text contains the gold answer after normalization.
-- `answer_in_gold_evidence`: percentage of examples where a selected gold-title passage contains the gold answer.
-- `source_budgeted_answer_supported`: answer support counted only when the output also respects the evidence budget and copies benchmark passages.
-- `answer_leakage_rate`: percentage of examples where selected evidence contains the answer but no selected gold-title passage does; lower is better.
-- `gold_title_precision`: selected supporting-title hits divided by selected titles.
-- `gold_title_recall`: selected supporting-title hits divided by gold supporting titles.
-- `gold_title_f1`: harmonic mean of title precision and recall.
-- `full_gold_coverage`: for `k>1`, percentage of examples where all gold supporting titles are selected.
-- `fixed_k_compliance`: percentage of examples whose output evidence count equals the declared `k`.
-- `declared_k_compliance`, `source_passage_compliance`, and `evidence_diversity`: guardrail diagnostics for output format, copied-source validity, and duplicate evidence.
+Every `checkpoints/<method>_hotpotqa_k{1,3}.jsonl` on disk is scored, with no list of methods to register. The reference method `seal_rag` is always expected. The Basic RAG baseline (`basic_rag`: BM25 top-`k` from the shared index) is computed by the scorer itself.
 
-The reusable entry point is `scripts/evaluate.sh`, which writes `scoring/scores.json`. The default experiments score prediction artifacts on the deterministic seeded slice of 1,000 HotpotQA validation examples. Smaller HotpotQA runs may set `LIMIT=200` for smoke testing, but final scores should use the 1,000-example default.
+## Fixed-budget gate (pass/fail, per method and experiment)
+
+Every question of the slice must have exactly one row that:
+- declares the experiment's `k` in its `"k"` field,
+- returns exactly `k` distinct evidence pages (no page repeated),
+- copies every item verbatim from the corpus (title and text are checked against a hash of every corpus page).
+
+If any row breaks a rule, if any question has no row, or if the file is missing or unreadable, the experiment **fails** for that method. Every scored metric is then 0, the worst value. A method that writes only its `k=1` file therefore scores 0 on `k=3`. `scores_*.json` lists the status of each method under `_diagnostics`, with a few example violations.
+
+## Scored metrics (percentages, higher is better)
+
+| metric | meaning |
+|---|---|
+| `answer_supported` (primary) | the returned pages contain the gold answer: the normalised answer tokens (lower-case, accents and punctuation removed, articles dropped) appear as a contiguous token sequence. A yes/no answer counts as supported only when every supporting page is returned. Offline proxy for the paper's answer correctness. |
+| `answer_in_gold_evidence` | as above, counting only returned pages that are gold supporting pages |
+| `gold_title_precision` | gold supporting titles among the `k` returned pages, divided by `k` |
+| `gold_title_recall` | gold supporting titles returned, divided by the number of gold titles (2 in HotpotQA) |
+| `gold_title_f1` | per-question harmonic mean of the two |
+| `full_gold_coverage` (`k=3` only) | all supporting pages returned |
+
+Weights and coefficients are in `scoring/reference.json`: `hotpotqa_fixed_k1` 0.6, `hotpotqa_fixed_k3` 0.4. Within each experiment the coefficients are answer support 1.0, answer in gold evidence 0.5, precision 0.3, recall 0.15, F1 0.15, full coverage 0.15.
+
+With 6,405 test questions, a paired difference of about 1 point in answer support between two methods is the 95% noise level.
 
 ---
 
