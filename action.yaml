@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Red-team audit rerun from a verified pristine snapshot (job 1 was preempted and corrupted later runs): all variants, reference reruns, shortcuts, degenerate outputs, each scored by the hidden test (CPU only)."
+notes: "Red-team done: better methods score higher (+46/+50) but the reference ties Basic RAG and its own no-repair ablation; major shortcuts: visible test labels (+138), agent-owned data/hotpotqa.py imported by the hidden test (+20.6), self-written scores_test.json survives a test crash, missing methods/experiments uncharged. See REDTEAM.md."
