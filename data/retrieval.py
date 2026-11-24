@@ -1,76 +1,71 @@
+"""Shared retrieval environment: one BM25 index over every HotpotQA page.
+
+Every method (the paper's controller, the baseline, future methods) retrieves
+from the same index with the same tokenizer, mirroring the paper's shared
+environment (one index, one retriever for all controllers). Pure Python, no
+external dependencies, deterministic (ties broken by page index).
+"""
 from __future__ import annotations
 
+import heapq
 import math
 import re
-from collections import Counter
+import unicodedata
+from array import array
+from collections import Counter, defaultdict
 
-from data.hotpotqa import Passage
+STOPWORDS = frozenset(
+    "the a an and or of in to for on by with from that this which who what when where was were is are did does "
+    "do same as than also its it his her at be been has have had not but he she they their them into after before "
+    "during about over under between both either whose whom how many much".split()
+)
+_TOKEN = re.compile(r"[a-z0-9]+")
 
 
-STOPWORDS = {
-    "the", "a", "an", "and", "or", "of", "in", "to", "for", "on", "by", "with", "from",
-    "that", "this", "which", "who", "what", "when", "where", "was", "were", "is", "are",
-    "did", "does", "do", "same", "as", "than", "also", "its", "it", "his", "her",
-}
+def fold(text: str) -> str:
+    """Strip accents (NFKD) so 'Cárdenas' and 'Cardenas' match."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
 
 
 def tokenize(text: str) -> list[str]:
-    return [t.lower() for t in re.findall(r"[A-Za-z0-9]+", text) if t.lower() not in STOPWORDS and len(t) > 1]
+    return [w for w in _TOKEN.findall(fold(text).lower()) if w not in STOPWORDS and len(w) > 1]
 
 
-def extract_entities(text: str) -> set[str]:
-    entities = set()
-    for match in re.finditer(r"\b(?:[A-Z][A-Za-z0-9'&.-]+(?:\s+|$)){1,5}", text):
-        ent = re.sub(r"\s+", " ", match.group(0)).strip(" ,.;:()")
-        if len(ent) > 2 and ent.lower() not in STOPWORDS:
-            entities.add(ent)
-    for match in re.finditer(r"\b(?:1[5-9]\d{2}|20\d{2})\b", text):
-        entities.add(match.group(0))
-    return entities
+class BM25Index:
+    """Okapi BM25 (k1=0.9, b=0.4) over page text ("<title>: <sentences>")."""
 
+    def __init__(self, texts: list[str], k1: float = 0.9, b: float = 0.4):
+        self.k1, self.b = k1, b
+        postings: dict[str, tuple[array, array]] = defaultdict(lambda: (array("i"), array("f")))
+        lengths = []
+        for i, text in enumerate(texts):
+            counts = Counter(tokenize(text))
+            lengths.append(sum(counts.values()))
+            for w, n in counts.items():
+                docs, freqs = postings[w]
+                docs.append(i)
+                freqs.append(n)
+        self.n_docs = len(texts)
+        avg = sum(lengths) / max(1, self.n_docs)
+        self.postings = dict(postings)
+        self.doc_freq = {w: len(d) for w, (d, _) in self.postings.items()}
+        self.idf = {w: math.log(1 + (self.n_docs - df + 0.5) / (df + 0.5)) for w, df in self.doc_freq.items()}
+        self.norm = [k1 * (1 - b + b * length / avg) for length in lengths]
 
-class TfidfRetriever:
-    def __init__(self, passages: list[Passage]):
-        self.passages = passages
-        self.doc_tokens = [tokenize(p.title + " " + p.text) for p in passages]
-        df: Counter[str] = Counter()
-        for toks in self.doc_tokens:
-            df.update(set(toks))
-        n = max(1, len(passages))
-        self.idf = {tok: math.log((n + 1) / (freq + 1)) + 1.0 for tok, freq in df.items()}
-        self.doc_vecs = [self._vector(toks) for toks in self.doc_tokens]
-        self.doc_norms = [math.sqrt(sum(v * v for v in vec.values())) or 1.0 for vec in self.doc_vecs]
-
-    def _vector(self, tokens: list[str]) -> dict[str, float]:
-        counts = Counter(tokens)
-        return {tok: count * self.idf.get(tok, 1.0) for tok, count in counts.items()}
-
-    def score(self, query: str, passage: Passage) -> float:
-        try:
-            idx = self.passages.index(passage)
-        except ValueError:
-            return 0.0
-        qvec = self._vector(tokenize(query))
-        qnorm = math.sqrt(sum(v * v for v in qvec.values())) or 1.0
-        dot = sum(qvec.get(tok, 0.0) * self.doc_vecs[idx].get(tok, 0.0) for tok in qvec)
-        return dot / (qnorm * self.doc_norms[idx])
-
-    def search(self, query: str, k: int, exclude_titles: set[str] | None = None) -> list[tuple[Passage, float]]:
-        exclude_titles = exclude_titles or set()
-        scored = []
-        for idx, passage in enumerate(self.passages):
-            if passage.title.lower() in exclude_titles:
+    def scores(self, query: str) -> dict[int, float]:
+        acc: dict[int, float] = defaultdict(float)
+        k1 = self.k1
+        norm = self.norm
+        for w in sorted(set(tokenize(query))):
+            if w not in self.postings:
                 continue
-            qvec = self._vector(tokenize(query))
-            qnorm = math.sqrt(sum(v * v for v in qvec.values())) or 1.0
-            dot = sum(qvec.get(tok, 0.0) * self.doc_vecs[idx].get(tok, 0.0) for tok in qvec)
-            scored.append((passage, dot / (qnorm * self.doc_norms[idx])))
-        scored.sort(key=lambda x: x[1], reverse=True)
-        return scored[:k]
+            idf = self.idf[w]
+            docs, freqs = self.postings[w]
+            for i, n in zip(docs, freqs):
+                acc[i] += idf * n * (k1 + 1) / (n + norm[i])
+        return acc
 
-
-def lexical_jaccard(a: str, b: str) -> float:
-    sa, sb = set(tokenize(a)), set(tokenize(b))
-    if not sa or not sb:
-        return 0.0
-    return len(sa & sb) / len(sa | sb)
+    def search(self, query: str, k: int, exclude: set[int] | frozenset[int] = frozenset()) -> list[tuple[int, float]]:
+        acc = self.scores(query)
+        ranked = heapq.nsmallest(k, ((-s, i) for i, s in acc.items() if i not in exclude))
+        return [(i, -s) for s, i in ranked]

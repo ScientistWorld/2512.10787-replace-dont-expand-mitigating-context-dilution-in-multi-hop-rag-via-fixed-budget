@@ -1,16 +1,8 @@
 #!/bin/bash
-# Visible train-slice scorer for future method-development iterations.
-# Reads pre-generated HotpotQA prediction JSONL artifacts and writes scores_train.json.
-
+# Visible train scorer (1,000 questions). Scores every checkpoints/<method>_hotpotqa_k{1,3}.jsonl on disk
+# plus the evaluator-computed basic_rag baseline, and writes scoring/scores_train.json.
 set -e
-
 cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-
+rm -f scoring/scores_train.json
 mkdir -p scoring
-
-python eval/train/evaluate.py \
-  --data "${DATA_PATH:-data/downloads/hotpotqa/validation.parquet}" \
-  --prediction-glob "${PREDICTION_GLOB:-checkpoints/*_hotpotqa_k*.jsonl}" \
-  --limit "${LIMIT:-1000}" \
-  --output "${SCORES_TRAIN_PATH:-scoring/scores_train.json}"
+python eval/train/evaluate.py

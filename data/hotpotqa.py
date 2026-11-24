@@ -1,141 +1,85 @@
+"""HotpotQA fixed-budget evidence assembly: corpus, questions and the shared index.
+
+Files (made by data/prepare_hotpotqa.py from the public HotpotQA distractor
+validation parquet that scripts/download.sh fetches):
+
+  data/downloads/hotpotqa/corpus.jsonl          every benchmark page, one per line: {"title", "text"}
+                                                text = "<title>: " + " ".join(sentences)  (one page = one unit)
+  data/downloads/hotpotqa/train.jsonl           the 1,000 train questions WITH labels (answer, supporting titles)
+  data/downloads/hotpotqa/test_questions.jsonl  the 3,000 test questions, question text only (no labels)
+
+Evidence returned by a method must be pages copied verbatim from corpus.jsonl.
+"""
 from __future__ import annotations
 
-import re
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
-import pandas as pd
+from data.retrieval import BM25Index
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data" / "downloads" / "hotpotqa"
+CORPUS_PATH = DATA_DIR / "corpus.jsonl"
+TRAIN_PATH = DATA_DIR / "train.jsonl"
+TEST_QUESTIONS_PATH = DATA_DIR / "test_questions.jsonl"
 
 
 @dataclass(frozen=True)
-class Passage:
-    title: str
-    text: str
-
-
-@dataclass(frozen=True)
-class HotpotExample:
+class Question:
     qid: str
     question: str
-    answer: str
-    passages: list[Passage]
-    gold_titles: set[str]
+    split: str
+    answer: str | None = None                      # train split only
+    supporting_titles: tuple[str, ...] = field(default=())  # train split only
 
 
-def normalize_title(title: str) -> str:
-    return re.sub(r"\s+", " ", str(title).strip()).lower()
-
-
-def normalize_answer(text: str) -> str:
-    text = str(text).lower()
-    text = re.sub(r"\b(a|an|the)\b", " ", text)
-    text = re.sub(r"[^a-z0-9]+", " ", text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def answer_in_text(answer: str, text: str) -> bool:
-    ans = normalize_answer(answer)
-    if not ans:
-        return False
-    return ans in normalize_answer(text)
-
-
-def _as_py(value: Any) -> Any:
-    if hasattr(value, "as_py"):
-        return value.as_py()
-    return value
-
-
-def _to_list(value: Any) -> list[Any]:
-    value = _as_py(value)
-    if value is None:
-        return []
-    if hasattr(value, "tolist"):
-        return list(value.tolist())
-    return list(value)
-
-
-def _extract_context(row: pd.Series) -> list[Passage]:
-    context = _as_py(row["context"])
-    if isinstance(context, dict):
-        titles = _to_list(context.get("title"))
-        sentence_groups = _to_list(context.get("sentences"))
-    else:
-        titles = _to_list(getattr(context, "title", None))
-        sentence_groups = _to_list(getattr(context, "sentences", None))
-
-    passages: list[Passage] = []
-    for title, sentences in zip(titles, sentence_groups):
-        if sentences is None:
-            sentences = []
-        sentence_list = [str(s) for s in list(sentences)]
-        clean_title = str(title)
-        text = f"{clean_title}: " + " ".join(sentence_list)
-        passages.append(Passage(title=clean_title, text=text))
-    return passages
-
-
-def _extract_gold_titles(row: pd.Series) -> set[str]:
-    facts = _as_py(row["supporting_facts"])
+@dataclass
+class Corpus:
     titles: list[str]
-    if isinstance(facts, dict):
-        titles = _to_list(facts.get("title"))
-    else:
-        titles = _to_list(getattr(facts, "title", None))
-    return {normalize_title(t) for t in titles}
+    texts: list[str]
+    index: BM25Index | None = None
+
+    def page(self, i: int) -> dict:
+        return {"title": self.titles[i], "text": self.texts[i]}
 
 
-def load_hotpotqa(path: str | Path, limit: int | None = None, seed: int = 20250101) -> list[HotpotExample]:
-    df = pd.read_parquet(path)
-    if limit is not None and limit < len(df):
-        df = df.sample(n=limit, random_state=seed).reset_index(drop=True)
-
-    examples: list[HotpotExample] = []
-    for _, row in df.iterrows():
-        examples.append(
-            HotpotExample(
-                qid=str(row.get("id", row.get("_id", len(examples)))),
-                question=str(row["question"]),
-                answer=str(row["answer"]),
-                passages=_extract_context(row),
-                gold_titles=_extract_gold_titles(row),
-            )
-        )
-    return examples
-
-
-def load_2wiki(path: str | Path, limit: int | None = None, seed: int = 20250101) -> list[HotpotExample]:
+def load_corpus(path: Path = CORPUS_PATH, build_index: bool = True) -> Corpus:
+    titles, texts = [], []
     with open(path, encoding="utf-8") as f:
-        rows = json.load(f)
-    if limit is not None and limit < len(rows):
-        df = pd.DataFrame(rows)
-        rows = df.sample(n=limit, random_state=seed).to_dict(orient="records")
-
-    examples: list[HotpotExample] = []
-    for row in rows:
-        passages = []
-        for title, sentences in row.get("context", []):
-            sentence_list = [str(s) for s in sentences]
-            clean_title = str(title)
-            passages.append(Passage(title=clean_title, text=f"{clean_title}: " + " ".join(sentence_list)))
-        gold_titles = {normalize_title(fact[0]) for fact in row.get("supporting_facts", []) if fact}
-        examples.append(
-            HotpotExample(
-                qid=str(row.get("_id", len(examples))),
-                question=str(row["question"]),
-                answer=str(row["answer"]),
-                passages=passages,
-                gold_titles=gold_titles,
-            )
-        )
-    return examples
+        for line in f:
+            row = json.loads(line)
+            titles.append(row["title"])
+            texts.append(row["text"])
+    corpus = Corpus(titles, texts)
+    if build_index:
+        corpus.index = BM25Index(texts)
+    return corpus
 
 
-def load_multihop_examples(dataset: str, path: str | Path, limit: int | None = None, seed: int = 20250101) -> list[HotpotExample]:
-    if dataset == "hotpotqa":
-        return load_hotpotqa(path, limit=limit, seed=seed)
-    if dataset == "2wiki":
-        return load_2wiki(path, limit=limit, seed=seed)
-    raise ValueError(f"unknown dataset: {dataset}")
+def load_questions(split: str) -> list[Question]:
+    """split in {"train", "test", "all"}; test questions carry no labels."""
+    out: list[Question] = []
+    if split in ("train", "all"):
+        with open(TRAIN_PATH, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                out.append(Question(r["id"], r["question"], "train", r["answer"], tuple(r["supporting_titles"])))
+    if split in ("test", "all"):
+        with open(TEST_QUESTIONS_PATH, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                out.append(Question(r["id"], r["question"], "test"))
+    if split not in ("train", "test", "all"):
+        raise ValueError(f"unknown split {split}")
+    return out
+
+
+def write_predictions(path: str | Path, rows: list[dict]) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row, ensure_ascii=True) + "\n")
+    tmp.replace(path)

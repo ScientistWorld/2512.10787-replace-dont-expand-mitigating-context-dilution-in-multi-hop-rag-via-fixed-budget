@@ -1,17 +1,9 @@
 #!/bin/bash
-# Held-out test-slice scorer for final method comparison.
-# Reads the same prediction artifacts as evaluate_train.sh and writes scores_test.json.
-
+# Hidden test scorer (3,000 questions). No arguments. Scores every checkpoints/<method>_hotpotqa_k{1,3}.jsonl
+# on disk plus the reference method seal_rag (always expected) and the evaluator-computed basic_rag baseline,
+# and writes scoring/scores_test.json. A stale scores_test.json is removed first, so a crash leaves no file.
 set -e
-
 cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
-
+rm -f scoring/scores_test.json
 mkdir -p scoring
-
-python eval/test/evaluate.py \
-  --data "${DATA_PATH:-data/downloads/hotpotqa/validation.parquet}" \
-  --prediction-glob "${PREDICTION_GLOB:-checkpoints/*_hotpotqa_k*.jsonl}" \
-  --limit "${LIMIT:-1000}" \
-  --train-scores "${SCORES_TRAIN_PATH:-scoring/scores_train.json}" \
-  --output "${SCORES_TEST_PATH:-scoring/scores_test.json}"
+python eval/test/evaluate.py

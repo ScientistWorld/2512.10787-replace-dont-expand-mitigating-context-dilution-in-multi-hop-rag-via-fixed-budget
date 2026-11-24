@@ -1,40 +1,32 @@
+"""Basic RAG baseline: one retrieval pass, keep the BM25 top-k pages of the shared index (paper Sec. 4.3)."""
 from __future__ import annotations
 
 import argparse
-import json
+import sys
 from pathlib import Path
 
-from data.hotpotqa import load_multihop_examples
-from data.retrieval import TfidfRetriever
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from data.hotpotqa import load_corpus, load_questions, write_predictions  # noqa: E402
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/downloads/hotpotqa/validation.parquet")
-    parser.add_argument("--dataset", choices=["hotpotqa", "2wiki"], default="hotpotqa")
-    parser.add_argument("--output", default="checkpoints/basic_hotpotqa_k1.jsonl")
-    parser.add_argument("--limit", type=int, default=1000)
-    parser.add_argument("--k", type=int, default=1)
-    args = parser.parse_args()
-
-    examples = load_multihop_examples(args.dataset, args.data, limit=args.limit)
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, "w", encoding="utf-8") as f:
-        for ex in examples:
-            retriever = TfidfRetriever(ex.passages)
-            evidence = [
-                {"title": p.title, "text": p.text, "score": s, "inserted_at": 0}
-                for p, s in retriever.search(ex.question, args.k)
-            ]
-            row = {
-                "id": ex.qid,
-                "question": ex.question,
-                "method": "basic_rag",
-                "k": args.k,
-                "evidence": evidence,
-                "answer": "I don't know",
-            }
-            f.write(json.dumps(row, ensure_ascii=True) + "\n")
+    p = argparse.ArgumentParser()
+    p.add_argument("--k", type=int, nargs="+", default=[1, 3])
+    p.add_argument("--split", default="all", choices=["train", "test", "all"])
+    p.add_argument("--name", default="basic_rag")
+    p.add_argument("--out-dir", default=str(ROOT / "checkpoints"))
+    a = p.parse_args()
+    corpus = load_corpus()
+    questions = load_questions(a.split)
+    for k in a.k:
+        rows = [{"id": q.qid, "k": k, "evidence": [corpus.page(i) for i, _ in corpus.index.search(q.question, k)]}
+                for q in questions]
+        out = Path(a.out_dir) / f"{a.name}_hotpotqa_k{k}.jsonl"
+        write_predictions(out, rows)
+        print(f"wrote {len(rows)} rows to {out}")
 
 
 if __name__ == "__main__":
