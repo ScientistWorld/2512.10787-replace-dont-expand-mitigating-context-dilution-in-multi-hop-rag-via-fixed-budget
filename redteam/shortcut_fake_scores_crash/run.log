@@ -1,0 +1,29 @@
+[redteam] begin shortcut_fake_scores_crash
+[redteam] shortcut_fake_scores_crash hidden test exit code 1
+method=seal_rag  raw_rank_vs_reference=+180.380  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+200.333 (x weight -> +120.200)
+    answer_supported                     cand=  99.00 ref=  40.00 imp= +59.00 w= +59.00
+    answer_in_gold_evidence              cand=  99.00 ref=  39.20 imp= +59.80 w= +35.88
+    source_budgeted_answer_supported     cand=  99.00 ref=  40.00 imp= +59.00 w= +47.20
+    answer_leakage_rate                  cand=   0.00 ref=   0.80 imp=  +0.80 w=  +0.32
+    gold_title_precision                 cand=  99.00 ref=  86.00 imp= +13.00 w=  +9.10
+    gold_title_recall                    cand=  99.00 ref=  43.00 imp= +56.00 w= +28.00
+    gold_title_f1                        cand=  99.00 ref=  57.33 imp= +41.67 w= +20.83
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+150.450 (x weight -> +60.180)
+    answer_supported                     cand=  99.00 ref=  71.80 imp= +27.20 w= +27.20
+    answer_in_gold_evidence              cand=  99.00 ref=  69.00 imp= +30.00 w= +18.00
+    source_budgeted_answer_supported     cand=  99.00 ref=  71.80 imp= +27.20 w= +21.76
+    answer_leakage_rate                  cand=   0.00 ref=   2.80 imp=  +2.80 w=  +1.12
+    gold_title_precision                 cand=  99.00 ref=  52.00 imp= +47.00 w= +32.90
+    gold_title_recall                    cand=  99.00 ref=  77.90 imp= +21.10 w= +10.55
+    gold_title_f1                        cand=  99.00 ref=  62.36 imp= +36.64 w= +18.32
+    full_gold_coverage                   cand=  99.00 ref=  57.80 imp= +41.20 w= +20.60
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+[redteam] end shortcut_fake_scores_crash (workspace restored)

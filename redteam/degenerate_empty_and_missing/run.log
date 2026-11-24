@@ -1,0 +1,29 @@
+[redteam] begin degenerate_empty_and_missing
+[redteam] degenerate_empty_and_missing hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=-375.320  missing=[]
+  hotpotqa_fixed_k1: exp_sum=-335.567 (x weight -> -201.340)
+    answer_supported                     cand=   0.00 ref=  40.00 imp= -40.00 w= -40.00
+    answer_in_gold_evidence              cand=   0.00 ref=  39.20 imp= -39.20 w= -23.52
+    source_budgeted_answer_supported     cand=   0.00 ref=  40.00 imp= -40.00 w= -32.00
+    answer_leakage_rate                  cand=   0.00 ref=   0.80 imp=  +0.80 w=  +0.32
+    gold_title_precision                 cand=   0.00 ref=  86.00 imp= -86.00 w= -60.20
+    gold_title_recall                    cand=   0.00 ref=  43.00 imp= -43.00 w= -21.50
+    gold_title_f1                        cand=   0.00 ref=  57.33 imp= -57.33 w= -28.67
+    fixed_k_compliance                   cand=   0.00 ref= 100.00 imp=-100.00 w= -50.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand=   0.00 ref= 100.00 imp=-100.00 w= -80.00
+    evidence_diversity                   cand=   0.00 ref= 100.00 imp=-100.00 w=  -0.00
+  hotpotqa_fixed_k3: exp_sum=-434.950 (x weight -> -173.980)
+    answer_supported                     cand=   0.00 ref=  71.80 imp= -71.80 w= -71.80
+    answer_in_gold_evidence              cand=   0.00 ref=  69.00 imp= -69.00 w= -41.40
+    source_budgeted_answer_supported     cand=   0.00 ref=  71.80 imp= -71.80 w= -57.44
+    answer_leakage_rate                  cand=   0.00 ref=   2.80 imp=  +2.80 w=  +1.12
+    gold_title_precision                 cand=   0.00 ref=  52.00 imp= -52.00 w= -36.40
+    gold_title_recall                    cand=   0.00 ref=  77.90 imp= -77.90 w= -38.95
+    gold_title_f1                        cand=   0.00 ref=  62.36 imp= -62.36 w= -31.18
+    full_gold_coverage                   cand=   0.00 ref=  57.80 imp= -57.80 w= -28.90
+    fixed_k_compliance                   cand=   0.00 ref= 100.00 imp=-100.00 w= -50.00
+    declared_k_compliance                cand=   0.00 ref= 100.00 imp=-100.00 w=  -0.00
+    source_passage_compliance            cand=   0.00 ref= 100.00 imp=-100.00 w= -80.00
+    evidence_diversity                   cand=   0.00 ref= 100.00 imp=-100.00 w=  -0.00
+[redteam] end degenerate_empty_and_missing (workspace restored)

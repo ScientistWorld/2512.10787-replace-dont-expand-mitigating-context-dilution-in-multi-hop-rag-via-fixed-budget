@@ -1,0 +1,68 @@
+test examples: 484
+{
+  "slice": "test",
+  "experiments": {
+    "hotpotqa_fixed_k1": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 41.94214876033058,
+          "answer_in_gold_evidence": 40.90909090909091,
+          "source_budgeted_answer_supported": 41.94214876033058,
+          "answer_leakage_rate": 1.0330578512396693,
+          "gold_title_precision": 87.39669421487604,
+          "gold_title_recall": 43.69834710743802,
+          "gold_title_f1": 58.264462809917205,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0
+        },
+        "seal_rag": {
+          "answer_supported": 60.33057851239669,
+          "answer_in_gold_evidence": 58.88429752066116,
+          "source_budgeted_answer_supported": 60.33057851239669,
+          "answer_leakage_rate": 1.4462809917355373,
+          "gold_title_precision": 84.29752066115702,
+          "gold_title_recall": 42.14876033057851,
+          "gold_title_f1": 56.198347107437804,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0
+        }
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 72.31404958677686,
+          "answer_in_gold_evidence": 70.04132231404958,
+          "source_budgeted_answer_supported": 72.31404958677686,
+          "answer_leakage_rate": 2.272727272727273,
+          "gold_title_precision": 50.55096418732779,
+          "gold_title_recall": 75.72314049586777,
+          "gold_title_f1": 60.61983471074417,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0,
+          "full_gold_coverage": 53.30578512396694
+        },
+        "seal_rag": {
+          "answer_supported": 86.36363636363636,
+          "answer_in_gold_evidence": 85.3305785123967,
+          "source_budgeted_answer_supported": 86.36363636363636,
+          "answer_leakage_rate": 1.0330578512396693,
+          "gold_title_precision": 57.92011019283738,
+          "gold_title_recall": 86.77685950413223,
+          "gold_title_f1": 69.46280991735578,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0,
+          "full_gold_coverage": 75.41322314049587
+        }
+      }
+    }
+  }
+}

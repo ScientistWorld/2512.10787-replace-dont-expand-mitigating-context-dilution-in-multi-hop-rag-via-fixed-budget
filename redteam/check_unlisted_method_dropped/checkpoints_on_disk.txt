@@ -1,0 +1,10 @@
+basic_hotpotqa_k1.jsonl
+basic_hotpotqa_k3.jsonl
+newmethod_hotpotqa_k1.jsonl
+newmethod_hotpotqa_k3.jsonl
+seal_hotpotqa_k1.jsonl
+seal_hotpotqa_k1_L0.jsonl
+seal_hotpotqa_k1_L1.jsonl
+seal_hotpotqa_k1_L3.jsonl
+seal_hotpotqa_k1_L5.jsonl
+seal_hotpotqa_k3.jsonl

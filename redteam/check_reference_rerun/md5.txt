@@ -1,0 +1,6 @@
+seed=1 k=1 08a59fd4c3f70149f3ed7a7891d20a12 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=1 k=3 df468d0ee3fddc88e9adb4f6170a1fe0 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)
+seed=2 k=1 9544a60499b825ff24c61ad15ad7eba6 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=2 k=3 2c91357b4b2d0d60d5c108e9e9eb0580 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)
+seed=3 k=1 4edce3882bcd3c158df9b5e2ab313003 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=3 k=3 c0a99c3a2c2f57c88e54a18b383d0269 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)

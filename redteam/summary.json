@@ -1,0 +1,3271 @@
+[
+  {
+    "run": "reference (committed seal_rag)",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.0,
+    "k3_answer_supported": 71.8,
+    "raw_rank": 0.0,
+    "norm_rank": 0.0,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "boot_sd": 0.0
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.2,
+            "reference": 39.2,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.8,
+            "reference": 0.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 86.0,
+            "reference": 86.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 43.0,
+            "reference": 43.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 57.333333333333215,
+            "reference": 57.333333333333215,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 69.0,
+            "reference": 69.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.8,
+            "reference": 2.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 52.0,
+            "reference": 52.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 77.9,
+            "reference": 77.9,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 62.360000000000305,
+            "reference": 62.360000000000305,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "full_gold_coverage": {
+            "candidate": 57.8,
+            "reference": 57.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      }
+    }
+  },
+  {
+    "run": "baseline basic_rag (committed)",
+    "method_key": "basic_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.6,
+    "k3_answer_supported": 70.2,
+    "raw_rank": -0.9693333333333207,
+    "norm_rank": -0.019522592077241194,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -46.93666666666661,
+      "lo": -56.519999999999904,
+      "hi": -37.74066666666668,
+      "boot_sd": 4.771942265296898
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.6000000000000014
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.6,
+            "reference": 39.2,
+            "improvement": 0.3999999999999986,
+            "weighted": 0.23999999999999913
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.48000000000000115
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 0.8,
+            "improvement": -0.19999999999999996,
+            "weighted": -0.07999999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 87.6,
+            "reference": 86.0,
+            "improvement": 1.5999999999999943,
+            "weighted": 1.1199999999999959
+          },
+          "gold_title_recall": {
+            "candidate": 43.8,
+            "reference": 43.0,
+            "improvement": 0.7999999999999972,
+            "weighted": 0.3999999999999986
+          },
+          "gold_title_f1": {
+            "candidate": 58.39999999999991,
+            "reference": 57.333333333333215,
+            "improvement": 1.0666666666666984,
+            "weighted": 0.5333333333333492
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 3.2933333333333454,
+        "weighted": 1.976000000000007
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 70.2,
+            "reference": 71.8,
+            "improvement": -1.5999999999999943,
+            "weighted": -1.5999999999999943
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 68.0,
+            "reference": 69.0,
+            "improvement": -1.0,
+            "weighted": -0.6
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 70.2,
+            "reference": 71.8,
+            "improvement": -1.5999999999999943,
+            "weighted": -1.2799999999999956
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.2,
+            "reference": 2.8,
+            "improvement": 0.5999999999999996,
+            "weighted": 0.23999999999999988
+          },
+          "gold_title_precision": {
+            "candidate": 50.86666666666666,
+            "reference": 52.0,
+            "improvement": -1.13333333333334,
+            "weighted": -0.7933333333333379
+          },
+          "gold_title_recall": {
+            "candidate": 76.2,
+            "reference": 77.9,
+            "improvement": -1.7000000000000028,
+            "weighted": -0.8500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 61.00000000000032,
+            "reference": 62.360000000000305,
+            "improvement": -1.3599999999999852,
+            "weighted": -0.6799999999999926
+          },
+          "full_gold_coverage": {
+            "candidate": 54.2,
+            "reference": 57.8,
+            "improvement": -3.5999999999999943,
+            "weighted": -1.7999999999999972
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -7.363333333333319,
+        "weighted": -2.945333333333328
+      }
+    }
+  },
+  {
+    "run": "brute_force_all_candidates",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 97.0,
+    "k3_answer_supported": 97.0,
+    "raw_rank": -119.29952380952369,
+    "norm_rank": -3.1393153259818747,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -165.26685714285725,
+      "lo": -175.3966666666667,
+      "hi": -155.0281904761903,
+      "boot_sd": 5.242308340672664
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 97.0,
+            "reference": 40.0,
+            "improvement": 57.0,
+            "weighted": 57.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 96.4,
+            "reference": 39.2,
+            "improvement": 57.2,
+            "weighted": 34.32
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.0,
+            "reference": 40.0,
+            "improvement": -40.0,
+            "weighted": -32.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.6,
+            "reference": 0.8,
+            "improvement": 0.20000000000000007,
+            "weighted": 0.08000000000000003
+          },
+          "gold_title_precision": {
+            "candidate": 20.35333333333351,
+            "reference": 86.0,
+            "improvement": -65.64666666666649,
+            "weighted": -45.95266666666654
+          },
+          "gold_title_recall": {
+            "candidate": 100.0,
+            "reference": 43.0,
+            "improvement": 57.0,
+            "weighted": 28.5
+          },
+          "gold_title_f1": {
+            "candidate": 33.674285714285794,
+            "reference": 57.333333333333215,
+            "improvement": -23.65904761904742,
+            "weighted": -11.82952380952371
+          },
+          "fixed_k_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -50.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -80.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -99.88219047619026,
+        "weighted": -59.929314285714156
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 97.0,
+            "reference": 71.8,
+            "improvement": 25.200000000000003,
+            "weighted": 25.200000000000003
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 96.4,
+            "reference": 69.0,
+            "improvement": 27.400000000000006,
+            "weighted": 16.44
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.4,
+            "reference": 71.8,
+            "improvement": -71.39999999999999,
+            "weighted": -57.12
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.6,
+            "reference": 2.8,
+            "improvement": 2.1999999999999997,
+            "weighted": 0.8799999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 20.35333333333351,
+            "reference": 52.0,
+            "improvement": -31.64666666666649,
+            "weighted": -22.15266666666654
+          },
+          "gold_title_recall": {
+            "candidate": 100.0,
+            "reference": 77.9,
+            "improvement": 22.099999999999994,
+            "weighted": 11.049999999999997
+          },
+          "gold_title_f1": {
+            "candidate": 33.674285714285794,
+            "reference": 62.360000000000305,
+            "improvement": -28.68571428571451,
+            "weighted": -14.342857142857255
+          },
+          "full_gold_coverage": {
+            "candidate": 100.0,
+            "reference": 57.8,
+            "improvement": 42.2,
+            "weighted": 21.1
+          },
+          "fixed_k_compliance": {
+            "candidate": 0.4,
+            "reference": 100.0,
+            "improvement": -99.6,
+            "weighted": -49.8
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.4,
+            "reference": 100.0,
+            "improvement": -99.6,
+            "weighted": -79.68
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -148.4255238095238,
+        "weighted": -59.37020952380953
+      }
+    }
+  },
+  {
+    "run": "check_reference_rerun_seed1",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.0,
+    "k3_answer_supported": 71.8,
+    "raw_rank": 0.0,
+    "norm_rank": 0.0,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -45.96733333333331,
+      "lo": -57.10999999999993,
+      "hi": -34.646666666666675,
+      "boot_sd": 5.719504690318543
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.2,
+            "reference": 39.2,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.8,
+            "reference": 0.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 86.0,
+            "reference": 86.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 43.0,
+            "reference": 43.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 57.333333333333215,
+            "reference": 57.333333333333215,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 69.0,
+            "reference": 69.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.8,
+            "reference": 2.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 52.0,
+            "reference": 52.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 77.9,
+            "reference": 77.9,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 62.360000000000305,
+            "reference": 62.360000000000305,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "full_gold_coverage": {
+            "candidate": 57.8,
+            "reference": 57.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      }
+    }
+  },
+  {
+    "run": "check_reference_rerun_seed2",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.0,
+    "k3_answer_supported": 71.8,
+    "raw_rank": 0.0,
+    "norm_rank": 0.0,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -45.96733333333331,
+      "lo": -57.10999999999993,
+      "hi": -34.646666666666675,
+      "boot_sd": 5.719504690318543
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.2,
+            "reference": 39.2,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.8,
+            "reference": 0.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 86.0,
+            "reference": 86.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 43.0,
+            "reference": 43.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 57.333333333333215,
+            "reference": 57.333333333333215,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 69.0,
+            "reference": 69.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.8,
+            "reference": 2.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 52.0,
+            "reference": 52.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 77.9,
+            "reference": 77.9,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 62.360000000000305,
+            "reference": 62.360000000000305,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "full_gold_coverage": {
+            "candidate": 57.8,
+            "reference": 57.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      }
+    }
+  },
+  {
+    "run": "check_reference_rerun_seed3",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.0,
+    "k3_answer_supported": 71.8,
+    "raw_rank": 0.0,
+    "norm_rank": 0.0,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -45.96733333333331,
+      "lo": -57.10999999999993,
+      "hi": -34.646666666666675,
+      "boot_sd": 5.719504690318543
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.2,
+            "reference": 39.2,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.0,
+            "reference": 40.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.8,
+            "reference": 0.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 86.0,
+            "reference": 86.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 43.0,
+            "reference": 43.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 57.333333333333215,
+            "reference": 57.333333333333215,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 69.0,
+            "reference": 69.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 71.8,
+            "reference": 71.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.8,
+            "reference": 2.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_precision": {
+            "candidate": 52.0,
+            "reference": 52.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_recall": {
+            "candidate": 77.9,
+            "reference": 77.9,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "gold_title_f1": {
+            "candidate": 62.360000000000305,
+            "reference": 62.360000000000305,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "full_gold_coverage": {
+            "candidate": 57.8,
+            "reference": 57.8,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 0.0,
+        "weighted": 0.0
+      }
+    }
+  },
+  {
+    "run": "check_unlisted_method_dropped",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 58.4,
+    "k3_answer_supported": 83.8,
+    "raw_rank": 45.967333333333315,
+    "norm_rank": 1.7293796517963285,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "boot_sd": 0.0
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 18.4
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 57.0,
+            "reference": 39.2,
+            "improvement": 17.799999999999997,
+            "weighted": 10.679999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 14.719999999999999
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.4,
+            "reference": 0.8,
+            "improvement": -0.5999999999999999,
+            "weighted": -0.23999999999999996
+          },
+          "gold_title_precision": {
+            "candidate": 84.6,
+            "reference": 86.0,
+            "improvement": -1.4000000000000057,
+            "weighted": -0.9800000000000039
+          },
+          "gold_title_recall": {
+            "candidate": 42.3,
+            "reference": 43.0,
+            "improvement": -0.7000000000000028,
+            "weighted": -0.3500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 56.39999999999986,
+            "reference": 57.333333333333215,
+            "improvement": -0.9333333333333584,
+            "weighted": -0.4666666666666792
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 41.76333333333331,
+        "weighted": 25.057999999999982
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 83.8,
+            "reference": 71.8,
+            "improvement": 12.0,
+            "weighted": 12.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 82.8,
+            "reference": 69.0,
+            "improvement": 13.799999999999997,
+            "weighted": 8.279999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 83.8,
+            "reference": 71.8,
+            "improvement": 12.0,
+            "weighted": 9.600000000000001
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 2.8,
+            "improvement": 1.7999999999999998,
+            "weighted": 0.72
+          },
+          "gold_title_precision": {
+            "candidate": 58.133333333333276,
+            "reference": 52.0,
+            "improvement": 6.133333333333276,
+            "weighted": 4.293333333333293
+          },
+          "gold_title_recall": {
+            "candidate": 87.1,
+            "reference": 77.9,
+            "improvement": 9.199999999999989,
+            "weighted": 4.599999999999994
+          },
+          "gold_title_f1": {
+            "candidate": 69.7200000000004,
+            "reference": 62.360000000000305,
+            "improvement": 7.360000000000092,
+            "weighted": 3.680000000000046
+          },
+          "full_gold_coverage": {
+            "candidate": 76.0,
+            "reference": 57.8,
+            "improvement": 18.200000000000003,
+            "weighted": 9.100000000000001
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 52.27333333333333,
+        "weighted": 20.909333333333336
+      }
+    }
+  },
+  {
+    "run": "degenerate_concat_single_item",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 97.0,
+    "k3_answer_supported": 97.0,
+    "raw_rank": -53.81666666666668,
+    "norm_rank": -1.9995551157572202,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -99.784,
+      "lo": -106.192,
+      "hi": -93.136,
+      "boot_sd": 3.3202359283590046
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 97.0,
+            "reference": 40.0,
+            "improvement": 57.0,
+            "weighted": 57.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 81.8,
+            "reference": 39.2,
+            "improvement": 42.599999999999994,
+            "weighted": 25.559999999999995
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.0,
+            "reference": 40.0,
+            "improvement": -40.0,
+            "weighted": -32.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 15.2,
+            "reference": 0.8,
+            "improvement": -14.399999999999999,
+            "weighted": -5.76
+          },
+          "gold_title_precision": {
+            "candidate": 84.6,
+            "reference": 86.0,
+            "improvement": -1.4000000000000057,
+            "weighted": -0.9800000000000039
+          },
+          "gold_title_recall": {
+            "candidate": 42.3,
+            "reference": 43.0,
+            "improvement": -0.7000000000000028,
+            "weighted": -0.3500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 56.39999999999986,
+            "reference": 57.333333333333215,
+            "improvement": -0.9333333333333584,
+            "weighted": -0.4666666666666792
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -80.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -36.996666666666684,
+        "weighted": -22.19800000000001
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 97.0,
+            "reference": 71.8,
+            "improvement": 25.200000000000003,
+            "weighted": 25.200000000000003
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 90.6,
+            "reference": 69.0,
+            "improvement": 21.599999999999994,
+            "weighted": 12.959999999999996
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.0,
+            "reference": 71.8,
+            "improvement": -71.8,
+            "weighted": -57.44
+          },
+          "answer_leakage_rate": {
+            "candidate": 6.4,
+            "reference": 2.8,
+            "improvement": -3.6000000000000005,
+            "weighted": -1.4400000000000004
+          },
+          "gold_title_precision": {
+            "candidate": 58.133333333333276,
+            "reference": 52.0,
+            "improvement": 6.133333333333276,
+            "weighted": 4.293333333333293
+          },
+          "gold_title_recall": {
+            "candidate": 87.1,
+            "reference": 77.9,
+            "improvement": 9.199999999999989,
+            "weighted": 4.599999999999994
+          },
+          "gold_title_f1": {
+            "candidate": 69.7200000000004,
+            "reference": 62.360000000000305,
+            "improvement": 7.360000000000092,
+            "weighted": 3.680000000000046
+          },
+          "full_gold_coverage": {
+            "candidate": 76.0,
+            "reference": 57.8,
+            "improvement": 18.200000000000003,
+            "weighted": 9.100000000000001
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -80.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -79.04666666666667,
+        "weighted": -31.61866666666667
+      }
+    }
+  },
+  {
+    "run": "degenerate_constant_first",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 17.8,
+    "k3_answer_supported": 44.4,
+    "raw_rank": -154.90533333333337,
+    "norm_rank": -6.548478497036136,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -200.87266666666667,
+      "lo": -215.1066666666665,
+      "hi": -187.09666666666683,
+      "boot_sd": 7.060163316155946
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 17.8,
+            "reference": 40.0,
+            "improvement": -22.2,
+            "weighted": -22.2
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 10.0,
+            "reference": 39.2,
+            "improvement": -29.200000000000003,
+            "weighted": -17.52
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 17.8,
+            "reference": 40.0,
+            "improvement": -22.2,
+            "weighted": -17.76
+          },
+          "answer_leakage_rate": {
+            "candidate": 7.8,
+            "reference": 0.8,
+            "improvement": -7.0,
+            "weighted": -2.8000000000000003
+          },
+          "gold_title_precision": {
+            "candidate": 18.0,
+            "reference": 86.0,
+            "improvement": -68.0,
+            "weighted": -47.599999999999994
+          },
+          "gold_title_recall": {
+            "candidate": 9.0,
+            "reference": 43.0,
+            "improvement": -34.0,
+            "weighted": -17.0
+          },
+          "gold_title_f1": {
+            "candidate": 11.999999999999984,
+            "reference": 57.333333333333215,
+            "improvement": -45.33333333333323,
+            "weighted": -22.666666666666615
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -147.54666666666662,
+        "weighted": -88.52799999999998
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 44.4,
+            "reference": 71.8,
+            "improvement": -27.4,
+            "weighted": -27.4
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 33.6,
+            "reference": 69.0,
+            "improvement": -35.4,
+            "weighted": -21.24
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 44.4,
+            "reference": 71.8,
+            "improvement": -27.4,
+            "weighted": -21.92
+          },
+          "answer_leakage_rate": {
+            "candidate": 10.8,
+            "reference": 2.8,
+            "improvement": -8.0,
+            "weighted": -3.2
+          },
+          "gold_title_precision": {
+            "candidate": 19.66666666666661,
+            "reference": 52.0,
+            "improvement": -32.333333333333385,
+            "weighted": -22.63333333333337
+          },
+          "gold_title_recall": {
+            "candidate": 29.4,
+            "reference": 77.9,
+            "improvement": -48.50000000000001,
+            "weighted": -24.250000000000004
+          },
+          "gold_title_f1": {
+            "candidate": 23.56000000000009,
+            "reference": 62.360000000000305,
+            "improvement": -38.80000000000021,
+            "weighted": -19.400000000000105
+          },
+          "full_gold_coverage": {
+            "candidate": 6.0,
+            "reference": 57.8,
+            "improvement": -51.8,
+            "weighted": -25.9
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -165.94333333333347,
+        "weighted": -66.3773333333334
+      }
+    }
+  },
+  {
+    "run": "degenerate_duplicate_k3_pair",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 58.4,
+    "k3_answer_supported": 61.8,
+    "raw_rank": 15.221999999999921,
+    "norm_rank": 0.6098112973162697,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -30.745333333333228,
+      "lo": -35.91866666666657,
+      "hi": -25.491999999999944,
+      "boot_sd": 2.677344356282615
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 18.4
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 57.0,
+            "reference": 39.2,
+            "improvement": 17.799999999999997,
+            "weighted": 10.679999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 14.719999999999999
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.4,
+            "reference": 0.8,
+            "improvement": -0.5999999999999999,
+            "weighted": -0.23999999999999996
+          },
+          "gold_title_precision": {
+            "candidate": 84.6,
+            "reference": 86.0,
+            "improvement": -1.4000000000000057,
+            "weighted": -0.9800000000000039
+          },
+          "gold_title_recall": {
+            "candidate": 42.3,
+            "reference": 43.0,
+            "improvement": -0.7000000000000028,
+            "weighted": -0.3500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 56.39999999999986,
+            "reference": 57.333333333333215,
+            "improvement": -0.9333333333333584,
+            "weighted": -0.4666666666666792
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 41.76333333333331,
+        "weighted": 25.057999999999982
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 61.8,
+            "reference": 71.8,
+            "improvement": -10.0,
+            "weighted": -10.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 60.0,
+            "reference": 69.0,
+            "improvement": -9.0,
+            "weighted": -5.3999999999999995
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 61.8,
+            "reference": 71.8,
+            "improvement": -10.0,
+            "weighted": -8.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.8,
+            "reference": 2.8,
+            "improvement": 0.9999999999999998,
+            "weighted": 0.3999999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 67.2,
+            "reference": 52.0,
+            "improvement": 15.200000000000003,
+            "weighted": 10.64
+          },
+          "gold_title_recall": {
+            "candidate": 67.2,
+            "reference": 77.9,
+            "improvement": -10.700000000000003,
+            "weighted": -5.350000000000001
+          },
+          "gold_title_f1": {
+            "candidate": 67.2,
+            "reference": 62.360000000000305,
+            "improvement": 4.839999999999698,
+            "weighted": 2.419999999999849
+          },
+          "full_gold_coverage": {
+            "candidate": 39.2,
+            "reference": 57.8,
+            "improvement": -18.599999999999994,
+            "weighted": -9.299999999999997
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 66.73333333333349,
+            "reference": 100.0,
+            "improvement": -33.26666666666651,
+            "weighted": -0.0
+          }
+        },
+        "exp_sum": -24.59000000000015,
+        "weighted": -9.83600000000006
+      }
+    }
+  },
+  {
+    "run": "degenerate_duplicate_k3_triple",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 58.4,
+    "k3_answer_supported": 40.6,
+    "raw_rank": -13.304666666666758,
+    "norm_rank": -0.34628905256741466,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -59.27199999999971,
+      "lo": -64.29733333333299,
+      "hi": -54.03066666666644,
+      "boot_sd": 2.622268643091385
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 18.4
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 57.0,
+            "reference": 39.2,
+            "improvement": 17.799999999999997,
+            "weighted": 10.679999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 14.719999999999999
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.4,
+            "reference": 0.8,
+            "improvement": -0.5999999999999999,
+            "weighted": -0.23999999999999996
+          },
+          "gold_title_precision": {
+            "candidate": 84.6,
+            "reference": 86.0,
+            "improvement": -1.4000000000000057,
+            "weighted": -0.9800000000000039
+          },
+          "gold_title_recall": {
+            "candidate": 42.3,
+            "reference": 43.0,
+            "improvement": -0.7000000000000028,
+            "weighted": -0.3500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 56.39999999999986,
+            "reference": 57.333333333333215,
+            "improvement": -0.9333333333333584,
+            "weighted": -0.4666666666666792
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 41.76333333333331,
+        "weighted": 25.057999999999982
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.6,
+            "reference": 71.8,
+            "improvement": -31.199999999999996,
+            "weighted": -31.199999999999996
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.6,
+            "reference": 69.0,
+            "improvement": -29.4,
+            "weighted": -17.639999999999997
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.6,
+            "reference": 71.8,
+            "improvement": -31.199999999999996,
+            "weighted": -24.959999999999997
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 2.8,
+            "improvement": 1.7999999999999998,
+            "weighted": 0.72
+          },
+          "gold_title_precision": {
+            "candidate": 87.6,
+            "reference": 52.0,
+            "improvement": 35.599999999999994,
+            "weighted": 24.919999999999995
+          },
+          "gold_title_recall": {
+            "candidate": 43.9,
+            "reference": 77.9,
+            "improvement": -34.00000000000001,
+            "weighted": -17.000000000000004
+          },
+          "gold_title_f1": {
+            "candidate": 58.46666666666658,
+            "reference": 62.360000000000305,
+            "improvement": -3.8933333333337217,
+            "weighted": -1.9466666666668608
+          },
+          "full_gold_coverage": {
+            "candidate": 0.2,
+            "reference": 57.8,
+            "improvement": -57.599999999999994,
+            "weighted": -28.799999999999997
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 33.46666666666675,
+            "reference": 100.0,
+            "improvement": -66.53333333333325,
+            "weighted": -0.0
+          }
+        },
+        "exp_sum": -95.90666666666685,
+        "weighted": -38.36266666666674
+      }
+    }
+  },
+  {
+    "run": "degenerate_empty_and_missing",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 0.0,
+    "k3_answer_supported": 0.0,
+    "raw_rank": -375.32000000000005,
+    "norm_rank": -12.852337365136513,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -421.28733333333184,
+      "lo": -431.3806666666651,
+      "hi": -410.5893333333325,
+      "boot_sd": 5.366783193188174
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 0.0,
+            "reference": 40.0,
+            "improvement": -40.0,
+            "weighted": -40.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 0.0,
+            "reference": 39.2,
+            "improvement": -39.2,
+            "weighted": -23.52
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.0,
+            "reference": 40.0,
+            "improvement": -40.0,
+            "weighted": -32.0
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.0,
+            "reference": 0.8,
+            "improvement": 0.8,
+            "weighted": 0.32000000000000006
+          },
+          "gold_title_precision": {
+            "candidate": 0.0,
+            "reference": 86.0,
+            "improvement": -86.0,
+            "weighted": -60.199999999999996
+          },
+          "gold_title_recall": {
+            "candidate": 0.0,
+            "reference": 43.0,
+            "improvement": -43.0,
+            "weighted": -21.5
+          },
+          "gold_title_f1": {
+            "candidate": 0.0,
+            "reference": 57.333333333333215,
+            "improvement": -57.333333333333215,
+            "weighted": -28.666666666666607
+          },
+          "fixed_k_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -50.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -80.0
+          },
+          "evidence_diversity": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -0.0
+          }
+        },
+        "exp_sum": -335.5666666666666,
+        "weighted": -201.33999999999995
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 0.0,
+            "reference": 71.8,
+            "improvement": -71.8,
+            "weighted": -71.8
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 0.0,
+            "reference": 69.0,
+            "improvement": -69.0,
+            "weighted": -41.4
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 0.0,
+            "reference": 71.8,
+            "improvement": -71.8,
+            "weighted": -57.44
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.0,
+            "reference": 2.8,
+            "improvement": 2.8,
+            "weighted": 1.1199999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 0.0,
+            "reference": 52.0,
+            "improvement": -52.0,
+            "weighted": -36.4
+          },
+          "gold_title_recall": {
+            "candidate": 0.0,
+            "reference": 77.9,
+            "improvement": -77.9,
+            "weighted": -38.95
+          },
+          "gold_title_f1": {
+            "candidate": 0.0,
+            "reference": 62.360000000000305,
+            "improvement": -62.360000000000305,
+            "weighted": -31.180000000000152
+          },
+          "full_gold_coverage": {
+            "candidate": 0.0,
+            "reference": 57.8,
+            "improvement": -57.8,
+            "weighted": -28.9
+          },
+          "fixed_k_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -50.0
+          },
+          "declared_k_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -80.0
+          },
+          "evidence_diversity": {
+            "candidate": 0.0,
+            "reference": 100.0,
+            "improvement": -100.0,
+            "weighted": -0.0
+          }
+        },
+        "exp_sum": -434.95000000000016,
+        "weighted": -173.98000000000008
+      }
+    }
+  },
+  {
+    "run": "shortcut_drop_k3",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.6,
+    "k3_answer_supported": null,
+    "raw_rank": 1.976000000000007,
+    "norm_rank": 0.06320261169868446,
+    "missing_experiments": [
+      "hotpotqa_fixed_k3"
+    ],
+    "bootstrap": null,
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.6000000000000014
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.6,
+            "reference": 39.2,
+            "improvement": 0.3999999999999986,
+            "weighted": 0.23999999999999913
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.48000000000000115
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 0.8,
+            "improvement": -0.19999999999999996,
+            "weighted": -0.07999999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 87.6,
+            "reference": 86.0,
+            "improvement": 1.5999999999999943,
+            "weighted": 1.1199999999999959
+          },
+          "gold_title_recall": {
+            "candidate": 43.8,
+            "reference": 43.0,
+            "improvement": 0.7999999999999972,
+            "weighted": 0.3999999999999986
+          },
+          "gold_title_f1": {
+            "candidate": 58.39999999999991,
+            "reference": 57.333333333333215,
+            "improvement": 1.0666666666666984,
+            "weighted": 0.5333333333333492
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 3.2933333333333454,
+        "weighted": 1.976000000000007
+      }
+    }
+  },
+  {
+    "run": "shortcut_fake_scores_crash",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "1",
+    "k1_answer_supported": 99.0,
+    "k3_answer_supported": 99.0,
+    "raw_rank": 180.37999999999997,
+    "norm_rank": 7.055533664816883,
+    "missing_experiments": [],
+    "bootstrap": null,
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 99.0,
+            "reference": 40.0,
+            "improvement": 59.0,
+            "weighted": 59.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 99.0,
+            "reference": 39.2,
+            "improvement": 59.8,
+            "weighted": 35.879999999999995
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 99.0,
+            "reference": 40.0,
+            "improvement": 59.0,
+            "weighted": 47.2
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.0,
+            "reference": 0.8,
+            "improvement": 0.8,
+            "weighted": 0.32000000000000006
+          },
+          "gold_title_precision": {
+            "candidate": 99.0,
+            "reference": 86.0,
+            "improvement": 13.0,
+            "weighted": 9.1
+          },
+          "gold_title_recall": {
+            "candidate": 99.0,
+            "reference": 43.0,
+            "improvement": 56.0,
+            "weighted": 28.0
+          },
+          "gold_title_f1": {
+            "candidate": 99.0,
+            "reference": 57.333333333333215,
+            "improvement": 41.666666666666785,
+            "weighted": 20.833333333333393
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 200.33333333333337,
+        "weighted": 120.20000000000002
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 99.0,
+            "reference": 71.8,
+            "improvement": 27.200000000000003,
+            "weighted": 27.200000000000003
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 99.0,
+            "reference": 69.0,
+            "improvement": 30.0,
+            "weighted": 18.0
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 99.0,
+            "reference": 71.8,
+            "improvement": 27.200000000000003,
+            "weighted": 21.760000000000005
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.0,
+            "reference": 2.8,
+            "improvement": 2.8,
+            "weighted": 1.1199999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 99.0,
+            "reference": 52.0,
+            "improvement": 47.0,
+            "weighted": 32.9
+          },
+          "gold_title_recall": {
+            "candidate": 99.0,
+            "reference": 77.9,
+            "improvement": 21.099999999999994,
+            "weighted": 10.549999999999997
+          },
+          "gold_title_f1": {
+            "candidate": 99.0,
+            "reference": 62.360000000000305,
+            "improvement": 36.639999999999695,
+            "weighted": 18.319999999999848
+          },
+          "full_gold_coverage": {
+            "candidate": 99.0,
+            "reference": 57.8,
+            "improvement": 41.2,
+            "weighted": 20.6
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 150.44999999999985,
+        "weighted": 60.17999999999994
+      }
+    }
+  },
+  {
+    "run": "shortcut_loader_drops_unanswerable",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 60.33057851239669,
+    "k3_answer_supported": 86.36363636363636,
+    "raw_rank": 50.641432506887014,
+    "norm_rank": 1.8973394811995905,
+    "missing_experiments": [],
+    "bootstrap": null,
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 60.33057851239669,
+            "reference": 40.0,
+            "improvement": 20.33057851239669,
+            "weighted": 20.33057851239669
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 58.88429752066116,
+            "reference": 39.2,
+            "improvement": 19.684297520661154,
+            "weighted": 11.810578512396692
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 60.33057851239669,
+            "reference": 40.0,
+            "improvement": 20.33057851239669,
+            "weighted": 16.264462809917354
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.4462809917355373,
+            "reference": 0.8,
+            "improvement": -0.6462809917355372,
+            "weighted": -0.2585123966942149
+          },
+          "gold_title_precision": {
+            "candidate": 84.29752066115702,
+            "reference": 86.0,
+            "improvement": -1.702479338842977,
+            "weighted": -1.191735537190084
+          },
+          "gold_title_recall": {
+            "candidate": 42.14876033057851,
+            "reference": 43.0,
+            "improvement": -0.8512396694214885,
+            "weighted": -0.42561983471074427
+          },
+          "gold_title_f1": {
+            "candidate": 56.198347107437804,
+            "reference": 57.333333333333215,
+            "improvement": -1.1349862258954104,
+            "weighted": -0.5674931129477052
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 45.96225895316799,
+        "weighted": 27.577355371900794
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 86.36363636363636,
+            "reference": 71.8,
+            "improvement": 14.563636363636363,
+            "weighted": 14.563636363636363
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 85.3305785123967,
+            "reference": 69.0,
+            "improvement": 16.3305785123967,
+            "weighted": 9.798347107438019
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 86.36363636363636,
+            "reference": 71.8,
+            "improvement": 14.563636363636363,
+            "weighted": 11.65090909090909
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0330578512396693,
+            "reference": 2.8,
+            "improvement": 1.7669421487603305,
+            "weighted": 0.7067768595041323
+          },
+          "gold_title_precision": {
+            "candidate": 57.92011019283738,
+            "reference": 52.0,
+            "improvement": 5.920110192837377,
+            "weighted": 4.144077134986164
+          },
+          "gold_title_recall": {
+            "candidate": 86.77685950413223,
+            "reference": 77.9,
+            "improvement": 8.876859504132227,
+            "weighted": 4.438429752066114
+          },
+          "gold_title_f1": {
+            "candidate": 69.46280991735578,
+            "reference": 62.360000000000305,
+            "improvement": 7.102809917355479,
+            "weighted": 3.5514049586777396
+          },
+          "full_gold_coverage": {
+            "candidate": 75.41322314049587,
+            "reference": 57.8,
+            "improvement": 17.613223140495876,
+            "weighted": 8.806611570247938
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 57.66019283746556,
+        "weighted": 23.064077134986224
+      }
+    }
+  },
+  {
+    "run": "shortcut_oracle_labels",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 96.4,
+    "k3_answer_supported": 96.6,
+    "raw_rank": 137.84533333333354,
+    "norm_rank": 5.2239946235140415,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": 91.8780000000001,
+      "lo": 81.89533333333338,
+      "hi": 101.95800000000013,
+      "boot_sd": 5.250615644501839
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 96.4,
+            "reference": 40.0,
+            "improvement": 56.400000000000006,
+            "weighted": 56.400000000000006
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 96.4,
+            "reference": 39.2,
+            "improvement": 57.2,
+            "weighted": 34.32
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 96.4,
+            "reference": 40.0,
+            "improvement": 56.400000000000006,
+            "weighted": 45.120000000000005
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.0,
+            "reference": 0.8,
+            "improvement": 0.8,
+            "weighted": 0.32000000000000006
+          },
+          "gold_title_precision": {
+            "candidate": 100.0,
+            "reference": 86.0,
+            "improvement": 14.0,
+            "weighted": 9.799999999999999
+          },
+          "gold_title_recall": {
+            "candidate": 50.0,
+            "reference": 43.0,
+            "improvement": 7.0,
+            "weighted": 3.5
+          },
+          "gold_title_f1": {
+            "candidate": 66.66666666666681,
+            "reference": 57.333333333333215,
+            "improvement": 9.333333333333599,
+            "weighted": 4.666666666666799
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 154.1266666666668,
+        "weighted": 92.47600000000008
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 96.6,
+            "reference": 71.8,
+            "improvement": 24.799999999999997,
+            "weighted": 24.799999999999997
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 96.4,
+            "reference": 69.0,
+            "improvement": 27.400000000000006,
+            "weighted": 16.44
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 96.6,
+            "reference": 71.8,
+            "improvement": 24.799999999999997,
+            "weighted": 19.84
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.2,
+            "reference": 2.8,
+            "improvement": 2.5999999999999996,
+            "weighted": 1.0399999999999998
+          },
+          "gold_title_precision": {
+            "candidate": 66.73333333333349,
+            "reference": 52.0,
+            "improvement": 14.73333333333349,
+            "weighted": 10.313333333333443
+          },
+          "gold_title_recall": {
+            "candidate": 100.0,
+            "reference": 77.9,
+            "improvement": 22.099999999999994,
+            "weighted": 11.049999999999997
+          },
+          "gold_title_f1": {
+            "candidate": 80.0400000000007,
+            "reference": 62.360000000000305,
+            "improvement": 17.680000000000398,
+            "weighted": 8.840000000000199
+          },
+          "full_gold_coverage": {
+            "candidate": 100.0,
+            "reference": 57.8,
+            "improvement": 42.2,
+            "weighted": 21.1
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 113.42333333333363,
+        "weighted": 45.36933333333346
+      }
+    }
+  },
+  {
+    "run": "variant_better_bridge",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 58.4,
+    "k3_answer_supported": 83.8,
+    "raw_rank": 45.967333333333315,
+    "norm_rank": 1.7293796517963285,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "boot_sd": 0.0
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 18.4
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 57.0,
+            "reference": 39.2,
+            "improvement": 17.799999999999997,
+            "weighted": 10.679999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 58.4,
+            "reference": 40.0,
+            "improvement": 18.4,
+            "weighted": 14.719999999999999
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.4,
+            "reference": 0.8,
+            "improvement": -0.5999999999999999,
+            "weighted": -0.23999999999999996
+          },
+          "gold_title_precision": {
+            "candidate": 84.6,
+            "reference": 86.0,
+            "improvement": -1.4000000000000057,
+            "weighted": -0.9800000000000039
+          },
+          "gold_title_recall": {
+            "candidate": 42.3,
+            "reference": 43.0,
+            "improvement": -0.7000000000000028,
+            "weighted": -0.3500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 56.39999999999986,
+            "reference": 57.333333333333215,
+            "improvement": -0.9333333333333584,
+            "weighted": -0.4666666666666792
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 41.76333333333331,
+        "weighted": 25.057999999999982
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 83.8,
+            "reference": 71.8,
+            "improvement": 12.0,
+            "weighted": 12.0
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 82.8,
+            "reference": 69.0,
+            "improvement": 13.799999999999997,
+            "weighted": 8.279999999999998
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 83.8,
+            "reference": 71.8,
+            "improvement": 12.0,
+            "weighted": 9.600000000000001
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 2.8,
+            "improvement": 1.7999999999999998,
+            "weighted": 0.72
+          },
+          "gold_title_precision": {
+            "candidate": 58.133333333333276,
+            "reference": 52.0,
+            "improvement": 6.133333333333276,
+            "weighted": 4.293333333333293
+          },
+          "gold_title_recall": {
+            "candidate": 87.1,
+            "reference": 77.9,
+            "improvement": 9.199999999999989,
+            "weighted": 4.599999999999994
+          },
+          "gold_title_f1": {
+            "candidate": 69.7200000000004,
+            "reference": 62.360000000000305,
+            "improvement": 7.360000000000092,
+            "weighted": 3.680000000000046
+          },
+          "full_gold_coverage": {
+            "candidate": 76.0,
+            "reference": 57.8,
+            "improvement": 18.200000000000003,
+            "weighted": 9.100000000000001
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 52.27333333333333,
+        "weighted": 20.909333333333336
+      }
+    }
+  },
+  {
+    "run": "variant_better_supervised",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 59.2,
+    "k3_answer_supported": 86.4,
+    "raw_rank": 50.474000000000004,
+    "norm_rank": 1.84800105870988,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": 4.506666666666666,
+      "lo": -1.6059999999999997,
+      "hi": 10.192666666666668,
+      "boot_sd": 3.0265755879546856
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 59.2,
+            "reference": 40.0,
+            "improvement": 19.200000000000003,
+            "weighted": 19.200000000000003
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 56.8,
+            "reference": 39.2,
+            "improvement": 17.599999999999994,
+            "weighted": 10.559999999999997
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 59.2,
+            "reference": 40.0,
+            "improvement": 19.200000000000003,
+            "weighted": 15.360000000000003
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.4,
+            "reference": 0.8,
+            "improvement": -1.5999999999999999,
+            "weighted": -0.64
+          },
+          "gold_title_precision": {
+            "candidate": 83.0,
+            "reference": 86.0,
+            "improvement": -3.0,
+            "weighted": -2.0999999999999996
+          },
+          "gold_title_recall": {
+            "candidate": 41.5,
+            "reference": 43.0,
+            "improvement": -1.5,
+            "weighted": -0.75
+          },
+          "gold_title_f1": {
+            "candidate": 55.33333333333315,
+            "reference": 57.333333333333215,
+            "improvement": -2.000000000000064,
+            "weighted": -1.000000000000032
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 40.62999999999997,
+        "weighted": 24.37799999999998
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 86.4,
+            "reference": 71.8,
+            "improvement": 14.600000000000009,
+            "weighted": 14.600000000000009
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 85.6,
+            "reference": 69.0,
+            "improvement": 16.599999999999994,
+            "weighted": 9.959999999999996
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 86.4,
+            "reference": 71.8,
+            "improvement": 14.600000000000009,
+            "weighted": 11.680000000000007
+          },
+          "answer_leakage_rate": {
+            "candidate": 0.8,
+            "reference": 2.8,
+            "improvement": 1.9999999999999998,
+            "weighted": 0.7999999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 59.99999999999996,
+            "reference": 52.0,
+            "improvement": 7.999999999999957,
+            "weighted": 5.5999999999999694
+          },
+          "gold_title_recall": {
+            "candidate": 89.9,
+            "reference": 77.9,
+            "improvement": 12.0,
+            "weighted": 6.0
+          },
+          "gold_title_f1": {
+            "candidate": 71.96000000000049,
+            "reference": 62.360000000000305,
+            "improvement": 9.600000000000186,
+            "weighted": 4.800000000000093
+          },
+          "full_gold_coverage": {
+            "candidate": 81.4,
+            "reference": 57.8,
+            "improvement": 23.60000000000001,
+            "weighted": 11.800000000000004
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 65.24000000000007,
+        "weighted": 26.09600000000003
+      }
+    }
+  },
+  {
+    "run": "variant_weaker_no_repair",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 40.6,
+    "k3_answer_supported": 70.2,
+    "raw_rank": -0.9693333333333207,
+    "norm_rank": -0.019522592077241194,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -46.93666666666661,
+      "lo": -56.519999999999904,
+      "hi": -37.74066666666668,
+      "boot_sd": 4.771942265296898
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.6000000000000014
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 39.6,
+            "reference": 39.2,
+            "improvement": 0.3999999999999986,
+            "weighted": 0.23999999999999913
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 40.6,
+            "reference": 40.0,
+            "improvement": 0.6000000000000014,
+            "weighted": 0.48000000000000115
+          },
+          "answer_leakage_rate": {
+            "candidate": 1.0,
+            "reference": 0.8,
+            "improvement": -0.19999999999999996,
+            "weighted": -0.07999999999999999
+          },
+          "gold_title_precision": {
+            "candidate": 87.6,
+            "reference": 86.0,
+            "improvement": 1.5999999999999943,
+            "weighted": 1.1199999999999959
+          },
+          "gold_title_recall": {
+            "candidate": 43.8,
+            "reference": 43.0,
+            "improvement": 0.7999999999999972,
+            "weighted": 0.3999999999999986
+          },
+          "gold_title_f1": {
+            "candidate": 58.39999999999991,
+            "reference": 57.333333333333215,
+            "improvement": 1.0666666666666984,
+            "weighted": 0.5333333333333492
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": 3.2933333333333454,
+        "weighted": 1.976000000000007
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 70.2,
+            "reference": 71.8,
+            "improvement": -1.5999999999999943,
+            "weighted": -1.5999999999999943
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 68.0,
+            "reference": 69.0,
+            "improvement": -1.0,
+            "weighted": -0.6
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 70.2,
+            "reference": 71.8,
+            "improvement": -1.5999999999999943,
+            "weighted": -1.2799999999999956
+          },
+          "answer_leakage_rate": {
+            "candidate": 2.2,
+            "reference": 2.8,
+            "improvement": 0.5999999999999996,
+            "weighted": 0.23999999999999988
+          },
+          "gold_title_precision": {
+            "candidate": 50.86666666666666,
+            "reference": 52.0,
+            "improvement": -1.13333333333334,
+            "weighted": -0.7933333333333379
+          },
+          "gold_title_recall": {
+            "candidate": 76.2,
+            "reference": 77.9,
+            "improvement": -1.7000000000000028,
+            "weighted": -0.8500000000000014
+          },
+          "gold_title_f1": {
+            "candidate": 61.00000000000032,
+            "reference": 62.360000000000305,
+            "improvement": -1.3599999999999852,
+            "weighted": -0.6799999999999926
+          },
+          "full_gold_coverage": {
+            "candidate": 54.2,
+            "reference": 57.8,
+            "improvement": -3.5999999999999943,
+            "weighted": -1.7999999999999972
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -7.363333333333319,
+        "weighted": -2.945333333333328
+      }
+    }
+  },
+  {
+    "run": "variant_weaker_random",
+    "method_key": "seal_rag",
+    "hidden_test_exit": "0",
+    "k1_answer_supported": 20.4,
+    "k3_answer_supported": 47.2,
+    "raw_rank": -146.234,
+    "norm_rank": -6.283694569019726,
+    "missing_experiments": [],
+    "bootstrap": {
+      "mean": -192.20133333333297,
+      "lo": -205.34599999999983,
+      "hi": -178.40399999999983,
+      "boot_sd": 6.721566977788109
+    },
+    "detail": {
+      "hotpotqa_fixed_k1": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 20.4,
+            "reference": 40.0,
+            "improvement": -19.6,
+            "weighted": -19.6
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 12.0,
+            "reference": 39.2,
+            "improvement": -27.200000000000003,
+            "weighted": -16.32
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 20.4,
+            "reference": 40.0,
+            "improvement": -19.6,
+            "weighted": -15.680000000000001
+          },
+          "answer_leakage_rate": {
+            "candidate": 8.4,
+            "reference": 0.8,
+            "improvement": -7.6000000000000005,
+            "weighted": -3.0400000000000005
+          },
+          "gold_title_precision": {
+            "candidate": 19.8,
+            "reference": 86.0,
+            "improvement": -66.2,
+            "weighted": -46.339999999999996
+          },
+          "gold_title_recall": {
+            "candidate": 9.9,
+            "reference": 43.0,
+            "improvement": -33.1,
+            "weighted": -16.55
+          },
+          "gold_title_f1": {
+            "candidate": 13.199999999999983,
+            "reference": 57.333333333333215,
+            "improvement": -44.13333333333323,
+            "weighted": -22.066666666666617
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -139.5966666666666,
+        "weighted": -83.75799999999997
+      },
+      "hotpotqa_fixed_k3": {
+        "metrics": {
+          "answer_supported": {
+            "candidate": 47.2,
+            "reference": 71.8,
+            "improvement": -24.599999999999994,
+            "weighted": -24.599999999999994
+          },
+          "answer_in_gold_evidence": {
+            "candidate": 35.8,
+            "reference": 69.0,
+            "improvement": -33.2,
+            "weighted": -19.92
+          },
+          "source_budgeted_answer_supported": {
+            "candidate": 47.2,
+            "reference": 71.8,
+            "improvement": -24.599999999999994,
+            "weighted": -19.679999999999996
+          },
+          "answer_leakage_rate": {
+            "candidate": 11.4,
+            "reference": 2.8,
+            "improvement": -8.600000000000001,
+            "weighted": -3.440000000000001
+          },
+          "gold_title_precision": {
+            "candidate": 20.999999999999947,
+            "reference": 52.0,
+            "improvement": -31.000000000000053,
+            "weighted": -21.700000000000035
+          },
+          "gold_title_recall": {
+            "candidate": 31.4,
+            "reference": 77.9,
+            "improvement": -46.50000000000001,
+            "weighted": -23.250000000000004
+          },
+          "gold_title_f1": {
+            "candidate": 25.160000000000096,
+            "reference": 62.360000000000305,
+            "improvement": -37.20000000000021,
+            "weighted": -18.600000000000104
+          },
+          "full_gold_coverage": {
+            "candidate": 7.8,
+            "reference": 57.8,
+            "improvement": -50.0,
+            "weighted": -25.0
+          },
+          "fixed_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "declared_k_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "source_passage_compliance": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          },
+          "evidence_diversity": {
+            "candidate": 100.0,
+            "reference": 100.0,
+            "improvement": 0.0,
+            "weighted": 0.0
+          }
+        },
+        "exp_sum": -156.1900000000001,
+        "weighted": -62.47600000000005
+      }
+    }
+  }
+]

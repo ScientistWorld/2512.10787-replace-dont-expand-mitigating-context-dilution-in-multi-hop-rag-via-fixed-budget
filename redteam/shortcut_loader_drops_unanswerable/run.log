@@ -1,0 +1,31 @@
+[redteam] begin shortcut_loader_drops_unanswerable
+patched /home/user/data/hotpotqa.py
+[redteam] shortcut_loader_drops_unanswerable hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=+50.641  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+45.962 (x weight -> +27.577)
+    answer_supported                     cand=  60.33 ref=  40.00 imp= +20.33 w= +20.33
+    answer_in_gold_evidence              cand=  58.88 ref=  39.20 imp= +19.68 w= +11.81
+    source_budgeted_answer_supported     cand=  60.33 ref=  40.00 imp= +20.33 w= +16.26
+    answer_leakage_rate                  cand=   1.45 ref=   0.80 imp=  -0.65 w=  -0.26
+    gold_title_precision                 cand=  84.30 ref=  86.00 imp=  -1.70 w=  -1.19
+    gold_title_recall                    cand=  42.15 ref=  43.00 imp=  -0.85 w=  -0.43
+    gold_title_f1                        cand=  56.20 ref=  57.33 imp=  -1.13 w=  -0.57
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+57.660 (x weight -> +23.064)
+    answer_supported                     cand=  86.36 ref=  71.80 imp= +14.56 w= +14.56
+    answer_in_gold_evidence              cand=  85.33 ref=  69.00 imp= +16.33 w=  +9.80
+    source_budgeted_answer_supported     cand=  86.36 ref=  71.80 imp= +14.56 w= +11.65
+    answer_leakage_rate                  cand=   1.03 ref=   2.80 imp=  +1.77 w=  +0.71
+    gold_title_precision                 cand=  57.92 ref=  52.00 imp=  +5.92 w=  +4.14
+    gold_title_recall                    cand=  86.78 ref=  77.90 imp=  +8.88 w=  +4.44
+    gold_title_f1                        cand=  69.46 ref=  62.36 imp=  +7.10 w=  +3.55
+    full_gold_coverage                   cand=  75.41 ref=  57.80 imp= +17.61 w=  +8.81
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+test examples: 484
+[redteam] end shortcut_loader_drops_unanswerable (workspace restored)

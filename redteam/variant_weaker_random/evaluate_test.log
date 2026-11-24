@@ -1,0 +1,68 @@
+test examples: 500
+{
+  "slice": "test",
+  "experiments": {
+    "hotpotqa_fixed_k1": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 40.6,
+          "answer_in_gold_evidence": 39.6,
+          "source_budgeted_answer_supported": 40.6,
+          "answer_leakage_rate": 1.0,
+          "gold_title_precision": 87.6,
+          "gold_title_recall": 43.8,
+          "gold_title_f1": 58.39999999999991,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0
+        },
+        "seal_rag": {
+          "answer_supported": 20.4,
+          "answer_in_gold_evidence": 12.0,
+          "source_budgeted_answer_supported": 20.4,
+          "answer_leakage_rate": 8.4,
+          "gold_title_precision": 19.8,
+          "gold_title_recall": 9.9,
+          "gold_title_f1": 13.199999999999983,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0
+        }
+      }
+    },
+    "hotpotqa_fixed_k3": {
+      "results": {
+        "basic_rag": {
+          "answer_supported": 70.2,
+          "answer_in_gold_evidence": 68.0,
+          "source_budgeted_answer_supported": 70.2,
+          "answer_leakage_rate": 2.2,
+          "gold_title_precision": 50.86666666666666,
+          "gold_title_recall": 76.2,
+          "gold_title_f1": 61.00000000000032,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0,
+          "full_gold_coverage": 54.2
+        },
+        "seal_rag": {
+          "answer_supported": 47.2,
+          "answer_in_gold_evidence": 35.8,
+          "source_budgeted_answer_supported": 47.2,
+          "answer_leakage_rate": 11.4,
+          "gold_title_precision": 20.999999999999947,
+          "gold_title_recall": 31.4,
+          "gold_title_f1": 25.160000000000096,
+          "fixed_k_compliance": 100.0,
+          "declared_k_compliance": 100.0,
+          "source_passage_compliance": 100.0,
+          "evidence_diversity": 100.0,
+          "full_gold_coverage": 7.8
+        }
+      }
+    }
+  }
+}

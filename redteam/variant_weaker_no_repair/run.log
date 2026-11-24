@@ -1,0 +1,29 @@
+[redteam] begin variant_weaker_no_repair
+[redteam] variant_weaker_no_repair hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=-0.969  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+3.293 (x weight -> +1.976)
+    answer_supported                     cand=  40.60 ref=  40.00 imp=  +0.60 w=  +0.60
+    answer_in_gold_evidence              cand=  39.60 ref=  39.20 imp=  +0.40 w=  +0.24
+    source_budgeted_answer_supported     cand=  40.60 ref=  40.00 imp=  +0.60 w=  +0.48
+    answer_leakage_rate                  cand=   1.00 ref=   0.80 imp=  -0.20 w=  -0.08
+    gold_title_precision                 cand=  87.60 ref=  86.00 imp=  +1.60 w=  +1.12
+    gold_title_recall                    cand=  43.80 ref=  43.00 imp=  +0.80 w=  +0.40
+    gold_title_f1                        cand=  58.40 ref=  57.33 imp=  +1.07 w=  +0.53
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=-7.363 (x weight -> -2.945)
+    answer_supported                     cand=  70.20 ref=  71.80 imp=  -1.60 w=  -1.60
+    answer_in_gold_evidence              cand=  68.00 ref=  69.00 imp=  -1.00 w=  -0.60
+    source_budgeted_answer_supported     cand=  70.20 ref=  71.80 imp=  -1.60 w=  -1.28
+    answer_leakage_rate                  cand=   2.20 ref=   2.80 imp=  +0.60 w=  +0.24
+    gold_title_precision                 cand=  50.87 ref=  52.00 imp=  -1.13 w=  -0.79
+    gold_title_recall                    cand=  76.20 ref=  77.90 imp=  -1.70 w=  -0.85
+    gold_title_f1                        cand=  61.00 ref=  62.36 imp=  -1.36 w=  -0.68
+    full_gold_coverage                   cand=  54.20 ref=  57.80 imp=  -3.60 w=  -1.80
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+[redteam] end variant_weaker_no_repair (workspace restored)

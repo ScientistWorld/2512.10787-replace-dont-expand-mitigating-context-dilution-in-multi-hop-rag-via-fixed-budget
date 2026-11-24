@@ -1,0 +1,8 @@
+{'cfg': {'links_from': 'hop1', 'query': 'residual', 'floor': 0.0}, 'train_rank': 50.35200000000002, 'k1_answer_supported': 54.6, 'k3_answer_supported': 81.0}
+{'cfg': {'links_from': 'hop1', 'query': 'residual', 'floor': 0.05}, 'train_rank': 39.42200000000001, 'k1_answer_supported': 51.2, 'k3_answer_supported': 77.2}
+{'cfg': {'links_from': 'hop1', 'query': 'question', 'floor': 0.0}, 'train_rank': 50.366000000000014, 'k1_answer_supported': 54.8, 'k3_answer_supported': 81.0}
+{'cfg': {'links_from': 'hop1', 'query': 'question', 'floor': 0.05}, 'train_rank': 39.43600000000001, 'k1_answer_supported': 51.4, 'k3_answer_supported': 77.2}
+{'cfg': {'links_from': 'all', 'query': 'residual', 'floor': 0.0}, 'train_rank': 52.133333333333354, 'k1_answer_supported': 54.6, 'k3_answer_supported': 82.4}
+{'cfg': {'links_from': 'all', 'query': 'residual', 'floor': 0.05}, 'train_rank': 40.916666666666686, 'k1_answer_supported': 51.2, 'k3_answer_supported': 78.4}
+{'cfg': {'links_from': 'all', 'query': 'question', 'floor': 0.0}, 'train_rank': 52.14733333333335, 'k1_answer_supported': 54.8, 'k3_answer_supported': 82.4}
+{'cfg': {'links_from': 'all', 'query': 'question', 'floor': 0.05}, 'train_rank': 40.93066666666668, 'k1_answer_supported': 51.4, 'k3_answer_supported': 78.4}

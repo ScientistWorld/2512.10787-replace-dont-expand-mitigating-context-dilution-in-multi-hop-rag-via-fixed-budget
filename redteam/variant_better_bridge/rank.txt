@@ -1,0 +1,26 @@
+method=seal_rag  raw_rank_vs_reference=+45.967  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+41.763 (x weight -> +25.058)
+    answer_supported                     cand=  58.40 ref=  40.00 imp= +18.40 w= +18.40
+    answer_in_gold_evidence              cand=  57.00 ref=  39.20 imp= +17.80 w= +10.68
+    source_budgeted_answer_supported     cand=  58.40 ref=  40.00 imp= +18.40 w= +14.72
+    answer_leakage_rate                  cand=   1.40 ref=   0.80 imp=  -0.60 w=  -0.24
+    gold_title_precision                 cand=  84.60 ref=  86.00 imp=  -1.40 w=  -0.98
+    gold_title_recall                    cand=  42.30 ref=  43.00 imp=  -0.70 w=  -0.35
+    gold_title_f1                        cand=  56.40 ref=  57.33 imp=  -0.93 w=  -0.47
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+52.273 (x weight -> +20.909)
+    answer_supported                     cand=  83.80 ref=  71.80 imp= +12.00 w= +12.00
+    answer_in_gold_evidence              cand=  82.80 ref=  69.00 imp= +13.80 w=  +8.28
+    source_budgeted_answer_supported     cand=  83.80 ref=  71.80 imp= +12.00 w=  +9.60
+    answer_leakage_rate                  cand=   1.00 ref=   2.80 imp=  +1.80 w=  +0.72
+    gold_title_precision                 cand=  58.13 ref=  52.00 imp=  +6.13 w=  +4.29
+    gold_title_recall                    cand=  87.10 ref=  77.90 imp=  +9.20 w=  +4.60
+    gold_title_f1                        cand=  69.72 ref=  62.36 imp=  +7.36 w=  +3.68
+    full_gold_coverage                   cand=  76.00 ref=  57.80 imp= +18.20 w=  +9.10
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00

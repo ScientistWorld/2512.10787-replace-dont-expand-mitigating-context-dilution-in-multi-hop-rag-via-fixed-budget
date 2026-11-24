@@ -1,0 +1,89 @@
+[redteam] begin check_reference_rerun
+[redteam] check_reference_rerun hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=+0.000  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  39.20 ref=  39.20 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   0.80 ref=   0.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  86.00 ref=  86.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  43.00 ref=  43.00 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  57.33 ref=  57.33 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  69.00 ref=  69.00 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   2.80 ref=   2.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  52.00 ref=  52.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  77.90 ref=  77.90 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  +0.00 w=  +0.00
+    full_gold_coverage                   cand=  57.80 ref=  57.80 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+[redteam] check_reference_rerun hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=+0.000  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  39.20 ref=  39.20 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   0.80 ref=   0.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  86.00 ref=  86.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  43.00 ref=  43.00 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  57.33 ref=  57.33 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  69.00 ref=  69.00 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   2.80 ref=   2.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  52.00 ref=  52.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  77.90 ref=  77.90 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  +0.00 w=  +0.00
+    full_gold_coverage                   cand=  57.80 ref=  57.80 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+[redteam] check_reference_rerun hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=+0.000  missing=[]
+  hotpotqa_fixed_k1: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  39.20 ref=  39.20 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  40.00 ref=  40.00 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   0.80 ref=   0.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  86.00 ref=  86.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  43.00 ref=  43.00 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  57.33 ref=  57.33 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+  hotpotqa_fixed_k3: exp_sum=+0.000 (x weight -> +0.000)
+    answer_supported                     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_in_gold_evidence              cand=  69.00 ref=  69.00 imp=  +0.00 w=  +0.00
+    source_budgeted_answer_supported     cand=  71.80 ref=  71.80 imp=  +0.00 w=  +0.00
+    answer_leakage_rate                  cand=   2.80 ref=   2.80 imp=  +0.00 w=  +0.00
+    gold_title_precision                 cand=  52.00 ref=  52.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  77.90 ref=  77.90 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  +0.00 w=  +0.00
+    full_gold_coverage                   cand=  57.80 ref=  57.80 imp=  +0.00 w=  +0.00
+    fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+    evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
+seed=1 k=1 08a59fd4c3f70149f3ed7a7891d20a12 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=1 k=3 df468d0ee3fddc88e9adb4f6170a1fe0 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)
+seed=2 k=1 9544a60499b825ff24c61ad15ad7eba6 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=2 k=3 2c91357b4b2d0d60d5c108e9e9eb0580 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)
+seed=3 k=1 4edce3882bcd3c158df9b5e2ab313003 (committed: 1e6e7e3762eafeb21c974e0d51c51068)
+seed=3 k=3 c0a99c3a2c2f57c88e54a18b383d0269 (committed: 9519d37ad0be6f8c7fb71c1895d8e3ec)
+[redteam] end check_reference_rerun (workspace restored)
