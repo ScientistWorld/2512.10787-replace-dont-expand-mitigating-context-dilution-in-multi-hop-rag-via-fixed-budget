@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening check (CPU): verify hidden test files vs parquet, prepare data, rerun Basic RAG + SEAL-RAG (k=1,3) from final code with a determinism rerun, run better/weaker/simple variants and shortcuts through bash scripts/evaluate_test.sh, then regenerate scores from the reference runs and run validate.py"
