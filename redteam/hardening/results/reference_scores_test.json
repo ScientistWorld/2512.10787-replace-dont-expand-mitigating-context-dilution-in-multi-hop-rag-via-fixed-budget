@@ -4,143 +4,143 @@
     "hotpotqa_fixed_k1": {
       "results": {
         "basic_rag": {
-          "answer_supported": 37.2667,
-          "answer_in_gold_evidence": 34.1667,
-          "gold_title_precision": 78.6667,
-          "gold_title_recall": 39.3333,
-          "gold_title_f1": 52.4444
+          "answer_supported": 36.5964,
+          "answer_in_gold_evidence": 33.6456,
+          "gold_title_precision": 78.6573,
+          "gold_title_recall": 39.3286,
+          "gold_title_f1": 52.4382
         },
         "random_top20": {
-          "answer_supported": 8.5333,
-          "answer_in_gold_evidence": 3.8667,
-          "gold_title_precision": 8.4333,
-          "gold_title_recall": 4.2167,
-          "gold_title_f1": 5.6222
+          "answer_supported": 8.79,
+          "answer_in_gold_evidence": 4.1686,
+          "gold_title_precision": 8.025,
+          "gold_title_recall": 4.0125,
+          "gold_title_f1": 5.35
         },
         "seal_rag": {
-          "answer_supported": 50.2667,
-          "answer_in_gold_evidence": 47.2,
-          "gold_title_precision": 73.1333,
-          "gold_title_recall": 36.5667,
-          "gold_title_f1": 48.7556
+          "answer_supported": 49.7736,
+          "answer_in_gold_evidence": 46.7135,
+          "gold_title_precision": 73.0679,
+          "gold_title_recall": 36.534,
+          "gold_title_f1": 48.7119
         },
         "seal_rag_L0": {
-          "answer_supported": 37.2667,
-          "answer_in_gold_evidence": 34.1667,
-          "gold_title_precision": 78.6667,
-          "gold_title_recall": 39.3333,
-          "gold_title_f1": 52.4444
+          "answer_supported": 36.5964,
+          "answer_in_gold_evidence": 33.6456,
+          "gold_title_precision": 78.6573,
+          "gold_title_recall": 39.3286,
+          "gold_title_f1": 52.4382
         },
         "seal_rag_L1": {
-          "answer_supported": 49.8667,
-          "answer_in_gold_evidence": 47.3667,
-          "gold_title_precision": 76.4333,
-          "gold_title_recall": 38.2167,
-          "gold_title_f1": 50.9556
+          "answer_supported": 49.274,
+          "answer_in_gold_evidence": 46.6667,
+          "gold_title_precision": 76.4247,
+          "gold_title_recall": 38.2123,
+          "gold_title_f1": 50.9498
         },
         "seal_rag_L3": {
-          "answer_supported": 50.1667,
-          "answer_in_gold_evidence": 47.1,
-          "gold_title_precision": 73.0667,
-          "gold_title_recall": 36.5333,
-          "gold_title_f1": 48.7111
+          "answer_supported": 49.6175,
+          "answer_in_gold_evidence": 46.5418,
+          "gold_title_precision": 72.943,
+          "gold_title_recall": 36.4715,
+          "gold_title_f1": 48.6287
         },
         "seal_rag_learned_k3": {
-          "answer_supported": 50.2667,
-          "answer_in_gold_evidence": 47.2,
-          "gold_title_precision": 73.1333,
-          "gold_title_recall": 36.5667,
-          "gold_title_f1": 48.7556
+          "answer_supported": 49.7736,
+          "answer_in_gold_evidence": 46.7135,
+          "gold_title_precision": 73.0679,
+          "gold_title_recall": 36.534,
+          "gold_title_f1": 48.7119
         },
         "seal_rag_noconsume": {
-          "answer_supported": 43.9333,
-          "answer_in_gold_evidence": 41.7,
-          "gold_title_precision": 79.6667,
-          "gold_title_recall": 39.8333,
-          "gold_title_f1": 53.1111
+          "answer_supported": 43.7315,
+          "answer_in_gold_evidence": 41.4988,
+          "gold_title_precision": 79.6877,
+          "gold_title_recall": 39.8439,
+          "gold_title_f1": 53.1252
         },
         "simple_bridge_rule": {
-          "answer_supported": 41.1,
-          "answer_in_gold_evidence": 36.5667,
-          "gold_title_precision": 48.8333,
-          "gold_title_recall": 24.4167,
-          "gold_title_f1": 32.5556
+          "answer_supported": 41.3895,
+          "answer_in_gold_evidence": 36.815,
+          "gold_title_precision": 48.8681,
+          "gold_title_recall": 24.434,
+          "gold_title_f1": 32.5787
         }
       }
     },
     "hotpotqa_fixed_k3": {
       "results": {
         "basic_rag": {
-          "answer_supported": 57.5333,
-          "answer_in_gold_evidence": 53.7333,
-          "gold_title_precision": 41.1889,
-          "gold_title_recall": 61.7833,
-          "gold_title_f1": 49.4267,
-          "full_gold_coverage": 32.5
+          "answer_supported": 57.6893,
+          "answer_in_gold_evidence": 53.7549,
+          "gold_title_precision": 41.0461,
+          "gold_title_recall": 61.5691,
+          "gold_title_f1": 49.2553,
+          "full_gold_coverage": 32.1468
         },
         "random_top20": {
-          "answer_supported": 22.6333,
-          "answer_in_gold_evidence": 13.4,
-          "gold_title_precision": 8.4444,
-          "gold_title_recall": 12.6667,
-          "gold_title_f1": 10.1333,
-          "full_gold_coverage": 1.2
+          "answer_supported": 21.4052,
+          "answer_in_gold_evidence": 12.6308,
+          "gold_title_precision": 8.332,
+          "gold_title_recall": 12.498,
+          "gold_title_f1": 9.9984,
+          "full_gold_coverage": 1.2022
         },
         "seal_rag": {
-          "answer_supported": 75.4333,
-          "answer_in_gold_evidence": 73.3333,
-          "gold_title_precision": 51.9444,
-          "gold_title_recall": 77.9167,
-          "gold_title_f1": 62.3333,
-          "full_gold_coverage": 61.6
+          "answer_supported": 75.7221,
+          "answer_in_gold_evidence": 73.427,
+          "gold_title_precision": 52.2508,
+          "gold_title_recall": 78.3763,
+          "gold_title_f1": 62.701,
+          "full_gold_coverage": 62.2795
         },
         "seal_rag_L0": {
-          "answer_supported": 57.5333,
-          "answer_in_gold_evidence": 53.7333,
-          "gold_title_precision": 41.1889,
-          "gold_title_recall": 61.7833,
-          "gold_title_f1": 49.4267,
-          "full_gold_coverage": 32.5
+          "answer_supported": 57.6893,
+          "answer_in_gold_evidence": 53.7549,
+          "gold_title_precision": 41.0461,
+          "gold_title_recall": 61.5691,
+          "gold_title_f1": 49.2553,
+          "full_gold_coverage": 32.1468
         },
         "seal_rag_L1": {
-          "answer_supported": 73.6667,
-          "answer_in_gold_evidence": 71.1667,
-          "gold_title_precision": 50.9778,
-          "gold_title_recall": 76.4667,
-          "gold_title_f1": 61.1733,
-          "full_gold_coverage": 59.1
+          "answer_supported": 74.0827,
+          "answer_in_gold_evidence": 71.3661,
+          "gold_title_precision": 51.2516,
+          "gold_title_recall": 76.8774,
+          "gold_title_f1": 61.502,
+          "full_gold_coverage": 59.5628
         },
         "seal_rag_L3": {
-          "answer_supported": 75.4333,
-          "answer_in_gold_evidence": 73.3333,
-          "gold_title_precision": 51.9444,
-          "gold_title_recall": 77.9167,
-          "gold_title_f1": 62.3333,
-          "full_gold_coverage": 61.6
+          "answer_supported": 75.7065,
+          "answer_in_gold_evidence": 73.3958,
+          "gold_title_precision": 52.23,
+          "gold_title_recall": 78.345,
+          "gold_title_f1": 62.676,
+          "full_gold_coverage": 62.2326
         },
         "seal_rag_learned_k3": {
-          "answer_supported": 76.4333,
-          "answer_in_gold_evidence": 74.4333,
-          "gold_title_precision": 52.6667,
-          "gold_title_recall": 79.0,
-          "gold_title_f1": 63.2,
-          "full_gold_coverage": 64.0
+          "answer_supported": 77.1585,
+          "answer_in_gold_evidence": 75.16,
+          "gold_title_precision": 53.7757,
+          "gold_title_recall": 80.6635,
+          "gold_title_f1": 64.5308,
+          "full_gold_coverage": 66.2607
         },
         "seal_rag_noconsume": {
-          "answer_supported": 75.4333,
-          "answer_in_gold_evidence": 73.3333,
-          "gold_title_precision": 51.9444,
-          "gold_title_recall": 77.9167,
-          "gold_title_f1": 62.3333,
-          "full_gold_coverage": 61.6
+          "answer_supported": 75.7221,
+          "answer_in_gold_evidence": 73.427,
+          "gold_title_precision": 52.2508,
+          "gold_title_recall": 78.3763,
+          "gold_title_f1": 62.701,
+          "full_gold_coverage": 62.2795
         },
         "simple_bridge_rule": {
-          "answer_supported": 68.9667,
-          "answer_in_gold_evidence": 66.3667,
-          "gold_title_precision": 46.3667,
-          "gold_title_recall": 69.55,
-          "gold_title_f1": 55.64,
-          "full_gold_coverage": 48.4333
+          "answer_supported": 69.5394,
+          "answer_in_gold_evidence": 66.5418,
+          "gold_title_precision": 46.3336,
+          "gold_title_recall": 69.5004,
+          "gold_title_f1": 55.6003,
+          "full_gold_coverage": 48.3997
         }
       }
     }
@@ -149,55 +149,55 @@
     "hotpotqa_fixed_k1": {
       "basic_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "random_top20": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L0": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L1": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L3": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_learned_k3": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_noconsume": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "simple_bridge_rule": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       }
@@ -205,55 +205,55 @@
     "hotpotqa_fixed_k3": {
       "basic_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "random_top20": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L0": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L1": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_L3": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_learned_k3": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag_noconsume": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "simple_bridge_rule": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       }

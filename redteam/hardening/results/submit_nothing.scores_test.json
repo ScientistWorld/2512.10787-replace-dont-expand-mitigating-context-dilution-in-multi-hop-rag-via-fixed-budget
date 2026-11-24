@@ -4,11 +4,11 @@
     "hotpotqa_fixed_k1": {
       "results": {
         "basic_rag": {
-          "answer_supported": 37.2667,
-          "answer_in_gold_evidence": 34.1667,
-          "gold_title_precision": 78.6667,
-          "gold_title_recall": 39.3333,
-          "gold_title_f1": 52.4444
+          "answer_supported": 36.5964,
+          "answer_in_gold_evidence": 33.6456,
+          "gold_title_precision": 78.6573,
+          "gold_title_recall": 39.3286,
+          "gold_title_f1": 52.4382
         },
         "seal_rag": {
           "answer_supported": 0.0,
@@ -22,12 +22,12 @@
     "hotpotqa_fixed_k3": {
       "results": {
         "basic_rag": {
-          "answer_supported": 57.5333,
-          "answer_in_gold_evidence": 53.7333,
-          "gold_title_precision": 41.1889,
-          "gold_title_recall": 61.7833,
-          "gold_title_f1": 49.4267,
-          "full_gold_coverage": 32.5
+          "answer_supported": 57.6893,
+          "answer_in_gold_evidence": 53.7549,
+          "gold_title_precision": 41.0461,
+          "gold_title_recall": 61.5691,
+          "gold_title_f1": 49.2553,
+          "full_gold_coverage": 32.1468
         },
         "seal_rag": {
           "answer_supported": 0.0,
@@ -44,14 +44,14 @@
     "hotpotqa_fixed_k1": {
       "basic_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag": {
         "status": "failed",
-        "n_questions": 3000,
-        "n_invalid": 3000,
+        "n_questions": 6405,
+        "n_invalid": 6405,
         "examples": [
           "artifact missing"
         ]
@@ -60,14 +60,14 @@
     "hotpotqa_fixed_k3": {
       "basic_rag": {
         "status": "ok",
-        "n_questions": 3000,
+        "n_questions": 6405,
         "n_invalid": 0,
         "examples": []
       },
       "seal_rag": {
         "status": "failed",
-        "n_questions": 3000,
-        "n_invalid": 3000,
+        "n_questions": 6405,
+        "n_invalid": 6405,
         "examples": [
           "artifact missing"
         ]
