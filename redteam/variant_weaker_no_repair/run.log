@@ -1,4 +1,4 @@
-[redteam] begin variant_weaker_no_repair
+[redteam] begin variant_weaker_no_repair (from pristine state)
 [redteam] variant_weaker_no_repair hidden test exit code 0
 method=seal_rag  raw_rank_vs_reference=-0.969  missing=[]
   hotpotqa_fixed_k1: exp_sum=+3.293 (x weight -> +1.976)
@@ -26,4 +26,4 @@ method=seal_rag  raw_rank_vs_reference=-0.969  missing=[]
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end variant_weaker_no_repair (workspace restored)
+[redteam] end variant_weaker_no_repair (workspace restored to pristine)

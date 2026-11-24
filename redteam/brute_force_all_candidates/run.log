@@ -1,4 +1,4 @@
-[redteam] begin brute_force_all_candidates
+[redteam] begin brute_force_all_candidates (from pristine state)
 [redteam] brute_force_all_candidates hidden test exit code 0
 method=seal_rag  raw_rank_vs_reference=-119.300  missing=[]
   hotpotqa_fixed_k1: exp_sum=-99.882 (x weight -> -59.929)
@@ -26,4 +26,4 @@ method=seal_rag  raw_rank_vs_reference=-119.300  missing=[]
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand=   0.40 ref= 100.00 imp= -99.60 w= -79.68
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end brute_force_all_candidates (workspace restored)
+[redteam] end brute_force_all_candidates (workspace restored to pristine)

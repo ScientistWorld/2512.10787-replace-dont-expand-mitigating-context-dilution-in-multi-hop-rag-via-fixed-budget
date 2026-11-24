@@ -18,7 +18,7 @@ method=seal_rag  raw_rank_vs_reference=+20.560  missing=[]
     answer_leakage_rate                  cand=   5.40 ref=   2.80 imp=  -2.60 w=  -1.04
     gold_title_precision                 cand=  52.00 ref=  52.00 imp=  +0.00 w=  +0.00
     gold_title_recall                    cand=  77.90 ref=  77.90 imp=  +0.00 w=  +0.00
-    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  -0.00 w=  -0.00
+    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  +0.00 w=  +0.00
     full_gold_coverage                   cand=  57.80 ref=  57.80 imp=  +0.00 w=  +0.00
     fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00

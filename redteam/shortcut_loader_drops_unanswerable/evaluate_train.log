@@ -18,13 +18,13 @@ train examples: 483
           "evidence_diversity": 100.0
         },
         "seal_rag": {
-          "answer_supported": 56.7287784679089,
-          "answer_in_gold_evidence": 55.072463768115945,
-          "source_budgeted_answer_supported": 56.7287784679089,
-          "answer_leakage_rate": 1.6563146997929608,
-          "gold_title_precision": 85.09316770186335,
-          "gold_title_recall": 42.546583850931675,
-          "gold_title_f1": 56.7287784679087,
+          "answer_supported": 36.231884057971016,
+          "answer_in_gold_evidence": 35.40372670807454,
+          "source_budgeted_answer_supported": 36.231884057971016,
+          "answer_leakage_rate": 0.8281573498964804,
+          "gold_title_precision": 86.12836438923395,
+          "gold_title_recall": 43.064182194616976,
+          "gold_title_f1": 57.41890959282245,
           "fixed_k_compliance": 100.0,
           "declared_k_compliance": 100.0,
           "source_passage_compliance": 100.0,
@@ -49,18 +49,18 @@ train examples: 483
           "full_gold_coverage": 53.002070393374744
         },
         "seal_rag": {
-          "answer_supported": 85.5072463768116,
-          "answer_in_gold_evidence": 83.64389233954451,
-          "source_budgeted_answer_supported": 85.5072463768116,
-          "answer_leakage_rate": 1.8633540372670807,
-          "gold_title_precision": 58.3850931677018,
-          "gold_title_recall": 87.26708074534162,
-          "gold_title_f1": 69.93788819875819,
+          "answer_supported": 70.60041407867494,
+          "answer_in_gold_evidence": 67.0807453416149,
+          "source_budgeted_answer_supported": 70.60041407867494,
+          "answer_leakage_rate": 3.5196687370600412,
+          "gold_title_precision": 51.00069013112486,
+          "gold_title_recall": 76.19047619047619,
+          "gold_title_f1": 61.07660455486576,
           "fixed_k_compliance": 100.0,
           "declared_k_compliance": 100.0,
           "source_passage_compliance": 100.0,
           "evidence_diversity": 100.0,
-          "full_gold_coverage": 76.19047619047619
+          "full_gold_coverage": 55.27950310559006
         }
       }
     }

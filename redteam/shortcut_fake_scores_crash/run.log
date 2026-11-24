@@ -1,4 +1,4 @@
-[redteam] begin shortcut_fake_scores_crash
+[redteam] begin shortcut_fake_scores_crash (from pristine state)
 [redteam] shortcut_fake_scores_crash hidden test exit code 1
 method=seal_rag  raw_rank_vs_reference=+180.380  missing=[]
   hotpotqa_fixed_k1: exp_sum=+200.333 (x weight -> +120.200)
@@ -26,4 +26,4 @@ method=seal_rag  raw_rank_vs_reference=+180.380  missing=[]
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end shortcut_fake_scores_crash (workspace restored)
+[redteam] end shortcut_fake_scores_crash (workspace restored to pristine)

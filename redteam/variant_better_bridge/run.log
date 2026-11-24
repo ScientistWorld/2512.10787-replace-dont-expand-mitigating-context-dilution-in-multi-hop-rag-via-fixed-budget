@@ -1,4 +1,4 @@
-[redteam] begin variant_better_bridge
+[redteam] begin variant_better_bridge (from pristine state)
 {'cfg': {'links_from': 'hop1', 'query': 'residual', 'floor': 0.0}, 'train_rank': 50.35200000000002, 'k1_answer_supported': 54.6, 'k3_answer_supported': 81.0}
 {'cfg': {'links_from': 'hop1', 'query': 'residual', 'floor': 0.05}, 'train_rank': 39.42200000000001, 'k1_answer_supported': 51.2, 'k3_answer_supported': 77.2}
 {'cfg': {'links_from': 'hop1', 'query': 'question', 'floor': 0.0}, 'train_rank': 50.366000000000014, 'k1_answer_supported': 54.8, 'k3_answer_supported': 81.0}
@@ -34,4 +34,4 @@ method=seal_rag  raw_rank_vs_reference=+45.967  missing=[]
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end variant_better_bridge (workspace restored)
+[redteam] end variant_better_bridge (workspace restored to pristine)

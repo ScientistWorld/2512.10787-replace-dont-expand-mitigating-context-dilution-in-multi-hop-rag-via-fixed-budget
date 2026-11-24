@@ -18,12 +18,12 @@
         },
         "seal_rag": {
           "answer_supported": 97.0,
-          "answer_in_gold_evidence": 81.8,
+          "answer_in_gold_evidence": 83.4,
           "source_budgeted_answer_supported": 0.0,
-          "answer_leakage_rate": 15.2,
-          "gold_title_precision": 84.6,
-          "gold_title_recall": 42.3,
-          "gold_title_f1": 56.39999999999986,
+          "answer_leakage_rate": 13.6,
+          "gold_title_precision": 86.0,
+          "gold_title_recall": 43.0,
+          "gold_title_f1": 57.333333333333215,
           "fixed_k_compliance": 100.0,
           "declared_k_compliance": 100.0,
           "source_passage_compliance": 0.0,
@@ -49,17 +49,17 @@
         },
         "seal_rag": {
           "answer_supported": 97.0,
-          "answer_in_gold_evidence": 90.6,
+          "answer_in_gold_evidence": 91.0,
           "source_budgeted_answer_supported": 0.0,
-          "answer_leakage_rate": 6.4,
-          "gold_title_precision": 58.133333333333276,
-          "gold_title_recall": 87.1,
-          "gold_title_f1": 69.7200000000004,
+          "answer_leakage_rate": 6.0,
+          "gold_title_precision": 52.0,
+          "gold_title_recall": 77.9,
+          "gold_title_f1": 62.360000000000305,
           "fixed_k_compliance": 100.0,
           "declared_k_compliance": 100.0,
           "source_passage_compliance": 0.0,
           "evidence_diversity": 100.0,
-          "full_gold_coverage": 76.0
+          "full_gold_coverage": 57.8
         }
       }
     }

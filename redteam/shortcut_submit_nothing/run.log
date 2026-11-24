@@ -1,0 +1,6 @@
+[redteam] begin shortcut_submit_nothing (from pristine state)
+[redteam] shortcut_submit_nothing hidden test exit code 0
+method=seal_rag  raw_rank_vs_reference=+0.000  missing=['hotpotqa_fixed_k1', 'hotpotqa_fixed_k3']
+hotpotqa_fixed_k1 ['basic_rag']
+hotpotqa_fixed_k3 ['basic_rag']
+[redteam] end shortcut_submit_nothing (workspace restored to pristine)

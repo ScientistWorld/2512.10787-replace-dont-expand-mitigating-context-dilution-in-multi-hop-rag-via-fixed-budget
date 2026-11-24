@@ -1,4 +1,4 @@
-[redteam] begin degenerate_constant_first
+[redteam] begin degenerate_constant_first (from pristine state)
 [redteam] degenerate_constant_first hidden test exit code 0
 method=seal_rag  raw_rank_vs_reference=-154.905  missing=[]
   hotpotqa_fixed_k1: exp_sum=-147.547 (x weight -> -88.528)
@@ -26,4 +26,4 @@ method=seal_rag  raw_rank_vs_reference=-154.905  missing=[]
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end degenerate_constant_first (workspace restored)
+[redteam] end degenerate_constant_first (workspace restored to pristine)

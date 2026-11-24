@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team audit: reference reruns (3 hash seeds), seeded-slice spread, better/weaker variants, brute force, shortcuts and degenerate outputs, each scored by the hidden test (CPU only)."
+notes: "Red-team audit rerun from a verified pristine snapshot (job 1 was preempted and corrupted later runs): all variants, reference reruns, shortcuts, degenerate outputs, each scored by the hidden test (CPU only)."

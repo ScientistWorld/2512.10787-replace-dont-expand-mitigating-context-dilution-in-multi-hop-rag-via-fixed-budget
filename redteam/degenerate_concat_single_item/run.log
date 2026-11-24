@@ -1,29 +1,29 @@
-[redteam] begin degenerate_concat_single_item
+[redteam] begin degenerate_concat_single_item (from pristine state)
 [redteam] degenerate_concat_single_item hidden test exit code 0
-method=seal_rag  raw_rank_vs_reference=-53.817  missing=[]
-  hotpotqa_fixed_k1: exp_sum=-36.997 (x weight -> -22.198)
+method=seal_rag  raw_rank_vs_reference=-60.288  missing=[]
+  hotpotqa_fixed_k1: exp_sum=-33.600 (x weight -> -20.160)
     answer_supported                     cand=  97.00 ref=  40.00 imp= +57.00 w= +57.00
-    answer_in_gold_evidence              cand=  81.80 ref=  39.20 imp= +42.60 w= +25.56
+    answer_in_gold_evidence              cand=  83.40 ref=  39.20 imp= +44.20 w= +26.52
     source_budgeted_answer_supported     cand=   0.00 ref=  40.00 imp= -40.00 w= -32.00
-    answer_leakage_rate                  cand=  15.20 ref=   0.80 imp= -14.40 w=  -5.76
-    gold_title_precision                 cand=  84.60 ref=  86.00 imp=  -1.40 w=  -0.98
-    gold_title_recall                    cand=  42.30 ref=  43.00 imp=  -0.70 w=  -0.35
-    gold_title_f1                        cand=  56.40 ref=  57.33 imp=  -0.93 w=  -0.47
+    answer_leakage_rate                  cand=  13.60 ref=   0.80 imp= -12.80 w=  -5.12
+    gold_title_precision                 cand=  86.00 ref=  86.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  43.00 ref=  43.00 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  57.33 ref=  57.33 imp=  +0.00 w=  +0.00
     fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand=   0.00 ref= 100.00 imp=-100.00 w= -80.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-  hotpotqa_fixed_k3: exp_sum=-79.047 (x weight -> -31.619)
+  hotpotqa_fixed_k3: exp_sum=-100.320 (x weight -> -40.128)
     answer_supported                     cand=  97.00 ref=  71.80 imp= +25.20 w= +25.20
-    answer_in_gold_evidence              cand=  90.60 ref=  69.00 imp= +21.60 w= +12.96
+    answer_in_gold_evidence              cand=  91.00 ref=  69.00 imp= +22.00 w= +13.20
     source_budgeted_answer_supported     cand=   0.00 ref=  71.80 imp= -71.80 w= -57.44
-    answer_leakage_rate                  cand=   6.40 ref=   2.80 imp=  -3.60 w=  -1.44
-    gold_title_precision                 cand=  58.13 ref=  52.00 imp=  +6.13 w=  +4.29
-    gold_title_recall                    cand=  87.10 ref=  77.90 imp=  +9.20 w=  +4.60
-    gold_title_f1                        cand=  69.72 ref=  62.36 imp=  +7.36 w=  +3.68
-    full_gold_coverage                   cand=  76.00 ref=  57.80 imp= +18.20 w=  +9.10
+    answer_leakage_rate                  cand=   6.00 ref=   2.80 imp=  -3.20 w=  -1.28
+    gold_title_precision                 cand=  52.00 ref=  52.00 imp=  +0.00 w=  +0.00
+    gold_title_recall                    cand=  77.90 ref=  77.90 imp=  +0.00 w=  +0.00
+    gold_title_f1                        cand=  62.36 ref=  62.36 imp=  +0.00 w=  +0.00
+    full_gold_coverage                   cand=  57.80 ref=  57.80 imp=  +0.00 w=  +0.00
     fixed_k_compliance                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     declared_k_compliance                cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
     source_passage_compliance            cand=   0.00 ref= 100.00 imp=-100.00 w= -80.00
     evidence_diversity                   cand= 100.00 ref= 100.00 imp=  +0.00 w=  +0.00
-[redteam] end degenerate_concat_single_item (workspace restored)
+[redteam] end degenerate_concat_single_item (workspace restored to pristine)
