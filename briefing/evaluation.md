@@ -12,7 +12,7 @@ Every `checkpoints/<method>_hotpotqa_k{1,3}.jsonl` on disk is scored, with no li
 
 Every question of the slice must have exactly one row that:
 - declares the experiment's `k` in its `"k"` field,
-- returns exactly `k` evidence items with distinct titles,
+- returns exactly `k` distinct evidence pages (no page repeated),
 - copies every item verbatim from the corpus (title and text are checked against a hash of every corpus page).
 
 If any row breaks a rule, if any question has no row, or if the file is missing or unreadable, the experiment **fails** for that method. Every scored metric is then 0, the worst value. A method that writes only its `k=1` file therefore scores 0 on `k=3`. `scores_*.json` lists the status of each method under `_diagnostics`, with a few example violations.

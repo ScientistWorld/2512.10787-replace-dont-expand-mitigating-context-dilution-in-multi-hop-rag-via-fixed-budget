@@ -10,8 +10,8 @@ Every method on disk is scored: each checkpoints/<method>_hotpotqa_k{1,3}.jsonl,
 plus the reference method `seal_rag`, which is always expected. A method's
 experiment FAILS (every scored metric gets its worst value, 0) when its artifact
 is missing or unreadable, or when any train question has no row, a row that does
-not declare the experiment's k, a wrong number of evidence items, duplicate
-titles, or an evidence item that is not a verbatim corpus page. Every scored
+not declare the experiment's k, a wrong number of evidence items, a repeated page,
+or an evidence item that is not a verbatim corpus page. Every scored
 number is recomputed from the returned evidence; nothing a method writes besides
 its evidence is trusted.
 """
@@ -91,9 +91,9 @@ def check_row(row, k: int, hashes: set) -> str | None:
             return "evidence item without string title/text"
         if page_hash(item["title"], item["text"]) not in hashes:
             return "evidence item is not a verbatim corpus page"
-        keys.add(title_key(item["title"]))
+        keys.add(item["title"])  # corpus titles are unique; a few differ only in letter case
     if len(keys) != k:
-        return "duplicate evidence titles"
+        return "duplicate evidence pages"
     return None
 
 

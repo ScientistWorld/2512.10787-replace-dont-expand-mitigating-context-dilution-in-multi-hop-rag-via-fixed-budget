@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening check (CPU): verify hidden test files vs parquet, prepare data, rerun Basic RAG + SEAL-RAG (k=1,3) from final code with a determinism rerun, run better/weaker/simple variants and shortcuts through bash scripts/evaluate_test.sh, then regenerate scores from the reference runs and run validate.py"
+notes: "Rescore-only rerun after evaluator fix (distinct pages instead of case-folded titles): scenarios through bash scripts/evaluate_test.sh on saved reference and variant artifacts, final reference scores, validate.py"

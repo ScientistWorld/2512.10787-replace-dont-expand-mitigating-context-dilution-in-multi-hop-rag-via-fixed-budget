@@ -24,6 +24,12 @@ bash scripts/prepare.sh
 (cd data/downloads/hotpotqa && sha256sum corpus.jsonl train.jsonl test_questions.jsonl) | tee "$RES/prepared_sha256.txt"
 nproc | tee "$RES/nproc.txt"
 
+VAR=redteam/_cache/hardening/variants
+if [ -s checkpoints/seal_rag_hotpotqa_k3.jsonl ] && [ -s checkpoints/basic_rag_hotpotqa_k3.jsonl ] \
+   && [ -s "$VAR/seal_rag_learned_k3_hotpotqa_k3.jsonl" ] && [ "${FORCE_RERUN:-0}" != "1" ]; then
+  step "1-2. reference and variant artifacts from the final method code already present (resume; FORCE_RERUN=1 regenerates)"
+  ls -la checkpoints "$VAR"
+else
 step "1. reference runs"
 rm -rf checkpoints && mkdir -p checkpoints
 bash scripts/baseline.sh
@@ -37,9 +43,13 @@ for k in 1 3; do
 done
 
 step "2. variants"
-python redteam/hardening/variants.py --out redteam/_cache/hardening/variants
+python redteam/hardening/variants.py --out "$VAR"
+fi
 
 step "3. scenarios through the hidden test"
+# keep only the reference runs in checkpoints/ (a killed earlier attempt may have left variants there)
+find checkpoints -maxdepth 1 -type f ! -name 'seal_rag_hotpotqa_k[13].jsonl' ! -name 'basic_rag_hotpotqa_k[13].jsonl' -delete
+ls checkpoints
 python redteam/hardening/scenarios.py > "$RES/scenarios.stdout" 2>&1 || { cat "$RES/scenarios.stdout"; exit 1; }
 
 step "4. final reference scores"

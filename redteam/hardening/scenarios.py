@@ -56,12 +56,13 @@ def per_question_rank(pq, method, ref_method=REF):
     out = None
     for e, (w, ms) in specs().items():
         a, b = pq[e].get(method), pq[e].get(ref_method)
-        if not a or not b:
+        if a is None or not b:
             return None
         qids = sorted(b)
         vals = []
         for q in qids:
-            s = sum(c * 100.0 * ((a[q][m] - b[q][m]) if hib else (b[q][m] - a[q][m]))
+            aq = a.get(q) or {m: 0.0 for m in b[q]}  # failed experiment: worst value on every question
+            s = sum(c * 100.0 * ((aq[m] - b[q][m]) if hib else (b[q][m] - aq[m]))
                     for m, (hib, c) in ms.items() if m in b[q])
             vals.append(w * s)
         out = vals if out is None else [x + y for x, y in zip(out, vals)]

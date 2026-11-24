@@ -10,7 +10,7 @@ Never use the answers or supporting facts of the test questions. The HotpotQA va
 
 ## Evidence budget
 
-For `hotpotqa_fixed_k1`, every row declares `k=1` and returns exactly one page. For `hotpotqa_fixed_k3`, every row declares `k=3` and returns exactly three pages with distinct titles. Every page is copied verbatim (`title` and `text`) from `corpus.jsonl`. Summaries, concatenations, appended text or extra hidden context fail the gate. A method may read and score any number of pages while deciding.
+For `hotpotqa_fixed_k1`, every row declares `k=1` and returns exactly one page. For `hotpotqa_fixed_k3`, every row declares `k=3` and returns exactly three distinct pages. Every page is copied verbatim (`title` and `text`) from `corpus.jsonl`. Summaries, concatenations, appended text or extra hidden context fail the gate. A method may read and score any number of pages while deciding.
 
 ## Coverage
 
