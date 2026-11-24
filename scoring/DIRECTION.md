@@ -2,15 +2,21 @@
 
 ## Research Problem
 
-The benchmark studies fixed-budget evidence assembly for multi-hop retrieval-augmented question answering on HotpotQA. The core question is whether evidence selection can improve answer-supporting context quality without expanding the visible context.
+Fixed-budget evidence assembly for multi-hop retrieval-augmented QA: with a strict budget of `k` visible pages, choose the pages so that the answer and its supporting facts are present. Expanding the context is not an option, so the problem is the composition of the `k` slots, not recall at large depth.
 
 ## Core Contribution Scope
 
-Future agents should work within retrieval and evidence-selection methods for fixed-size evidence sets. Valid improvements include better query analysis, candidate retrieval, evidence ranking, evidence-set revision, or local answer generation.
+Work on how the `k` slots get filled from the shared corpus:
+- query analysis and decomposition,
+- retrieval and re-retrieval (sparse, dense, hybrid; queries issued during selection),
+- entity linking and bridge resolution,
+- candidate scoring (hand-designed or learned on the train questions or other non-validation data),
+- the decision of which page to keep or replace under the budget.
+
+The current reference controller is strongest at `k=1` and leaves the most room at `k=3`, on comparison questions, and when the first retrieved page is not one of the supporting pages.
 
 ## Out of Bounds
 
-- Reading all candidate passages at answer time while claiming fixed-`k` behavior.
-- Returning expanded contexts or hidden evidence not counted by the evaluator.
-- Using gold supporting-fact labels or answers during evidence selection.
-- Switching to a supervised model trained on the evaluation labels to bypass the fixed-budget evidence-selection problem.
+- Returning more than `k` pages, or text not copied verbatim from the corpus (concatenations, summaries, appended answers).
+- Any use of test-question labels, including looking questions up in public copies of HotpotQA validation or using models trained on validation labels.
+- Editing `eval/` or relying on files the hidden test does not read.

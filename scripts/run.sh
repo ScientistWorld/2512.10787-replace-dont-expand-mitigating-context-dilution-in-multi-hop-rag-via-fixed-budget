@@ -18,7 +18,8 @@ step "0. data"
 if [ -f data/downloads/hotpotqa/validation.parquet ]; then
   python eval/test/build_test_set.py --write | tee "$RES/build_test_set.log"
 fi
-cmp -s eval/test/corpus_hashes.txt eval/train/corpus_hashes.txt || cp eval/test/corpus_hashes.txt eval/train/corpus_hashes.txt
+same() { python -c "import sys; sys.exit(open(sys.argv[1],'rb').read() != open(sys.argv[2],'rb').read())" "$1" "$2"; }
+same eval/test/corpus_hashes.txt eval/train/corpus_hashes.txt || cp eval/test/corpus_hashes.txt eval/train/corpus_hashes.txt
 bash scripts/prepare.sh
 (cd data/downloads/hotpotqa && sha256sum corpus.jsonl train.jsonl test_questions.jsonl) | tee "$RES/prepared_sha256.txt"
 nproc | tee "$RES/nproc.txt"
@@ -31,7 +32,7 @@ RR=redteam/_cache/hardening/rerun
 rm -rf "$RR"
 PYTHONHASHSEED=7 python method/seal_rag.py --workers 1 --out-dir "$RR"
 for k in 1 3; do
-  if cmp -s "$RR/seal_rag_hotpotqa_k$k.jsonl" "checkpoints/seal_rag_hotpotqa_k$k.jsonl"; then r=identical; else r=DIFFERENT; fi
+  if same "$RR/seal_rag_hotpotqa_k$k.jsonl" "checkpoints/seal_rag_hotpotqa_k$k.jsonl"; then r=identical; else r=DIFFERENT; fi
   echo "seal_rag k=$k rerun (1 worker, PYTHONHASHSEED=7): $r" | tee -a "$RES/determinism.txt"
 done
 

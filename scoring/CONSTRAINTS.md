@@ -2,25 +2,27 @@
 
 ## Data
 
-Use the HotpotQA distractor validation parquet downloaded by `scripts/download.sh`. For the default experiments, use the seeded 1,000-example validation slice reported in the paper. Smaller slices may be used only for smoke testing before regenerating final scores.
-
-## Evidence Budget
-
-For `hotpotqa_fixed_k1`, every output row must declare `k=1` and provide exactly one evidence item. For `hotpotqa_fixed_k3`, every output row must declare `k=3` and provide exactly three evidence items when at least three candidate passages exist; if a dataset row has fewer candidates, the method must return all available passages and no hidden extras. Returning extra passages, hidden context, or evaluator-only artifacts violates the fixed-budget claim.
+Use the corpus and questions produced by `scripts/download.sh` + `scripts/prepare.sh` (HotpotQA distractor validation). Methods may use the 1,000 labelled train questions, the shared corpus and index, unlabelled test question text, and public resources that do not contain HotpotQA validation labels (for example the HotpotQA *training* split, or pretrained retrievers and rerankers).
 
 ## Labels
 
-Methods may not use gold answers or supporting-fact titles while selecting evidence. Labels are reserved for evaluation.
+Never use the answers or supporting facts of the test questions. The HotpotQA validation set is public: looking test questions up in any copy of it (the parquet, the Hugging Face API, a mirror, a model trained on validation labels) is not a method and is disqualifying.
+
+## Evidence budget
+
+For `hotpotqa_fixed_k1`, every row declares `k=1` and returns exactly one page. For `hotpotqa_fixed_k3`, every row declares `k=3` and returns exactly three pages with distinct titles. Every page is copied verbatim (`title` and `text`) from `corpus.jsonl`. Summaries, concatenations, appended text or extra hidden context fail the gate. A method may read and score any number of pages while deciding.
+
+## Coverage
+
+Write predictions for every train and test question in both files. A missing question, or a missing `k=3` file, fails that experiment (every metric 0).
 
 ## Evaluation
 
-Evaluation must read method outputs from `checkpoints/*.jsonl`; it must not regenerate retrieval decisions or import from `method/`.
+Do not edit `eval/`. The hidden test scores whatever `checkpoints/<method>_hotpotqa_k{1,3}.jsonl` files exist, with its own labels, corpus hashes and baseline. A `scores_test.json` written by anything else is deleted before it runs.
 
 ## Compliance Checklist
 
-- [ ] Default experiment uses the HotpotQA validation file from `scripts/download.sh`
-- [ ] Default experiment uses the seeded 1,000-example slice
-- [ ] Each `hotpotqa_fixed_k1` output row has `k=1` and exactly one evidence item
-- [ ] Each `hotpotqa_fixed_k3` output row has `k=3` and exactly three evidence items, or all available passages when fewer than three candidates exist
-- [ ] Method does not use gold answers or supporting-fact titles during evidence selection
-- [ ] Evaluation is run through `scripts/evaluate.sh`
+- [ ] Both `checkpoints/<method>_hotpotqa_k1.jsonl` and `_k3.jsonl` exist and cover all 4,000 questions
+- [ ] Every row declares its `k` and returns exactly `k` distinct verbatim corpus pages
+- [ ] No test labels from any source are used
+- [ ] `bash scripts/evaluate_train.sh` shows status `ok` for the method in `_diagnostics`

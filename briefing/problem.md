@@ -1,7 +1,21 @@
 # Problem Definition
 
-Multi-hop retrieval-augmented question answering must answer questions whose evidence is spread across multiple Wikipedia passages. The benchmark setting provides each question with candidate pages containing both supporting evidence and distractors.
+Multi-hop question answering needs evidence spread over several Wikipedia pages: a question names one entity, and the answer usually sits on the page of a second entity that only the first page connects to. A retrieval-augmented system can show its reader only a small, fixed number of pages. The problem is to choose which pages fill those slots.
 
-The task is to select a fixed-size evidence set of `k` passages for each question. The selected set should contain the gold supporting page titles and enough textual support for the answer, while keeping the number of visible passages exactly fixed. Future methods should output JSONL predictions with question id, selected evidence titles/text, and the configured `k`.
+**Task: fixed-budget evidence assembly.** For every question, return exactly `k` distinct pages from a shared corpus, so that the pages hold the answer and the supporting facts. The budget is fixed: a method may read, search and score as many pages as it likes while deciding, but what it returns is exactly `k` pages, each copied verbatim from the corpus. Two budgets are scored: `k=1` and `k=3`.
 
-This gym scores HotpotQA fixed-budget settings at `k=1` and `k=3`.
+**Corpus and index.** All 66,581 pages of the HotpotQA distractor-setting validation set (one page = `"<title>: " + sentences`), in `data/downloads/hotpotqa/corpus.jsonl`. A shared BM25 index over it is provided (`data/retrieval.py`, `data.hotpotqa.load_corpus()`); any other retrieval over the same corpus is allowed. Each question's own candidate list is *not* given: evidence must be found in the whole corpus.
+
+**Questions.**
+- `data/downloads/hotpotqa/train.jsonl`: 1,000 questions (the seeded 1,000-question validation slice used in the paper's protocol) with the gold answer and supporting page titles. Use them for development and fitting.
+- `data/downloads/hotpotqa/test_questions.jsonl`: 3,000 further validation questions, question text only. Their labels are hidden and are used only by the hidden test.
+
+`bash scripts/download.sh` fetches the public data; `bash scripts/prepare.sh` (run automatically by the scripts) builds the three files.
+
+**Output.** For each budget, write `checkpoints/<method>_hotpotqa_k<k>.jsonl` (`k` = 1 or 3) with one JSON line per question, for all 4,000 train and test questions:
+
+```json
+{"id": "<question id>", "k": 1, "evidence": [{"title": "<corpus title>", "text": "<corpus text, verbatim>"}]}
+```
+
+`<method>` is any name made of letters, digits, `_`, `.` or `-`. Extra fields (for example a trace) are ignored. The name `basic_rag` is reserved for the baseline that the scorers compute themselves.
