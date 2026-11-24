@@ -295,8 +295,15 @@ def gap_spec(env: Env, qa: dict, ledger: Ledger, E: list[int], k: int, first: in
             G["reverse"] = not satisfied
         if not satisfied and cands:
             G["bridge"] = cands
-    covered = set(ledger.terms) if consume else set().union(set(), *[env.toks(j) for j in E])
-    G["relation"] = [t for t in qa["terms"] if t not in covered]
+    # Missing relation. The answer-side needs (question terms the hop-1 evidence does not cover) must be
+    # held by the evidence itself; with k=1 the hop-1 side is consumed into the ledger.
+    covered = set().union(set(), *[env.toks(j) for j in E])
+    if consume:
+        head_terms = set().union(set(), *[env.toks(h) for h in G["heads"]])
+        needs = [t for t in qa["terms"] if t not in head_terms] or qa["terms"]
+    else:
+        needs = qa["terms"]
+    G["relation"] = [t for t in needs if t not in covered]
     if qa["atype"] in ("DATE", "NUMBER"):
         G["qualifier"] = max((type_signal(qa["atype"], env.texts[j]) for j in E), default=0) < 0.5
     return G

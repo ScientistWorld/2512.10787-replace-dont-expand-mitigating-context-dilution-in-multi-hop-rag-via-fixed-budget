@@ -166,7 +166,8 @@ def main():
     (WS / "scoring" / "scores_test.json").write_text(json.dumps({"slice": "test", "experiments": {
         e: {"results": {"draft": {m: 99.0 for m in specs()[e][1]}}} for e in specs()}}))
     lines = open(CK / "seal_rag_hotpotqa_k1.jsonl", encoding="utf-8").read().splitlines()
-    (CK / "draft_hotpotqa_k1.jsonl").write_text("\n".join(lines[:200]) + "\n" + lines[200][: len(lines[200]) // 2])
+    cut = min(200, len(lines) - 1)
+    (CK / "draft_hotpotqa_k1.jsonl").write_text("\n".join(lines[:cut]) + "\n" + lines[cut][: len(lines[cut]) // 2])
     rc, sc = hidden_test("fake_scores_crash")
     summary["scenarios"]["fake_scores_crash"] = {
         "exit": rc, "stale_file_survived": bool(sc and any(v == 99.0 for e in sc["experiments"].values()
